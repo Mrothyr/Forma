@@ -47,13 +47,9 @@ fun rememberSharedFormaConfig(
     // ContentObserver — re-queries on IO when provider notifies
     DisposableEffect(context) {
         val observer = FormaThemeClient.registerObserver(context) {
-            // Observer callback runs on main thread; dispatch query to IO
-            // Use a coroutine launched from the effect scope isn't possible here,
-            // so we use a simple thread for the re-query.
             Thread {
                 val result = FormaThemeClient.queryConfig(context, fallbackSnapshot)
                 if (result != config) {
-                    // Post state update to main thread via Handler
                     android.os.Handler(android.os.Looper.getMainLooper()).post {
                         config = result
                     }
