@@ -28,8 +28,9 @@ User preferences (shared)
 One config → consistent look across all apps on the device.
 ```
 
-Today: each app reads `FormaConfig` from its own `SharedPreferences`.
-Target: a shared `FormaThemeProvider` that all Forma apps query.
+The Forma Settings app (Sample) hosts the `FormaThemeProvider`. All Forma apps
+query it via `rememberSharedFormaConfig()` and fall back to `FormaDefaults`
+when the provider is not installed.
 
 ---
 
@@ -134,25 +135,22 @@ expose everything below.
 
 ## Configuration
 
-The host app implements `FormaConfig`:
+Apps use `rememberSharedFormaConfig()` to receive the shared theme from the
+Forma Settings provider, falling back to `FormaDefaults`:
 
 ```kotlin
-class MyAppConfig(private val prefs: SharedPreferences) : FormaConfig {
-    override val colorMode = FormaColorMode.SYSTEM
-    override val paletteStyle = FormaPaletteStyle.TonalSpot
-    override val cardRoundness = 28
-    override val density = FormaDensity.Standard
-    override val groupFrameStyle = FormaFrameStyle.Card
-    // ... all other properties
+@Composable
+fun MyAppTheme(content: @Composable () -> Unit) {
+    val config = rememberSharedFormaConfig()
+    FormaTheme(config = config, content = content)
 }
 ```
 
-Then wraps content in `FormaTheme`:
+For apps that need a custom local fallback, implement `FormaConfig` and pass it:
 
 ```kotlin
-FormaTheme(config = myConfig) {
-    // App content — all Forma components respect config
-}
+val config = rememberSharedFormaConfig(fallback = myLocalConfig)
+FormaTheme(config = config) { /* ... */ }
 ```
 
 ## Component Inventory
