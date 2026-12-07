@@ -2,17 +2,17 @@ package net.meekorah.forma.provider
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import net.meekorah.forma.FormaConfig
 import net.meekorah.forma.FormaConfigSnapshot
 import net.meekorah.forma.FormaDefaults
@@ -35,26 +35,28 @@ fun rememberSharedFormaConfig(
     val fallbackSnapshot = remember(fallback) { fallback.toSnapshot() }
     var config by remember { mutableStateOf(fallbackSnapshot) }
     val lifecycleOwner = LocalLifecycleOwner.current
+    val scope = rememberCoroutineScope()
 
-    // Initial query on IO
-    LaunchedEffect(Unit) {
-        val result = withContext(Dispatchers.IO) {
-            FormaThemeClient.queryConfig(context, fallbackSnapshot)
+    // Helper: query provider on IO and update state on main
+    fun requery() {
+        scope.launch(Dispatchers.IO) {
+            val result = FormaThemeClient.queryConfig(context, fallbackSnapshot)
+            launch(Dispatchers.Main) {
+                config = result
+            }
         }
-        if (result != config) config = result
     }
 
-    // ContentObserver — re-queries on IO when provider notifies
+    // Initial query
+    DisposableEffect(Unit) {
+        requery()
+        onDispose { }
+    }
+
+    // ContentObserver — re-queries when provider notifies a change
     DisposableEffect(context) {
         val observer = FormaThemeClient.registerObserver(context) {
-            Thread {
-                val result = FormaThemeClient.queryConfig(context, fallbackSnapshot)
-                if (result != config) {
-                    android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        config = result
-                    }
-                }
-            }.start()
+            requery()
         }
         onDispose {
             FormaThemeClient.unregisterObserver(context, observer)
@@ -65,14 +67,7 @@ fun rememberSharedFormaConfig(
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                Thread {
-                    val result = FormaThemeClient.queryConfig(context, fallbackSnapshot)
-                    if (result != config) {
-                        android.os.Handler(android.os.Looper.getMainLooper()).post {
-                            config = result
-                        }
-                    }
-                }.start()
+                requery()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
