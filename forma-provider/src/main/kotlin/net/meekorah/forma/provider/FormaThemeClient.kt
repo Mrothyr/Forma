@@ -92,7 +92,7 @@ object FormaThemeClient {
     fun registerObserver(
         context: Context,
         onChange: () -> Unit
-    ): ContentObserver {
+    ): ContentObserver? {
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
                 onChange()
@@ -102,16 +102,22 @@ object FormaThemeClient {
                 onChange()
             }
         }
-        context.applicationContext.contentResolver.registerContentObserver(
-            FormaThemeContract.CONFIG_URI, false, observer
-        )
-        return observer
+        return try {
+            context.applicationContext.contentResolver.registerContentObserver(
+                FormaThemeContract.CONFIG_URI, false, observer
+            )
+            observer
+        } catch (_: Exception) {
+            // Provider not installed — Android 17+ throws SecurityException
+            null
+        }
     }
 
     /**
      * Unregister a previously registered observer.
      */
-    fun unregisterObserver(context: Context, observer: ContentObserver) {
+    fun unregisterObserver(context: Context, observer: ContentObserver?) {
+        if (observer == null) return
         try {
             context.applicationContext.contentResolver.unregisterContentObserver(observer)
         } catch (_: Exception) {
