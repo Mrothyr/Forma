@@ -1,0 +1,47 @@
+/*
+ * Copyright (c) 2025-present Meekorah Contributors
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+package net.meekorah.forma
+
+import androidx.compose.runtime.ProvidableCompositionLocal
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.staticCompositionLocalOf
+import net.meekorah.forma.color.FormaCallColors
+import net.meekorah.forma.color.formaCallColors
+import net.meekorah.forma.color.FormaLightColorScheme
+import net.meekorah.forma.shape.FormaShapeDefaults
+
+/** Card corner radius in dp. Default: [FormaShapeDefaults.DefaultRoundness]. */
+val LocalCardRoundness: ProvidableCompositionLocal<Int> =
+    staticCompositionLocalOf { FormaShapeDefaults.DefaultRoundness }
+
+/** Semantic colors for call-screen answer/decline/hold buttons. */
+val LocalCallColors: ProvidableCompositionLocal<FormaCallColors> =
+    staticCompositionLocalOf { formaCallColors(FormaLightColorScheme, darkTheme = false) }
+
+/** Bottom navigation visual style index. Default: `0` (standard). */
+val LocalNavBarStyle: ProvidableCompositionLocal<Int> =
+    staticCompositionLocalOf { 0 }
+
+/** Legacy surface style. `null` when no [FormaTheme] is in scope. */
+val LocalFormaSurfaceStyle: ProvidableCompositionLocal<FormaSurfaceStyle?> =
+    staticCompositionLocalOf { null }
+
+/** Avatar appearance rules. `null` when no [FormaTheme] is in scope. */
+val LocalFormaAvatarStyle: ProvidableCompositionLocal<FormaAvatarStyle?> =
+    staticCompositionLocalOf { null }
+
+// ── Semantic Layout (Phase 2) ───────────────────────────────────────────
+
+/** How grouped containers render (Card / Outlined / Divider / None). Default: [FormaFrameStyle.Card]. */
+val LocalFormaFrameStyle = compositionLocalOf { FormaFrameStyle.Card }
+
+/** Global spacing density. Default: [FormaDensity.Standard]. */
+val LocalFormaDensity = compositionLocalOf { FormaDensity.Standard }
+
+/** Shadow strategy for card surfaces. Default: [FormaElevationStyle.Flat]. */
+val LocalFormaElevationStyle = compositionLocalOf { FormaElevationStyle.Flat }
+
+/** Text input field visual style. Default: [FormaInputStyle.Filled]. */
+val LocalFormaInputStyle = compositionLocalOf { FormaInputStyle.Filled }

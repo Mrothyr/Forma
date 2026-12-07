@@ -1,0 +1,51 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.dokka)
+    id 'maven-publish'
+}
+
+android {
+    namespace 'net.meekorah.forma.theme'
+    compileSdk 37
+    defaultConfig { minSdk 31 }
+    buildFeatures { compose true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+            freeCompilerArgs.addAll(
+                "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
+                "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api"
+            )
+        }
+    }
+}
+
+dependencies {
+    api project(':forma-core')
+    implementation platform(libs.compose.bom)
+    api libs.material3
+    api libs.graphics.shapes
+    api libs.compose.ui
+    api libs.compose.foundation
+    api libs.material.icons.extended
+    api libs.compose.ui.graphics
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'net.meekorah.forma'
+                artifactId = 'forma-theme'
+                version = findProperty('formaVersion') ?: '1.0.0'
+            }
+        }
+    }
+}

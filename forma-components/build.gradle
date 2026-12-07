@@ -1,0 +1,70 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.dokka)
+    alias(libs.plugins.roborazzi)
+    id 'maven-publish'
+}
+
+android {
+    namespace 'net.meekorah.forma.components'
+    compileSdk 37
+    defaultConfig { minSdk 31 }
+    buildFeatures { compose true }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+            freeCompilerArgs.addAll(
+                "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
+                "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+                "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi"
+            )
+        }
+    }
+}
+
+dependencies {
+    api project(':forma-theme')
+    implementation platform(libs.compose.bom)
+    implementation libs.material3
+    implementation libs.graphics.shapes
+    api libs.compose.ui
+    api libs.compose.foundation
+    api libs.material.icons.extended
+    api libs.compose.ui.graphics
+    implementation libs.coil.compose
+    implementation libs.core.ktx
+
+    testImplementation libs.junit
+    testImplementation libs.robolectric
+    testImplementation libs.roborazzi.core
+    testImplementation libs.roborazzi.compose
+    testImplementation libs.roborazzi.rule
+    testImplementation platform(libs.compose.bom)
+    testImplementation libs.compose.ui.test.junit4
+
+    debugImplementation libs.compose.ui.test.manifest
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'net.meekorah.forma'
+                artifactId = 'forma-components'
+                version = findProperty('formaVersion') ?: '1.0.0'
+            }
+        }
+    }
+}
