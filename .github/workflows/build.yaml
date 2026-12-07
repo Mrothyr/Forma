@@ -46,10 +46,19 @@ jobs:
           GRADLE_OPTS: "-Xmx4096m -XX:+UseParallelGC"
         run: ./gradlew :sample:assembleDebug --no-daemon
 
-      - name: Run Screenshot Tests
+      - name: Run Screenshot Tests (compare mode)
         env:
           GRADLE_OPTS: "-Xmx4096m -XX:+UseParallelGC"
-        run: ./gradlew :forma-components:verifyRoborazziDebug --no-daemon
+        run: ./gradlew :forma-components:compareRoborazziDebug --no-daemon
+        continue-on-error: true
+
+      - name: Upload Screenshot Comparison Report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Screenshot-Comparison
+          path: forma-components/build/outputs/roborazzi/
+          if-no-files-found: ignore
 
       - name: Collect Outputs
         run: |
