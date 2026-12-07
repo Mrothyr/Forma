@@ -27,7 +27,6 @@
             android:name="net.meekorah.forma.provider.FormaThemeProvider"
             android:authorities="net.meekorah.forma.theme"
             android:exported="true"
-            android:readPermission="net.meekorah.forma.permission.THEME"
             android:writePermission="net.meekorah.forma.permission.THEME" />
     </application>
 </manifest>
