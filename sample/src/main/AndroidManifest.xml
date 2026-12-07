@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <permission
+        android:name="net.meekorah.forma.permission.THEME"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="net.meekorah.forma.permission.THEME" />
+
+    <application
+        android:allowBackup="false"
+        android:label="Forma Sample"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FormaSample">
+
+        <activity
+            android:name=".SampleActivity"
+            android:exported="true"
+            android:theme="@style/Theme.FormaSample">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:name="net.meekorah.forma.provider.FormaThemeProvider"
+            android:authorities="net.meekorah.forma.theme"
+            android:exported="true"
+            android:readPermission="net.meekorah.forma.permission.THEME"
+            android:writePermission="net.meekorah.forma.permission.THEME" />
+    </application>
+</manifest>
