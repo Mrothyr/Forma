@@ -19,7 +19,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import kotlinx.coroutines.launch
 import net.meekorah.forma.FormaConfigSnapshot
 
-private val tabs = listOf("Catalog", "Theme")
+private val tabs = listOf("Theme", "Catalog")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -36,7 +36,7 @@ fun SampleApp(
         topBar = {
             Column {
                 TopAppBar(
-                    title = { Text("Forma Sample") },
+                    title = { Text("Forma Settings") },
                     scrollBehavior = scrollBehavior
                 )
                 PrimaryTabRow(selectedTabIndex = pagerState.currentPage) {
@@ -58,8 +58,8 @@ fun SampleApp(
                 .padding(innerPadding)
         ) { page ->
             when (page) {
-                0 -> CatalogTab()
-                1 -> ThemeTab(state = state, onEvent = onEvent)
+                0 -> ThemeTab(state = state, onEvent = onEvent)
+                1 -> CatalogTab()
             }
         }
     }
