@@ -654,9 +654,15 @@ fun FormaListItem(
         FormaListItemDefaults.Spacing
     }
 
+    val frameStyle = net.meekorah.forma.LocalFormaFrameStyle.current
+    val elevationStyle = net.meekorah.forma.LocalFormaElevationStyle.current
+    val insideFrame = LocalInsideFormaFrame.current
+
     val baseContainer = when {
         containerColor.isSpecified -> containerColor
         selected -> MaterialTheme.colorScheme.secondaryContainer
+        !insideFrame && frameStyle == net.meekorah.forma.FormaFrameStyle.Card ->
+            MaterialTheme.colorScheme.surfaceContainerLow
         else -> Color.Transparent
     }
     val effectiveContainer = if (selectable || selected) {
@@ -675,7 +681,7 @@ fun FormaListItem(
     val resolvedRole = role ?: if (selectable) Role.Checkbox else Role.Button
 
     val roundness = LocalCardRoundness.current
-    val restCorner = formaCornerDp(24, roundness)
+    val restCorner = formaCornerDp(20, roundness)
     val itemShape = remember(restCorner) { RoundedCornerShape(restCorner) }
 
     val hasClickAction = (onClick != null || onLongClick != null) && enabled
@@ -704,6 +710,17 @@ fun FormaListItem(
             )
     } else Modifier
 
+    val surfaceElevation = if (!insideFrame && frameStyle == net.meekorah.forma.FormaFrameStyle.Card) {
+        formaElevationDp(elevationStyle)
+    } else {
+        FormaElevation.Flat
+    }
+    val surfaceBorder = if (!insideFrame && frameStyle == net.meekorah.forma.FormaFrameStyle.Outlined) {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    } else {
+        null
+    }
+
     Surface(
         color = effectiveContainer,
         contentColor = if (selected) {
@@ -712,7 +729,8 @@ fun FormaListItem(
             LocalContentColor.current
         },
         shape = itemShape,
-        shadowElevation = FormaElevation.Flat,
+        shadowElevation = surfaceElevation,
+        border = surfaceBorder,
         modifier = modifier
             .fillMaxWidth()
             .then(clickModifier)
