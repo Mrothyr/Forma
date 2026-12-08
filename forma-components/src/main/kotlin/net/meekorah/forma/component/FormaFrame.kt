@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
@@ -20,6 +22,9 @@ import net.meekorah.forma.FormaFrameStyle
 import net.meekorah.forma.LocalCardRoundness
 import net.meekorah.forma.LocalFormaElevationStyle
 import net.meekorah.forma.LocalFormaFrameStyle
+
+/** True when content is rendered inside a [FormaFrame]. */
+val LocalInsideFormaFrame = compositionLocalOf { false }
 
 /**
  * Renders content inside a semantic frame. The frame style comes from
@@ -40,34 +45,36 @@ fun FormaFrame(
     val roundness = LocalCardRoundness.current
     val shape = formaGroupedItemShape(index, total, roundness)
 
-    when (frameStyle) {
-        FormaFrameStyle.Card -> Surface(
-            modifier = modifier,
-            shape = shape,
-            color = containerColor,
-            shadowElevation = formaElevationDp(elevationStyle)
-        ) {
-            Box(Modifier.fillMaxWidth(), content = content)
+    CompositionLocalProvider(LocalInsideFormaFrame provides true) {
+        when (frameStyle) {
+            FormaFrameStyle.Card -> Surface(
+                modifier = modifier,
+                shape = shape,
+                color = containerColor,
+                shadowElevation = formaElevationDp(elevationStyle)
+            ) {
+                Box(Modifier.fillMaxWidth(), content = content)
+            }
+
+            FormaFrameStyle.Outlined -> Surface(
+                modifier = modifier,
+                shape = shape,
+                color = Color.Transparent,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Box(Modifier.fillMaxWidth(), content = content)
+            }
+
+            FormaFrameStyle.Divider -> Box(
+                modifier = Modifier.fillMaxWidth().then(modifier),
+                content = content
+            )
+
+            FormaFrameStyle.None -> Box(
+                modifier = Modifier.fillMaxWidth().then(modifier),
+                content = content
+            )
         }
-
-        FormaFrameStyle.Outlined -> Surface(
-            modifier = modifier,
-            shape = shape,
-            color = Color.Transparent,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-        ) {
-            Box(Modifier.fillMaxWidth(), content = content)
-        }
-
-        FormaFrameStyle.Divider -> Box(
-            modifier = Modifier.fillMaxWidth().then(modifier),
-            content = content
-        )
-
-        FormaFrameStyle.None -> Box(
-            modifier = Modifier.fillMaxWidth().then(modifier),
-            content = content
-        )
     }
 }
 
