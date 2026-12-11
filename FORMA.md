@@ -60,7 +60,7 @@ rather than hardcoded values.
 | **Density** | `Compact` / `Standard` / `Comfortable` — drives all padding, gaps, min-heights via `FormaSpacing` |
 | **Elevation** | `Flat` / `Subtle` / `Raised` — global shadow strategy |
 | **Input style** | `Filled` / `Outlined` — text field appearance |
-| **Components** | 16 composable files: avatar, dialogs, list items, switches, chips, sliders, swipe actions, reorderable grids, top bars, FABs, loading states, empty states |
+| **Components** | 18 composable files: avatar, dialogs, list items, switches, chips, sliders, buttons, navigation bar, swipe actions, reorderable grids, top bars, FABs, loading states, empty states |
 | **Screen templates** | `FormaListScreen`, `FormaDetailScreen` — Scaffold + TopBar + Content patterns with spacing driven by density |
 
 ### Phase 3 — Publish-Ready Framework (complete)
@@ -212,6 +212,12 @@ FormaTheme(config = config) { /* ... */ }
 | `FormaExpressiveButton` | Rounded button with press morph |
 | `FormaColorSwatchRow` | Horizontal color swatch selector |
 | `FormaPreviewTile` | Preview tile for settings |
+| `FormaTextField` | Text field respecting input style (filled/outlined) with Forma-scaled corners |
+| `FormaTextFieldListItem` | List item with inline text field |
+| `FormaActionButton` | Action button with four emphasis styles (Filled/Tonal/Outlined/Text) and destructive variant |
+| `FormaTonalIconButton` | Tonal icon button with Forma-scaled corners |
+| `FormaNavigationBar` | Bottom navigation bar with semantic M3 colors |
+| `FormaNavigationBarItem` | Navigation bar item with pre-configured indicator colors |
 | `FormaMenuTopAppBar` | Top app bar with back button |
 | `FormaFloatingActionButton` | FAB with optional blur |
 | `FormaScrollToTopButton` | Animated scroll-to-top |
