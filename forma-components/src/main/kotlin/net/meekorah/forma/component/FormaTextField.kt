@@ -4,12 +4,7 @@
  */
 package net.meekorah.forma.component
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -21,11 +16,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import net.meekorah.forma.FormaInputStyle
 import net.meekorah.forma.LocalCardRoundness
@@ -36,6 +29,11 @@ import net.meekorah.forma.shape.formaCornerDp
  * Forma-styled text field that respects [LocalFormaInputStyle] to render
  * either a filled (M3 [TextField]) or outlined (M3 [OutlinedTextField]) variant.
  * Shape scales with [LocalCardRoundness] via [formaCornerDp].
+ *
+ * Fills max width by default when no custom [modifier] is supplied.
+ * The filled variant uses [surfaceContainerLow][androidx.compose.material3.ColorScheme.surfaceContainerLow]
+ * (unfocused) and [surfaceContainerHigh][androidx.compose.material3.ColorScheme.surfaceContainerHigh]
+ * (focused) as container colors.
  */
 @Composable
 fun FormaTextField(
@@ -130,8 +128,9 @@ fun FormaTextField(
 
 /**
  * List-item variant of [FormaTextField] for settings-style layouts.
- * Shows headline and optional supporting text on the left with a compact
- * text field on the right.
+ * Delegates to [FormaListItem] so it inherits frame integration, density
+ * adaptation, and accessibility semantics. Shows a compact text field as
+ * trailing content.
  */
 @Composable
 fun FormaTextFieldListItem(
@@ -144,45 +143,28 @@ fun FormaTextFieldListItem(
     enabled: Boolean = true,
     singleLine: Boolean = true,
     isError: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    headlineMaxLines: Int = 3,
+    supportingMaxLines: Int = Int.MAX_VALUE
 ) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(
-                horizontal = FormaListItemDefaults.HorizontalPadding,
-                vertical = FormaListItemDefaults.VerticalPadding
-            ),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (leadingIcon != null) {
-            FormaLeadingIconTile(icon = leadingIcon)
-            Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
-        }
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = headline,
-                style = FormaListItemDefaults.headlineStyle(),
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
+    FormaListItem(
+        headline = headline,
+        supporting = supporting,
+        leadingIcon = leadingIcon,
+        modifier = modifier,
+        enabled = enabled,
+        headlineMaxLines = headlineMaxLines,
+        supportingMaxLines = supportingMaxLines,
+        trailingContent = {
+            FormaTextField(
+                value = value,
+                onValueChange = onValueChange,
+                modifier = Modifier.widthIn(max = 160.dp),
+                enabled = enabled,
+                singleLine = singleLine,
+                isError = isError,
+                keyboardOptions = keyboardOptions
             )
-            if (supporting != null) {
-                Text(
-                    text = supporting,
-                    style = FormaListItemDefaults.supportingStyle(),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
         }
-        Spacer(modifier = Modifier.width(FormaListItemDefaults.TrailingSpacing))
-        FormaTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = Modifier.widthIn(max = 160.dp),
-            enabled = enabled,
-            singleLine = singleLine,
-            isError = isError,
-            keyboardOptions = keyboardOptions
-        )
-    }
+    )
 }
