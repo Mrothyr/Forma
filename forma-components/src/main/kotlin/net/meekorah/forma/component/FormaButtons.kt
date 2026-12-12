@@ -5,6 +5,7 @@
 package net.meekorah.forma.component
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
@@ -23,9 +24,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.meekorah.forma.LocalCardRoundness
+import net.meekorah.forma.LocalFormaOverlayMode
 import net.meekorah.forma.shape.formaCornerDp
 
 // ---------------------------------------------------------------------------
@@ -56,6 +60,7 @@ enum class FormaActionButtonStyle {
  * @param icon Optional leading icon.
  * @param enabled Whether the button is interactive.
  * @param destructive When `true`, tints the button with the error color scheme.
+ * @param contentPadding Override internal content padding.
  */
 @Composable
 fun FormaActionButton(
@@ -65,9 +70,11 @@ fun FormaActionButton(
     style: FormaActionButtonStyle = FormaActionButtonStyle.Filled,
     icon: ImageVector? = null,
     enabled: Boolean = true,
-    destructive: Boolean = false
+    destructive: Boolean = false,
+    contentPadding: PaddingValues = ButtonDefaults.ContentPadding
 ) {
     val roundness = LocalCardRoundness.current
+    val isOverlay = LocalFormaOverlayMode.current
     val shape = RoundedCornerShape(formaCornerDp(16, roundness))
 
     val content: @Composable RowScope.() -> Unit = {
@@ -98,6 +105,7 @@ fun FormaActionButton(
                 enabled = enabled,
                 shape = shape,
                 colors = colors,
+                contentPadding = contentPadding,
                 content = content
             )
         }
@@ -117,22 +125,25 @@ fun FormaActionButton(
                 enabled = enabled,
                 shape = shape,
                 colors = colors,
+                contentPadding = contentPadding,
                 content = content
             )
         }
 
         FormaActionButtonStyle.Outlined -> {
-            val colors = if (destructive) {
-                ButtonDefaults.outlinedButtonColors(
+            val colors = when {
+                destructive -> ButtonDefaults.outlinedButtonColors(
                     contentColor = MaterialTheme.colorScheme.error
                 )
-            } else {
-                ButtonDefaults.outlinedButtonColors()
+                isOverlay -> ButtonDefaults.outlinedButtonColors(
+                    contentColor = Color.White
+                )
+                else -> ButtonDefaults.outlinedButtonColors()
             }
-            val border = if (destructive) {
-                BorderStroke(1.dp, MaterialTheme.colorScheme.error)
-            } else {
-                ButtonDefaults.outlinedButtonBorder(enabled)
+            val border = when {
+                destructive -> BorderStroke(1.dp, MaterialTheme.colorScheme.error)
+                isOverlay -> BorderStroke(1.dp, Color.White.copy(alpha = 0.4f))
+                else -> ButtonDefaults.outlinedButtonBorder(enabled)
             }
             OutlinedButton(
                 onClick = onClick,
@@ -141,6 +152,7 @@ fun FormaActionButton(
                 shape = shape,
                 colors = colors,
                 border = border,
+                contentPadding = contentPadding,
                 content = content
             )
         }
@@ -159,6 +171,7 @@ fun FormaActionButton(
                 enabled = enabled,
                 shape = shape,
                 colors = colors,
+                contentPadding = contentPadding,
                 content = content
             )
         }
@@ -174,11 +187,18 @@ fun FormaActionButton(
  * [LocalCardRoundness]. Suitable for toolbar actions, inline icon triggers,
  * and secondary action buttons.
  *
+ * In [overlay mode][LocalFormaOverlayMode], defaults to semi-transparent white
+ * container with white icon — suitable for controls over dark/image backgrounds.
+ *
  * @param onClick Callback when tapped.
  * @param icon The icon to display.
  * @param contentDescription Accessibility description.
+ * @param shape Override button shape. Defaults to Forma-scaled rounded corners.
  * @param containerColor Override for the tonal container color.
+ *   [Color.Unspecified] uses theme-appropriate defaults (overlay-aware).
  * @param contentColor Override for the icon tint color.
+ *   [Color.Unspecified] uses theme-appropriate defaults (overlay-aware).
+ * @param iconSize Size of the icon inside the button.
  * @param enabled Whether the button is interactive.
  */
 @Composable
@@ -187,27 +207,40 @@ fun FormaTonalIconButton(
     icon: ImageVector,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
-    containerColor: Color = MaterialTheme.colorScheme.secondaryContainer,
-    contentColor: Color = MaterialTheme.colorScheme.onSecondaryContainer,
+    shape: Shape? = null,
+    containerColor: Color = Color.Unspecified,
+    contentColor: Color = Color.Unspecified,
+    iconSize: Dp = 20.dp,
     enabled: Boolean = true
 ) {
     val roundness = LocalCardRoundness.current
-    val shape = RoundedCornerShape(formaCornerDp(14, roundness))
+    val isOverlay = LocalFormaOverlayMode.current
+    val resolvedShape = shape ?: RoundedCornerShape(formaCornerDp(14, roundness))
+    val resolvedContainer = when {
+        containerColor != Color.Unspecified -> containerColor
+        isOverlay -> Color.White.copy(alpha = 0.15f)
+        else -> MaterialTheme.colorScheme.secondaryContainer
+    }
+    val resolvedContent = when {
+        contentColor != Color.Unspecified -> contentColor
+        isOverlay -> Color.White
+        else -> MaterialTheme.colorScheme.onSecondaryContainer
+    }
 
     FilledTonalIconButton(
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,
-        shape = shape,
+        shape = resolvedShape,
         colors = IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = containerColor,
-            contentColor = contentColor
+            containerColor = resolvedContainer,
+            contentColor = resolvedContent
         )
     ) {
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(iconSize)
         )
     }
 }

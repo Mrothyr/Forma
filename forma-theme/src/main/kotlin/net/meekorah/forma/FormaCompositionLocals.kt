@@ -45,3 +45,7 @@ val LocalFormaElevationStyle = compositionLocalOf { FormaElevationStyle.Flat }
 
 /** Text input field visual style. Default: [FormaInputStyle.Filled]. */
 val LocalFormaInputStyle = compositionLocalOf { FormaInputStyle.Filled }
+
+/** When `true`, components are inside an immersive overlay (dark background, photo viewer, etc.).
+ *  Buttons adapt to semi-transparent styling automatically. Default: `false`. */
+val LocalFormaOverlayMode = compositionLocalOf { false }

@@ -390,13 +390,26 @@ fun FormaExpressiveCard(
 // FormaDivider
 // ---------------------------------------------------------------------------
 
-/** Thin horizontal divider using the current outline-variant color. */
+/**
+ * Thin horizontal divider using the current outline-variant color.
+ *
+ * @param modifier Modifier applied to the divider.
+ * @param color Divider color override.
+ * @param visible Explicit visibility override. When `null`, visibility is derived
+ *   from [LocalFormaFrameStyle] — shown only in [FormaFrameStyle.Divider] mode.
+ */
 @Composable
 fun FormaDivider(
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.outlineVariant,
     visible: Boolean? = null
 ) {
+    val frameStyle = net.meekorah.forma.LocalFormaFrameStyle.current
+    val show = visible ?: (frameStyle == net.meekorah.forma.FormaFrameStyle.Divider ||
+        frameStyle == net.meekorah.forma.FormaFrameStyle.None)
+    if (show) {
+        HorizontalDivider(modifier = modifier, color = color)
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -1006,6 +1019,45 @@ fun FormaFilterChip(
         } else {
             null
         },
+        border = null,
+        elevation = null
+    )
+}
+
+/**
+ * Overload accepting a composable [label] lambda for dynamic content
+ * (e.g. labels with live counts or formatted text).
+ */
+@Composable
+fun FormaFilterChip(
+    selected: Boolean,
+    onClick: () -> Unit,
+    label: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    leadingIcon: @Composable (() -> Unit)? = null,
+    enabled: Boolean = true
+) {
+    val roundness = LocalCardRoundness.current
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = label,
+        shapes = FilterChipDefaults.shapes(
+            shape = RoundedCornerShape(formaCornerDp(FormaShapeDefaults.BaseLargeIncreased, roundness)),
+            selectedShape = RoundedCornerShape(formaCornerDp(FormaShapeDefaults.BaseSmall, roundness)),
+            pressedShape = RoundedCornerShape(formaCornerDp(FormaShapeDefaults.BaseExtraSmall, roundness))
+        ),
+        modifier = modifier,
+        enabled = enabled,
+        colors = FilterChipDefaults.filterChipColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            selectedContainerColor = MaterialTheme.colorScheme.primary,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary
+        ),
+        leadingIcon = leadingIcon,
         border = null,
         elevation = null
     )

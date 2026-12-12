@@ -60,7 +60,7 @@ rather than hardcoded values.
 | **Density** | `Compact` / `Standard` / `Comfortable` — drives all padding, gaps, min-heights via `FormaSpacing` |
 | **Elevation** | `Flat` / `Subtle` / `Raised` — global shadow strategy |
 | **Input style** | `Filled` / `Outlined` — text field appearance |
-| **Components** | 18 composable files: avatar, dialogs, list items, switches, chips, sliders, buttons, navigation bar, swipe actions, reorderable grids, top bars, FABs, loading states, empty states |
+| **Components** | 20 composable files: avatar, dialogs, list items, switches, chips, sliders, buttons, navigation bar, overlay, swipe actions, reorderable grids, top bars, FABs, loading states, empty states |
 | **Screen templates** | `FormaListScreen`, `FormaDetailScreen` — Scaffold + TopBar + Content patterns with spacing driven by density |
 
 ### Phase 3 — Publish-Ready Framework (complete)
@@ -186,7 +186,7 @@ FormaTheme(config = config) { /* ... */ }
 | `formaTypography()` | Function | Scaled Material typography |
 | `FormaMotion` | Object | Composable animation specs |
 | `FormaStaticMotion` | Object | Non-composable animation specs |
-| 9 CompositionLocals | — | Theme value injection |
+| 10 CompositionLocals | — | Theme value injection (incl. `LocalFormaOverlayMode`) |
 
 ### forma-components
 
@@ -206,7 +206,7 @@ FormaTheme(config = config) { /* ... */ }
 | `FormaBottomSheet` | Modal bottom sheet |
 | `FormaDropdownMenu` | Dropdown menu |
 | `FormaSwitch` | Material switch with checkmark |
-| `FormaFilterChip` | Filter chip with morph animation |
+| `FormaFilterChip` | Filter chip with morph animation (string-label and composable-label overloads) |
 | `FormaToggleButton` | Toggle with shape animation |
 | `FormaSegmentedOptionRow` | Segmented button row |
 | `FormaExpressiveButton` | Rounded button with press morph |
@@ -214,8 +214,10 @@ FormaTheme(config = config) { /* ... */ }
 | `FormaPreviewTile` | Preview tile for settings |
 | `FormaTextField` | Text field respecting input style (filled/outlined) with Forma-scaled corners |
 | `FormaTextFieldListItem` | List item with inline text field |
-| `FormaActionButton` | Action button with four emphasis styles (Filled/Tonal/Outlined/Text) and destructive variant |
-| `FormaTonalIconButton` | Tonal icon button with Forma-scaled corners |
+| `FormaActionButton` | Action button with four emphasis styles (Filled/Tonal/Outlined/Text), destructive variant, overlay-aware |
+| `FormaTonalIconButton` | Tonal icon button with Forma-scaled corners, overlay-aware styling |
+| `FormaImmersiveOverlay` | Full-screen overlay container — sets `LocalFormaOverlayMode`, nested components auto-adapt |
+| `FormaDivider` | Horizontal divider with frame-style-aware visibility |
 | `FormaNavigationBar` | Bottom navigation bar with semantic M3 colors |
 | `FormaNavigationBarItem` | Navigation bar item with pre-configured indicator colors |
 | `FormaMenuTopAppBar` | Top app bar with back button |
