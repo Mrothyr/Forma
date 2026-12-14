@@ -17,6 +17,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -44,6 +45,7 @@ fun FormaTextField(
     placeholder: String? = null,
     supportingText: String? = null,
     leadingIcon: ImageVector? = null,
+    leadingContent: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
     isError: Boolean = false,
     enabled: Boolean = true,
@@ -53,7 +55,8 @@ fun FormaTextField(
     minLines: Int = 1,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    visualTransformation: VisualTransformation = VisualTransformation.None
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    embedded: Boolean = false
 ) {
     val inputStyle = LocalFormaInputStyle.current
     val roundness = LocalCardRoundness.current
@@ -68,11 +71,41 @@ fun FormaTextField(
     val supportingContent: (@Composable () -> Unit)? = supportingText?.let {
         { Text(text = it) }
     }
-    val leadingContent: (@Composable () -> Unit)? = leadingIcon?.let {
-        { Icon(imageVector = it, contentDescription = null) }
-    }
+    val resolvedLeading: (@Composable () -> Unit)? = leadingContent
+        ?: leadingIcon?.let { { Icon(imageVector = it, contentDescription = null) } }
 
     val resolvedModifier = if (modifier === Modifier) Modifier.fillMaxWidth() else modifier
+
+    if (embedded) {
+        TextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = resolvedModifier,
+            label = labelContent,
+            placeholder = placeholderContent,
+            supportingText = supportingContent,
+            leadingIcon = resolvedLeading,
+            trailingIcon = trailingIcon,
+            isError = isError,
+            enabled = enabled,
+            readOnly = readOnly,
+            singleLine = singleLine,
+            maxLines = maxLines,
+            minLines = minLines,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            visualTransformation = visualTransformation,
+            shape = shape,
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                disabledContainerColor = Color.Transparent,
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent
+            )
+        )
+        return
+    }
 
     when (inputStyle) {
         FormaInputStyle.Filled -> {
@@ -83,7 +116,7 @@ fun FormaTextField(
                 label = labelContent,
                 placeholder = placeholderContent,
                 supportingText = supportingContent,
-                leadingIcon = leadingContent,
+                leadingIcon = resolvedLeading,
                 trailingIcon = trailingIcon,
                 isError = isError,
                 enabled = enabled,
@@ -109,7 +142,7 @@ fun FormaTextField(
                 label = labelContent,
                 placeholder = placeholderContent,
                 supportingText = supportingContent,
-                leadingIcon = leadingContent,
+                leadingIcon = resolvedLeading,
                 trailingIcon = trailingIcon,
                 isError = isError,
                 enabled = enabled,
