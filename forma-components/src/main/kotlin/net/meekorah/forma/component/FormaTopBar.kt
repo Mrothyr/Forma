@@ -37,8 +37,8 @@ fun FormaMenuTopAppBar(
     scrollBehavior: TopAppBarScrollBehavior? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
-    TopAppBar(
-        title = {
+    FormaTopAppBar(
+        titleContent = {
             Text(
                 text = text,
                 fontWeight = FontWeight.Bold,
@@ -48,24 +48,49 @@ fun FormaMenuTopAppBar(
                 modifier = Modifier.padding(start = 6.dp)
             )
         },
+        onBack = onBackClick,
+        modifier = modifier,
+        backContentDescription = backContentDescription,
+        scrollBehavior = scrollBehavior,
+        actions = actions
+    )
+}
+
+/**
+ * Forma-styled top app bar with themed colors, optional rounded back button,
+ * and custom title content.
+ */
+@Composable
+fun FormaTopAppBar(
+    titleContent: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+    backContentDescription: String = "Back",
+    scrollBehavior: TopAppBarScrollBehavior? = null,
+    actions: @Composable RowScope.() -> Unit = {}
+) {
+    TopAppBar(
+        title = titleContent,
         modifier = modifier,
         navigationIcon = {
-            Surface(
-                onClick = onBackClick,
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(start = 12.dp)
-            ) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(40.dp)
+            if (onBack != null) {
+                Surface(
+                    onClick = onBack,
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(start = 12.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = backContentDescription,
-                        modifier = Modifier.size(20.dp)
-                    )
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = backContentDescription,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
             }
         },
