@@ -44,6 +44,9 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -56,6 +59,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -1023,5 +1027,78 @@ fun FormaDropdownMenuItem(
             ),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)
         )
+    }
+}
+
+// ---------------------------------------------------------------------------
+// FormaDatePickerDialog — date picker with string-based API
+// ---------------------------------------------------------------------------
+
+/**
+ * Self-contained date-picker dialog that accepts and returns dates as
+ * formatted strings.
+ *
+ * @param visible Whether the dialog is shown.
+ * @param onDismiss Called when the dialog is dismissed without selection.
+ * @param onDateSelected Called with the selected date formatted as [dateFormat].
+ * @param initialDate Initial date as [dateFormat] string, or `null` for today.
+ * @param dateFormat [java.text.SimpleDateFormat] pattern for parsing [initialDate]
+ *   and formatting the result. Defaults to `"yyyy-MM-dd"`.
+ * @param confirmText Label for the confirm button.
+ * @param dismissText Label for the dismiss button.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FormaDatePickerDialog(
+    visible: Boolean,
+    onDismiss: () -> Unit,
+    onDateSelected: (String) -> Unit,
+    initialDate: String? = null,
+    dateFormat: String = "yyyy-MM-dd",
+    confirmText: String = "OK",
+    dismissText: String = "Cancel"
+) {
+    if (!visible) return
+
+    val parsedMillis = remember(initialDate, dateFormat) {
+        if (initialDate.isNullOrBlank()) null
+        else try {
+            val sdf = java.text.SimpleDateFormat(dateFormat, java.util.Locale.US)
+            sdf.timeZone = java.util.TimeZone.getTimeZone("UTC")
+            sdf.parse(initialDate)?.time
+        } catch (_: Exception) { null }
+    }
+
+    val datePickerState = rememberDatePickerState(
+        initialSelectedDateMillis = parsedMillis ?: System.currentTimeMillis()
+    )
+
+    DatePickerDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            FormaActionButton(
+                text = confirmText,
+                style = FormaActionButtonStyle.Text,
+                onClick = {
+                    datePickerState.selectedDateMillis?.let { millis ->
+                        val sdf = java.text.SimpleDateFormat(dateFormat, java.util.Locale.US)
+                        sdf.timeZone = java.util.TimeZone.getTimeZone("UTC")
+                        val cal = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"))
+                        cal.timeInMillis = millis
+                        onDateSelected(sdf.format(cal.time))
+                    }
+                    onDismiss()
+                }
+            )
+        },
+        dismissButton = {
+            FormaActionButton(
+                text = dismissText,
+                style = FormaActionButtonStyle.Text,
+                onClick = onDismiss
+            )
+        }
+    ) {
+        DatePicker(state = datePickerState)
     }
 }
