@@ -4,13 +4,20 @@
  */
 package net.meekorah.forma.component
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -21,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.Alignment
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -59,6 +67,7 @@ enum class FormaActionButtonStyle {
  * @param style Visual emphasis level (default: [FormaActionButtonStyle.Filled]).
  * @param icon Optional leading icon.
  * @param enabled Whether the button is interactive.
+ * @param loading When `true`, replaces icon+label with an inline spinner and disables interaction.
  * @param destructive When `true`, tints the button with the error color scheme.
  * @param contentPadding Override internal content padding.
  */
@@ -70,6 +79,7 @@ fun FormaActionButton(
     style: FormaActionButtonStyle = FormaActionButtonStyle.Filled,
     icon: ImageVector? = null,
     enabled: Boolean = true,
+    loading: Boolean = false,
     destructive: Boolean = false,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding
 ) {
@@ -77,17 +87,44 @@ fun FormaActionButton(
     val isOverlay = LocalFormaOverlayMode.current
     val shape = RoundedCornerShape(formaCornerDp(16, roundness))
 
-    val content: @Composable RowScope.() -> Unit = {
-        if (icon != null) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(Modifier.width(8.dp))
-        }
-        Text(text = text, style = MaterialTheme.typography.labelLarge)
+    val spinnerColor = when (style) {
+        FormaActionButtonStyle.Filled -> if (destructive) MaterialTheme.colorScheme.onError else MaterialTheme.colorScheme.onPrimary
+        FormaActionButtonStyle.Tonal -> if (destructive) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
+        FormaActionButtonStyle.Outlined -> if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+        FormaActionButtonStyle.Text -> if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
     }
+
+    val content: @Composable RowScope.() -> Unit = {
+        AnimatedContent(
+            targetState = loading,
+            transitionSpec = { fadeIn() togetherWith fadeOut() using SizeTransform(clip = false) },
+            label = "FormaActionButtonLoading"
+        ) { isLoading ->
+            if (isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(18.dp),
+                    strokeWidth = 2.dp,
+                    color = spinnerColor
+                )
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (icon != null) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                    }
+                    Text(text = text, style = MaterialTheme.typography.labelLarge)
+                }
+            }
+        }
+    }
+
+    val effectiveEnabled = enabled && !loading
 
     when (style) {
         FormaActionButtonStyle.Filled -> {
@@ -102,7 +139,7 @@ fun FormaActionButton(
             Button(
                 onClick = onClick,
                 modifier = modifier,
-                enabled = enabled,
+                enabled = effectiveEnabled,
                 shape = shape,
                 colors = colors,
                 contentPadding = contentPadding,
@@ -122,7 +159,7 @@ fun FormaActionButton(
             FilledTonalButton(
                 onClick = onClick,
                 modifier = modifier,
-                enabled = enabled,
+                enabled = effectiveEnabled,
                 shape = shape,
                 colors = colors,
                 contentPadding = contentPadding,
@@ -143,12 +180,12 @@ fun FormaActionButton(
             val border = when {
                 destructive -> BorderStroke(1.dp, MaterialTheme.colorScheme.error)
                 isOverlay -> BorderStroke(1.dp, Color.White.copy(alpha = 0.4f))
-                else -> ButtonDefaults.outlinedButtonBorder(enabled)
+                else -> ButtonDefaults.outlinedButtonBorder(effectiveEnabled)
             }
             OutlinedButton(
                 onClick = onClick,
                 modifier = modifier,
-                enabled = enabled,
+                enabled = effectiveEnabled,
                 shape = shape,
                 colors = colors,
                 border = border,
@@ -168,7 +205,7 @@ fun FormaActionButton(
             TextButton(
                 onClick = onClick,
                 modifier = modifier,
-                enabled = enabled,
+                enabled = effectiveEnabled,
                 shape = shape,
                 colors = colors,
                 contentPadding = contentPadding,
