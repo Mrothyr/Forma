@@ -23,6 +23,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -271,6 +273,56 @@ fun FormaTonalIconButton(
         shape = resolvedShape,
         colors = IconButtonDefaults.filledTonalIconButtonColors(
             containerColor = resolvedContainer,
+            contentColor = resolvedContent
+        )
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            modifier = Modifier.size(iconSize)
+        )
+    }
+}
+
+// ---------------------------------------------------------------------------
+// FormaIconButton — plain icon button (transparent background)
+// ---------------------------------------------------------------------------
+
+/**
+ * Forma-styled plain [IconButton] with no container fill.
+ *
+ * In [overlay mode][LocalFormaOverlayMode], the icon defaults to white.
+ *
+ * @param onClick Callback when tapped.
+ * @param icon The icon to display.
+ * @param contentDescription Accessibility description.
+ * @param contentColor Override for the icon tint color.
+ *   [Color.Unspecified] uses theme-appropriate defaults (overlay-aware).
+ * @param iconSize Size of the icon inside the button.
+ * @param enabled Whether the button is interactive.
+ */
+@Composable
+fun FormaIconButton(
+    onClick: () -> Unit,
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    contentDescription: String? = null,
+    contentColor: Color = Color.Unspecified,
+    iconSize: Dp = 24.dp,
+    enabled: Boolean = true
+) {
+    val isOverlay = LocalFormaOverlayMode.current
+    val resolvedContent = when {
+        contentColor != Color.Unspecified -> contentColor
+        isOverlay -> Color.White
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    IconButton(
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
+        colors = IconButtonDefaults.iconButtonColors(
             contentColor = resolvedContent
         )
     ) {
