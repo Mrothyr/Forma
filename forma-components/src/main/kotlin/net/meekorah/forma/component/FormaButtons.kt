@@ -20,6 +20,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxColors
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -332,4 +335,33 @@ fun FormaIconButton(
             modifier = Modifier.size(iconSize)
         )
     }
+}
+
+// ---------------------------------------------------------------------------
+// FormaCheckbox — themed checkbox
+// ---------------------------------------------------------------------------
+
+/**
+ * Forma-styled [Checkbox] using theme-appropriate colors.
+ *
+ * @param checked Whether the checkbox is checked.
+ * @param onCheckedChange Called when the checked state changes, or `null` for read-only.
+ * @param enabled Whether the checkbox is interactive.
+ * @param colors Override for checkbox colors.
+ */
+@Composable
+fun FormaCheckbox(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: CheckboxColors = CheckboxDefaults.colors()
+) {
+    Checkbox(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = modifier,
+        enabled = enabled,
+        colors = colors
+    )
 }
