@@ -5,8 +5,8 @@
 package net.meekorah.forma.component
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -16,7 +16,7 @@ import net.meekorah.forma.LocalFormaOverlayMode
  * Surface item within a grouped list, using [formaGroupedItemShape] for
  * rounded top/bottom corners based on position.
  *
- * Default container color is [surfaceContainerLow][MaterialTheme.colorScheme],
+ * Default container color is [surfaceContainerLow][FormaDesign.colorScheme],
  * matching the Forma grouped-list visual language.
  */
 @Composable
@@ -31,7 +31,7 @@ fun FormaGroupedItem(
     val resolvedColor = when {
         color != Color.Unspecified -> color
         isOverlay -> Color.White.copy(alpha = 0.1f)
-        else -> MaterialTheme.colorScheme.surfaceContainerLow
+        else -> FormaDesign.colorScheme.surfaceContainerLow
     }
 
     Surface(

@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.FormaSurfaceStyle
 import net.meekorah.forma.LocalCardRoundness
 import net.meekorah.forma.LocalFormaSurfaceStyle
@@ -105,16 +106,16 @@ object FormaListItemDefaults {
     val TrailingIconSize: Dp = 22.dp
 
     @Composable
-    fun headlineStyle(): TextStyle = MaterialTheme.typography.titleMedium
+    fun headlineStyle(): TextStyle = FormaDesign.typography.titleMedium
 
     @Composable
-    fun supportingStyle(): TextStyle = MaterialTheme.typography.bodyMedium
+    fun supportingStyle(): TextStyle = FormaDesign.typography.bodyMedium
 
     @Composable
-    fun metaStyle(): TextStyle = MaterialTheme.typography.labelMedium
+    fun metaStyle(): TextStyle = FormaDesign.typography.labelMedium
 
     @Composable
-    fun shape(): Shape = MaterialTheme.shapes.extraLarge
+    fun shape(): Shape = FormaDesign.shapes.extraLarge
 }
 
 // ---------------------------------------------------------------------------
@@ -169,7 +170,7 @@ fun FormaGroupedCardContainer(
     index: Int,
     total: Int,
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    containerColor: Color = FormaDesign.colorScheme.surfaceContainerLow,
     cornerRadius: Dp = formaCornerDp(20, LocalCardRoundness.current),
     innerCorner: Dp = formaCornerDp(4, LocalCardRoundness.current),
     content: @Composable BoxScope.() -> Unit
@@ -188,7 +189,7 @@ fun FormaGroupedCardContainer(
 fun FormaGroupedCardContainer(
     shape: Shape,
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    containerColor: Color = FormaDesign.colorScheme.surfaceContainerLow,
     content: @Composable BoxScope.() -> Unit
 ) {
     Box(
@@ -227,7 +228,7 @@ fun FormaExpressiveGroup(
     title: String? = null,
     icon: ImageVector? = null,
     headerPadding: PaddingValues = PaddingValues(top = 16.dp, bottom = 4.dp),
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    containerColor: Color = FormaDesign.colorScheme.surfaceContainerLow,
     content: @Composable FormaGroupScope.() -> Unit
 ) {
     val scope = FormaGroupScope()
@@ -264,7 +265,7 @@ fun FormaExpressiveGroup(
                 if (frameStyle == net.meekorah.forma.FormaFrameStyle.Divider && index < total - 1) {
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = 16.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+                        color = FormaDesign.colorScheme.outlineVariant.copy(alpha = 0.35f)
                     )
                 }
             }
@@ -297,19 +298,19 @@ fun FormaLeadingIconTile(
     val tileSize = if (size == FormaIconTileSize.Large) 64.dp else 44.dp
     val iconSize = if (size == FormaIconTileSize.Large) 32.dp else 20.dp
     val shape = if (size == FormaIconTileSize.Large) {
-        MaterialTheme.shapes.largeIncreased
+        FormaDesign.shapes.largeIncreased
     } else {
-        MaterialTheme.shapes.medium
+        FormaDesign.shapes.medium
     }
     val resolvedContainer = when {
         containerColor.isSpecified -> containerColor
-        selected -> MaterialTheme.colorScheme.primary
-        else -> MaterialTheme.colorScheme.secondaryContainer
+        selected -> FormaDesign.colorScheme.primary
+        else -> FormaDesign.colorScheme.secondaryContainer
     }
     val resolvedContent = when {
         contentColor.isSpecified -> contentColor
-        selected -> MaterialTheme.colorScheme.onPrimary
-        else -> MaterialTheme.colorScheme.onSecondaryContainer
+        selected -> FormaDesign.colorScheme.onPrimary
+        else -> FormaDesign.colorScheme.onSecondaryContainer
     }
     Surface(
         modifier = modifier.size(tileSize),
@@ -319,7 +320,7 @@ fun FormaLeadingIconTile(
         shadowElevation = FormaElevation.Flat
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Icon(
+            FormaIcon(
                 imageVector = icon,
                 contentDescription = contentDescription,
                 modifier = Modifier.size(iconSize)
@@ -339,7 +340,7 @@ fun FormaExpressiveCard(
     title: String? = null,
     icon: ImageVector? = null,
     shape: Shape? = null,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    containerColor: Color = FormaDesign.colorScheme.surfaceContainerLow,
     isCompact: Boolean = false,
     showCards: Boolean? = null,
     content: @Composable ColumnScope.() -> Unit
@@ -401,7 +402,7 @@ fun FormaExpressiveCard(
 @Composable
 fun FormaDivider(
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.outlineVariant,
+    color: Color = FormaDesign.colorScheme.outlineVariant,
     visible: Boolean? = null
 ) {
     val frameStyle = net.meekorah.forma.LocalFormaFrameStyle.current
@@ -434,19 +435,19 @@ fun FormaSectionHeader(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (icon != null) {
-                Icon(
+                FormaIcon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = FormaDesign.colorScheme.primary,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(Modifier.width(8.dp))
             }
             if (title.isNotEmpty()) {
-                Text(
+                FormaText(
                     text = title,
-                    style = MaterialTheme.typography.labelLargeEmphasized,
-                    color = MaterialTheme.colorScheme.primary
+                    style = FormaDesign.typography.labelLargeEmphasized,
+                    color = FormaDesign.colorScheme.primary
                 )
             }
         }
@@ -480,21 +481,21 @@ fun FormaResetButton(
             .height(52.dp),
         shape = shape,
         colors = ButtonDefaults.filledTonalButtonColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            contentColor = MaterialTheme.colorScheme.onSurface
+            containerColor = FormaDesign.colorScheme.surfaceContainerHighest,
+            contentColor = FormaDesign.colorScheme.onSurface
         ),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp)
     ) {
-        Icon(
+        FormaIcon(
             imageVector = icon,
             contentDescription = null,
             modifier = Modifier.size(20.dp),
-            tint = MaterialTheme.colorScheme.primary
+            tint = FormaDesign.colorScheme.primary
         )
         Spacer(modifier = Modifier.width(10.dp))
-        Text(
+        FormaText(
             text = text,
-            style = MaterialTheme.typography.labelLarge,
+            style = FormaDesign.typography.labelLarge,
             fontWeight = FontWeight.SemiBold
         )
     }
@@ -511,8 +512,8 @@ fun FormaExpressiveButton(
     icon: ImageVector? = null,
     painter: Painter? = null,
     label: String? = null,
-    containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
-    contentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
+    containerColor: Color = FormaDesign.colorScheme.primaryContainer,
+    contentColor: Color = FormaDesign.colorScheme.onPrimaryContainer,
     size: Dp = 64.dp,
     iconSize: Dp = 24.dp,
     modifier: Modifier = Modifier,
@@ -546,9 +547,9 @@ fun FormaExpressiveButton(
         contentColor.copy(alpha = 0.38f)
     }
     val effectiveLabelColor = if (enabled) {
-        MaterialTheme.colorScheme.onSurface
+        FormaDesign.colorScheme.onSurface
     } else {
-        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+        FormaDesign.colorScheme.onSurface.copy(alpha = 0.38f)
     }
 
     Column(
@@ -574,14 +575,14 @@ fun FormaExpressiveButton(
         ) {
             Box(contentAlignment = Alignment.Center) {
                 if (icon != null) {
-                    Icon(
+                    FormaIcon(
                         imageVector = icon,
                         contentDescription = null,
                         modifier = Modifier.size(iconSize),
                         tint = effectiveContentColor
                     )
                 } else if (painter != null) {
-                    Icon(
+                    FormaIcon(
                         painter = painter,
                         contentDescription = null,
                         modifier = Modifier.size(iconSize),
@@ -592,9 +593,9 @@ fun FormaExpressiveButton(
         }
         if (label != null) {
             Spacer(modifier = Modifier.height(8.dp))
-            Text(
+            FormaText(
                 text = label,
-                style = MaterialTheme.typography.labelMediumEmphasized,
+                style = FormaDesign.typography.labelMediumEmphasized,
                 color = effectiveLabelColor,
                 textAlign = TextAlign.Center,
                 maxLines = labelMaxLines,
@@ -673,9 +674,9 @@ fun FormaListItem(
 
     val baseContainer = when {
         containerColor.isSpecified -> containerColor
-        selected -> MaterialTheme.colorScheme.secondaryContainer
+        selected -> FormaDesign.colorScheme.secondaryContainer
         !insideFrame && frameStyle == net.meekorah.forma.FormaFrameStyle.Card ->
-            MaterialTheme.colorScheme.surfaceContainerLow
+            FormaDesign.colorScheme.surfaceContainerLow
         else -> Color.Transparent
     }
     val effectiveContainer = if (selectable || selected) {
@@ -729,7 +730,7 @@ fun FormaListItem(
         FormaElevation.Flat
     }
     val surfaceBorder = if (!insideFrame && frameStyle == net.meekorah.forma.FormaFrameStyle.Outlined) {
-        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        BorderStroke(1.dp, FormaDesign.colorScheme.outlineVariant)
     } else {
         null
     }
@@ -737,7 +738,7 @@ fun FormaListItem(
     Surface(
         color = effectiveContainer,
         contentColor = if (selected) {
-            MaterialTheme.colorScheme.onSecondaryContainer
+            FormaDesign.colorScheme.onSecondaryContainer
         } else {
             LocalContentColor.current
         },
@@ -772,14 +773,14 @@ fun FormaListItem(
                 Surface(
                     modifier = Modifier.size(avatarSize),
                     shape = checkShape,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = FormaDesign.colorScheme.primary,
                     shadowElevation = FormaElevation.Flat
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(
+                        FormaIcon(
                             imageVector = Icons.Default.Check,
                             contentDescription = selectedItemDescription,
-                            tint = MaterialTheme.colorScheme.onPrimary,
+                            tint = FormaDesign.colorScheme.onPrimary,
                             modifier = Modifier.size(24.dp)
                         )
                     }
@@ -791,7 +792,7 @@ fun FormaListItem(
             }
 
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                FormaText(
                     text = headline,
                     style = headlineStyle,
                     color = headlineColor,
@@ -799,19 +800,19 @@ fun FormaListItem(
                     overflow = TextOverflow.Ellipsis
                 )
                 if (!supporting.isNullOrBlank()) {
-                    Text(
+                    FormaText(
                         text = supporting,
                         style = FormaListItemDefaults.supportingStyle(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = FormaDesign.colorScheme.onSurfaceVariant,
                         maxLines = supportingMaxLines,
                         overflow = if (supportingMaxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis
                     )
                 }
                 if (!supporting2.isNullOrBlank()) {
-                    Text(
+                    FormaText(
                         text = supporting2,
                         style = FormaListItemDefaults.metaStyle(),
-                        color = MaterialTheme.colorScheme.primary,
+                        color = FormaDesign.colorScheme.primary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 2.dp)
@@ -822,10 +823,10 @@ fun FormaListItem(
 
             if (trailingIcon != null) {
                 Spacer(modifier = Modifier.width(FormaListItemDefaults.TrailingSpacing))
-                Icon(
+                FormaIcon(
                     imageVector = trailingIcon,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = FormaDesign.colorScheme.primary,
                     modifier = Modifier.size(FormaListItemDefaults.TrailingIconSize)
                 )
             }
@@ -856,7 +857,7 @@ fun FormaSwitch(
         enabled = enabled,
         thumbContent = if (checked) {
             {
-                Icon(
+                FormaIcon(
                     imageVector = Icons.Default.Check,
                     contentDescription = null,
                     modifier = Modifier.size(SwitchDefaults.IconSize)
@@ -950,10 +951,10 @@ fun FormaSelectListItem(
                 preview(selectedValue)
                 Spacer(modifier = Modifier.width(FormaListItemDefaults.TrailingSpacing))
             }
-            Icon(
+            FormaIcon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = selectOptionDescription,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = FormaDesign.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(FormaListItemDefaults.TrailingIconSize)
             )
         }
@@ -984,12 +985,12 @@ fun FormaFilterChip(
         selected = selected,
         onClick = { onClick(label) },
         label = {
-            Text(
+            FormaText(
                 text = label,
                 style = if (selected) {
-                    MaterialTheme.typography.labelLargeEmphasized
+                    FormaDesign.typography.labelLargeEmphasized
                 } else {
-                    MaterialTheme.typography.labelLarge
+                    FormaDesign.typography.labelLarge
                 }
             )
         },
@@ -1001,16 +1002,16 @@ fun FormaFilterChip(
         modifier = modifier,
         enabled = enabled,
         colors = FilterChipDefaults.filterChipColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            selectedContainerColor = MaterialTheme.colorScheme.primary,
-            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary
+            containerColor = FormaDesign.colorScheme.surfaceContainerLow,
+            labelColor = FormaDesign.colorScheme.onSurfaceVariant,
+            iconColor = FormaDesign.colorScheme.onSurfaceVariant,
+            selectedContainerColor = FormaDesign.colorScheme.primary,
+            selectedLabelColor = FormaDesign.colorScheme.onPrimary,
+            selectedLeadingIconColor = FormaDesign.colorScheme.onPrimary
         ),
         leadingIcon = leadingIcon ?: if (isAllFilter) {
             {
-                Icon(
+                FormaIcon(
                     imageVector = Icons.Default.FilterList,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
@@ -1050,12 +1051,12 @@ fun FormaFilterChip(
         modifier = modifier,
         enabled = enabled,
         colors = FilterChipDefaults.filterChipColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            selectedContainerColor = MaterialTheme.colorScheme.primary,
-            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary
+            containerColor = FormaDesign.colorScheme.surfaceContainerLow,
+            labelColor = FormaDesign.colorScheme.onSurfaceVariant,
+            iconColor = FormaDesign.colorScheme.onSurfaceVariant,
+            selectedContainerColor = FormaDesign.colorScheme.primary,
+            selectedLabelColor = FormaDesign.colorScheme.onPrimary,
+            selectedLeadingIconColor = FormaDesign.colorScheme.onPrimary
         ),
         leadingIcon = leadingIcon,
         border = null,
@@ -1083,20 +1084,20 @@ fun FormaToggleButton(
         modifier = modifier,
         enabled = enabled,
         shapes = ToggleButtonDefaults.shapes(
-            shape = MaterialTheme.shapes.largeIncreased,
-            pressedShape = MaterialTheme.shapes.small,
-            checkedShape = MaterialTheme.shapes.extraLarge
+            shape = FormaDesign.shapes.largeIncreased,
+            pressedShape = FormaDesign.shapes.small,
+            checkedShape = FormaDesign.shapes.extraLarge
         )
     ) {
         if (icon != null) {
-            Icon(
+            FormaIcon(
                 imageVector = icon,
                 contentDescription = null,
                 modifier = Modifier.size(ToggleButtonDefaults.IconSize)
             )
             Spacer(Modifier.width(ToggleButtonDefaults.IconSpacing))
         }
-        Text(
+        FormaText(
             text = label,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -1130,7 +1131,7 @@ fun FormaSegmentedOptionRow(
                 shape = SegmentedButtonDefaults.itemShape(index, options.size),
                 icon = {
                     if (glyph != null) {
-                        Icon(
+                        FormaIcon(
                             imageVector = glyph,
                             contentDescription = null,
                             modifier = Modifier.size(SegmentedButtonDefaults.IconSize)
@@ -1140,7 +1141,7 @@ fun FormaSegmentedOptionRow(
                     }
                 },
                 label = {
-                    Text(
+                    FormaText(
                         text = option.first,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1183,17 +1184,17 @@ fun FormaOptionRow(
                 Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                FormaText(
                     text = headline,
                     style = FormaListItemDefaults.headlineStyle(),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
                 if (supporting != null) {
-                    Text(
+                    FormaText(
                         text = supporting,
                         style = FormaListItemDefaults.supportingStyle(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = FormaDesign.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -1233,7 +1234,7 @@ fun FormaPreviewTile(
     width: Dp = FormaPreviewTileDefaults.Width,
     previewHeight: Dp = FormaPreviewTileDefaults.PreviewHeight,
     enabled: Boolean = true,
-    previewContainerColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+    previewContainerColor: Color = FormaDesign.colorScheme.surfaceContainerHighest,
     showCheckmark: Boolean = false,
     selectedItemDescription: String = "Selected",
     content: @Composable BoxScope.() -> Unit
@@ -1256,9 +1257,9 @@ fun FormaPreviewTile(
     )
     val borderColor by animateColorAsState(
         targetValue = if (selected) {
-            MaterialTheme.colorScheme.primary
+            FormaDesign.colorScheme.primary
         } else {
-            MaterialTheme.colorScheme.outlineVariant
+            FormaDesign.colorScheme.outlineVariant
         },
         animationSpec = FormaMotion.colorChange(),
         label = "FormaPreviewTileBorderColor"
@@ -1308,12 +1309,12 @@ fun FormaPreviewTile(
                         .padding(6.dp)
                         .size(FormaPreviewTileDefaults.BadgeSize * badgeScale),
                     shape = FormaShapeDefaults.Full,
-                    color = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    color = FormaDesign.colorScheme.primary,
+                    contentColor = FormaDesign.colorScheme.onPrimary,
                     shadowElevation = FormaElevation.Flat
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(
+                        FormaIcon(
                             imageVector = Icons.Default.Check,
                             contentDescription = selectedItemDescription,
                             modifier = Modifier.size(FormaPreviewTileDefaults.BadgeIconSize * badgeScale)
@@ -1322,27 +1323,27 @@ fun FormaPreviewTile(
                 }
             }
         }
-        Text(
+        FormaText(
             text = label,
             style = if (selected) {
-                MaterialTheme.typography.labelSmall
+                FormaDesign.typography.labelSmall
             } else {
-                MaterialTheme.typography.labelSmall
+                FormaDesign.typography.labelSmall
             },
             color = if (selected) {
-                MaterialTheme.colorScheme.primary
+                FormaDesign.colorScheme.primary
             } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
+                FormaDesign.colorScheme.onSurfaceVariant
             },
             textAlign = TextAlign.Center,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
         if (supporting != null) {
-            Text(
+            FormaText(
                 text = supporting,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = FormaDesign.typography.labelSmall,
+                color = FormaDesign.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1380,17 +1381,17 @@ fun FormaAvatarShapeSelectorRow(
             FormaLeadingIconTile(icon = Icons.Outlined.AccountBox)
             Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                FormaText(
                     text = headline,
                     style = FormaListItemDefaults.headlineStyle(),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 if (supporting != null) {
-                    Text(
+                    FormaText(
                         text = supporting,
                         style = FormaListItemDefaults.supportingStyle(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = FormaDesign.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -1399,14 +1400,14 @@ fun FormaAvatarShapeSelectorRow(
             Surface(
                 modifier = Modifier.size(44.dp),
                 shape = currentShape,
-                color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = FormaDesign.colorScheme.primaryContainer,
+                contentColor = FormaDesign.colorScheme.onPrimaryContainer,
                 shadowElevation = 2.dp
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(
+                    FormaText(
                         text = "R",
-                        style = MaterialTheme.typography.titleMedium,
+                        style = FormaDesign.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -1434,21 +1435,21 @@ fun FormaAvatarShapeSelectorRow(
                             .then(
                                 if (!selected) Modifier.border(
                                     width = 1.5.dp,
-                                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                                    color = FormaDesign.colorScheme.outline.copy(alpha = 0.5f),
                                     shape = shape
                                 ) else Modifier
                             )
                             .background(
-                                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerLow,
+                                color = if (selected) FormaDesign.colorScheme.primary else FormaDesign.colorScheme.surfaceContainerLow,
                                 shape = shape
                             ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
+                        FormaText(
                             text = "R",
-                            style = MaterialTheme.typography.titleSmall,
+                            style = FormaDesign.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
-                            color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                            color = if (selected) FormaDesign.colorScheme.onPrimary else FormaDesign.colorScheme.onSurface
                         )
                     }
                 }
@@ -1492,17 +1493,17 @@ fun FormaVisualOptionSelectorRow(
                 Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                FormaText(
                     text = headline,
                     style = FormaListItemDefaults.headlineStyle(),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 if (supporting != null) {
-                    Text(
+                    FormaText(
                         text = supporting,
                         style = FormaListItemDefaults.supportingStyle(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = FormaDesign.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -1559,15 +1560,15 @@ fun FormaInteractiveRoundnessSlider(
             FormaLeadingIconTile(icon = Icons.Outlined.RoundedCorner)
             Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                FormaText(
                     text = headline,
                     style = FormaListItemDefaults.headlineStyle()
                 )
                 if (supporting != null) {
-                    Text(
+                    FormaText(
                         text = supporting,
                         style = FormaListItemDefaults.supportingStyle(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = FormaDesign.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -1578,14 +1579,14 @@ fun FormaInteractiveRoundnessSlider(
                 .fillMaxWidth()
                 .height(60.dp),
             shape = RoundedCornerShape(value.coerceAtLeast(5f).dp),
-            color = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+            color = FormaDesign.colorScheme.primaryContainer,
+            contentColor = FormaDesign.colorScheme.onPrimaryContainer,
+            border = BorderStroke(2.dp, FormaDesign.colorScheme.primary)
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Text(
+                FormaText(
                     text = formatCornerLabel(value.roundToInt()),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = FormaDesign.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -1659,25 +1660,25 @@ fun FormaSliderListItem(
                 Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                FormaText(
                     text = headline,
                     style = FormaListItemDefaults.headlineStyle(),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
                 if (supporting != null) {
-                    Text(
+                    FormaText(
                         text = supporting,
                         style = FormaListItemDefaults.supportingStyle(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = FormaDesign.colorScheme.onSurfaceVariant
                     )
                 }
             }
             Spacer(modifier = Modifier.width(FormaListItemDefaults.TrailingSpacing))
-            Text(
+            FormaText(
                 text = readout,
-                style = MaterialTheme.typography.titleMediumEmphasized,
-                color = MaterialTheme.colorScheme.primary,
+                style = FormaDesign.typography.titleMediumEmphasized,
+                color = FormaDesign.colorScheme.primary,
                 maxLines = 1
             )
         }
@@ -1700,7 +1701,7 @@ fun FormaSliderListItem(
 /** Generates a list of evenly-spaced hue swatches for color picker display. */
 @Composable
 fun formaSwatchPalette(count: Int = 12): List<Color> {
-    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val dark = FormaDesign.colorScheme.surface.luminance() < 0.5f
     return remember(count, dark) {
         List(count) { index ->
             val hue = index * (360f / count)
@@ -1759,9 +1760,9 @@ fun FormaColorSwatchRow(
                     FormaMaterialShapes.Cookie9Sided
                 ) { progress }
                 val onSwatch = if (swatch.luminance() > 0.5f) {
-                    MaterialTheme.colorScheme.scrim
+                    FormaDesign.colorScheme.scrim
                 } else {
-                    MaterialTheme.colorScheme.surface
+                    FormaDesign.colorScheme.surface
                 }
                 Surface(
                     selected = isSelected,
@@ -1782,7 +1783,7 @@ fun FormaColorSwatchRow(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         if (progress > 0f) {
-                            Icon(
+                            FormaIcon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = selectedItemDescription,
                                 modifier = Modifier.size(20.dp * progress)

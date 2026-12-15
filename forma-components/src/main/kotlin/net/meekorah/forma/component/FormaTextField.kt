@@ -9,10 +9,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -21,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.FormaInputStyle
 import net.meekorah.forma.LocalCardRoundness
 import net.meekorah.forma.LocalFormaInputStyle
@@ -63,16 +61,16 @@ fun FormaTextField(
     val shape = RoundedCornerShape(formaCornerDp(12, roundness))
 
     val labelContent: (@Composable () -> Unit)? = label?.let {
-        { Text(text = it) }
+        { FormaText(text = it) }
     }
     val placeholderContent: (@Composable () -> Unit)? = placeholder?.let {
-        { Text(text = it) }
+        { FormaText(text = it) }
     }
     val supportingContent: (@Composable () -> Unit)? = supportingText?.let {
-        { Text(text = it) }
+        { FormaText(text = it) }
     }
     val resolvedLeading: (@Composable () -> Unit)? = leadingContent
-        ?: leadingIcon?.let { { Icon(imageVector = it, contentDescription = null) } }
+        ?: leadingIcon?.let { { FormaIcon(imageVector = it, contentDescription = null) } }
 
     val resolvedModifier = if (modifier === Modifier) Modifier.fillMaxWidth() else modifier
 
@@ -129,8 +127,8 @@ fun FormaTextField(
                 visualTransformation = visualTransformation,
                 shape = shape,
                 colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                    unfocusedContainerColor = FormaDesign.colorScheme.surfaceContainerLow,
+                    focusedContainerColor = FormaDesign.colorScheme.surfaceContainerHigh
                 )
             )
         }

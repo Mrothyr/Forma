@@ -11,10 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
@@ -26,6 +23,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import net.meekorah.forma.FormaDesign
 
 /** Top app bar with a rounded back button, bold title, and optional trailing actions. */
 @Composable
@@ -39,10 +37,10 @@ fun FormaMenuTopAppBar(
 ) {
     FormaTopAppBar(
         titleContent = {
-            Text(
+            FormaText(
                 text = text,
                 fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.titleLarge,
+                style = FormaDesign.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(start = 6.dp)
@@ -77,15 +75,15 @@ fun FormaTopAppBar(
                 Surface(
                     onClick = onBack,
                     shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    color = FormaDesign.colorScheme.surfaceContainerHigh,
+                    contentColor = FormaDesign.colorScheme.onSurface,
                     modifier = Modifier.padding(start = 12.dp)
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier.size(40.dp)
                     ) {
-                        Icon(
+                        FormaIcon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = backContentDescription,
                             modifier = Modifier.size(20.dp)
@@ -96,11 +94,11 @@ fun FormaTopAppBar(
         },
         actions = actions,
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-            navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
-            titleContentColor = MaterialTheme.colorScheme.onSurface,
-            actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = FormaDesign.colorScheme.surface,
+            scrolledContainerColor = FormaDesign.colorScheme.surfaceContainer,
+            navigationIconContentColor = FormaDesign.colorScheme.onSurface,
+            titleContentColor = FormaDesign.colorScheme.onSurface,
+            actionIconContentColor = FormaDesign.colorScheme.onSurfaceVariant
         ),
         scrollBehavior = scrollBehavior
     )
@@ -113,8 +111,8 @@ fun FormaTopBarIconButton(
     icon: ImageVector,
     contentDescription: String?,
     modifier: Modifier = Modifier,
-    tint: Color = MaterialTheme.colorScheme.onSurface,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    tint: Color = FormaDesign.colorScheme.onSurface,
+    containerColor: Color = FormaDesign.colorScheme.surfaceContainerHigh,
     enabled: Boolean = true
 ) {
     Surface(
@@ -129,7 +127,7 @@ fun FormaTopBarIconButton(
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(40.dp)
         ) {
-            Icon(
+            FormaIcon(
                 imageVector = icon,
                 contentDescription = contentDescription,
                 tint = tint,

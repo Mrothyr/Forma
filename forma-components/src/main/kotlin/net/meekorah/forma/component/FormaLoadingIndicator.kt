@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.MaterialTheme
+import net.meekorah.forma.FormaDesign
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshState
 import androidx.compose.runtime.Composable
@@ -35,7 +35,7 @@ fun FormaLoadingIndicatorView(modifier: Modifier = Modifier) {
         modifier = modifier,
         contentAlignment = Alignment.Center
     ) {
-        LoadingIndicator(color = MaterialTheme.colorScheme.primary)
+        LoadingIndicator(color = FormaDesign.colorScheme.primary)
     }
 }
 
@@ -47,8 +47,8 @@ fun FormaContainedLoadingIndicatorView(modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center
     ) {
         ContainedLoadingIndicator(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            indicatorColor = MaterialTheme.colorScheme.primary
+            containerColor = FormaDesign.colorScheme.surfaceContainerHigh,
+            indicatorColor = FormaDesign.colorScheme.primary
         )
     }
 }
@@ -67,8 +67,8 @@ fun FormaPullToRefreshIndicator(
         PullToRefreshDefaults.LoadingIndicator(
             state = state,
             isRefreshing = isRefreshing,
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            color = MaterialTheme.colorScheme.primary
+            containerColor = FormaDesign.colorScheme.surfaceContainerHigh,
+            color = FormaDesign.colorScheme.primary
         )
     }
 }
@@ -78,8 +78,8 @@ fun FormaPullToRefreshIndicator(
 fun FormaLinearProgressIndicator(modifier: Modifier = Modifier) {
     LinearWavyProgressIndicator(
         modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.primary,
-        trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+        color = FormaDesign.colorScheme.primary,
+        trackColor = FormaDesign.colorScheme.surfaceContainerHighest
     )
 }
 
@@ -92,7 +92,7 @@ fun FormaLinearProgressIndicator(
     LinearWavyProgressIndicator(
         progress = progress,
         modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.primary,
-        trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+        color = FormaDesign.colorScheme.primary,
+        trackColor = FormaDesign.colorScheme.surfaceContainerHighest
     )
 }

@@ -14,8 +14,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -57,7 +57,7 @@ fun FormaListScreen(
             }
         },
         floatingActionButton = { fab?.invoke() },
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = FormaDesign.colorScheme.surface,
         contentWindowInsets = WindowInsets(0)
     ) { padding ->
         Box(Modifier.padding(padding)) {

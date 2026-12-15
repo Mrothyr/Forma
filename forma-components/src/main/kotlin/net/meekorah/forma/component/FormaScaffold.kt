@@ -7,8 +7,8 @@ package net.meekorah.forma.component
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.FabPosition
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import net.meekorah.forma.FormaDesign
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 /**
  * Forma-styled [Scaffold] with themed container color.
  *
- * Uses [MaterialTheme.colorScheme.surface] as default container color,
+ * Uses [FormaDesign.colorScheme.surface] as default container color,
  * matching the Forma visual language for screen backgrounds.
  */
 @Composable
@@ -43,7 +43,7 @@ fun FormaScaffold(
             snackbarHost = snackbarHostState?.let { { SnackbarHost(it) } } ?: {},
             floatingActionButton = floatingActionButton,
             floatingActionButtonPosition = floatingActionButtonPosition,
-            containerColor = MaterialTheme.colorScheme.surface,
+            containerColor = FormaDesign.colorScheme.surface,
             contentWindowInsets = contentWindowInsets,
             content = content
         )
@@ -55,7 +55,7 @@ fun FormaScaffold(
             snackbarHost = snackbarHostState?.let { { SnackbarHost(it) } } ?: {},
             floatingActionButton = floatingActionButton,
             floatingActionButtonPosition = floatingActionButtonPosition,
-            containerColor = MaterialTheme.colorScheme.surface,
+            containerColor = FormaDesign.colorScheme.surface,
             content = content
         )
     }

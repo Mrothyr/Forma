@@ -15,9 +15,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -85,16 +84,16 @@ fun FormaAlphabetSideBar(
                     modifier = Modifier
                         .size(18.dp)
                         .clip(CircleShape)
-                        .background(if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent),
+                        .background(if (isSelected) FormaDesign.colorScheme.primary else Color.Transparent),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
+                    FormaText(
                         text = char.toString(),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = FormaDesign.typography.labelSmall,
                         fontSize = 10.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                        color = if (isSelected) MaterialTheme.colorScheme.onPrimary
-                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+                        color = if (isSelected) FormaDesign.colorScheme.onPrimary
+                        else FormaDesign.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                     )
                 }
             }

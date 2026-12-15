@@ -18,10 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.Voicemail
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -45,6 +42,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.graphics.shapes.RoundedPolygon
 import coil.compose.AsyncImage
 import net.meekorah.forma.FormaAvatarStyle
+import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.FormaSurfaceStyle
 import net.meekorah.forma.LocalFormaAvatarStyle
 import net.meekorah.forma.motion.FormaMotion
@@ -175,7 +173,7 @@ private fun formaTintedAvatarColors(name: String, dark: Boolean): FormaAvatarCol
 /** Returns [FormaAvatarColors] derived from the contact [name]'s hue bucket, or neutral if not [colorful]. */
 @Composable
 fun formaAvatarColors(name: String, colorful: Boolean = true): FormaAvatarColors {
-    val scheme = MaterialTheme.colorScheme
+    val scheme = FormaDesign.colorScheme
     val tinted = colorful && name.any { it.isLetter() }
     val dark = scheme.surface.luminance() < 0.5f
     val neutralContainer = scheme.secondaryContainer
@@ -276,7 +274,7 @@ fun FormaAvatar(
     shape: Shape? = null,
     badgeIcon: ImageVector? = null,
     badgeColor: Color? = null,
-    textStyle: TextStyle = MaterialTheme.typography.titleLarge,
+    textStyle: TextStyle = FormaDesign.typography.titleLarge,
     style: FormaAvatarStyle = formaAvatarStyle(),
     contentDescription: String? = null,
     onClick: (() -> Unit)? = null,
@@ -379,27 +377,27 @@ fun FormaAvatar(
                     contentScale = ContentScale.Crop
                 )
             } else if (icon != null) {
-                Icon(
+                FormaIcon(
                     imageVector = icon,
                     contentDescription = null,
                     tint = contentColor,
                     modifier = Modifier.size(effectiveIconSize)
                 )
             } else if (photoUri == "voicemail://icon" || name.equals("Voicemail", ignoreCase = true) || name.equals("Messagerie vocale", ignoreCase = true) || name.equals("Poczta g\u0142osowa", ignoreCase = true)) {
-                Icon(
+                FormaIcon(
                     imageVector = Icons.Outlined.Voicemail,
                     contentDescription = null,
                     tint = contentColor,
                     modifier = Modifier.size(effectiveIconSize)
                 )
             } else if (style.showFirstLetter && hasLetters) {
-                Text(
+                FormaText(
                     text = initials,
                     style = if (gradientBrush != null) textStyle.copy(fontWeight = FontWeight.SemiBold) else textStyle,
                     color = contentColor
                 )
             } else {
-                Icon(
+                FormaIcon(
                     imageVector = Icons.Default.Person,
                     contentDescription = null,
                     tint = contentColor,
@@ -414,14 +412,14 @@ fun FormaAvatar(
                     .size(FormaAvatarDefaults.BadgeSize)
                     .align(Alignment.BottomEnd),
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surface,
+                color = FormaDesign.colorScheme.surface,
                 shadowElevation = FormaElevation.Raised
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(
+                    FormaIcon(
                         imageVector = badgeIcon,
                         contentDescription = null,
-                        tint = badgeColor ?: MaterialTheme.colorScheme.primary,
+                        tint = badgeColor ?: FormaDesign.colorScheme.primary,
                         modifier = Modifier.size(FormaAvatarDefaults.BadgeIconSize)
                     )
                 }

@@ -25,14 +25,12 @@ import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import net.meekorah.forma.FormaDesign
 import androidx.compose.ui.Alignment
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -93,10 +91,10 @@ fun FormaActionButton(
     val shape = RoundedCornerShape(formaCornerDp(16, roundness))
 
     val spinnerColor = when (style) {
-        FormaActionButtonStyle.Filled -> if (destructive) MaterialTheme.colorScheme.onError else MaterialTheme.colorScheme.onPrimary
-        FormaActionButtonStyle.Tonal -> if (destructive) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
-        FormaActionButtonStyle.Outlined -> if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-        FormaActionButtonStyle.Text -> if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+        FormaActionButtonStyle.Filled -> if (destructive) FormaDesign.colorScheme.onError else FormaDesign.colorScheme.onPrimary
+        FormaActionButtonStyle.Tonal -> if (destructive) FormaDesign.colorScheme.onErrorContainer else FormaDesign.colorScheme.onSecondaryContainer
+        FormaActionButtonStyle.Outlined -> if (destructive) FormaDesign.colorScheme.error else FormaDesign.colorScheme.primary
+        FormaActionButtonStyle.Text -> if (destructive) FormaDesign.colorScheme.error else FormaDesign.colorScheme.primary
     }
 
     val content: @Composable RowScope.() -> Unit = {
@@ -116,14 +114,14 @@ fun FormaActionButton(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (icon != null) {
-                        Icon(
+                        FormaIcon(
                             imageVector = icon,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(Modifier.width(8.dp))
                     }
-                    Text(text = text, style = MaterialTheme.typography.labelLarge)
+                    FormaText(text = text, style = FormaDesign.typography.labelLarge)
                 }
             }
         }
@@ -135,8 +133,8 @@ fun FormaActionButton(
         FormaActionButtonStyle.Filled -> {
             val colors = if (destructive) {
                 ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError
+                    containerColor = FormaDesign.colorScheme.error,
+                    contentColor = FormaDesign.colorScheme.onError
                 )
             } else {
                 ButtonDefaults.buttonColors()
@@ -155,8 +153,8 @@ fun FormaActionButton(
         FormaActionButtonStyle.Tonal -> {
             val colors = if (destructive) {
                 ButtonDefaults.filledTonalButtonColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer
+                    containerColor = FormaDesign.colorScheme.errorContainer,
+                    contentColor = FormaDesign.colorScheme.onErrorContainer
                 )
             } else {
                 ButtonDefaults.filledTonalButtonColors()
@@ -175,7 +173,7 @@ fun FormaActionButton(
         FormaActionButtonStyle.Outlined -> {
             val colors = when {
                 destructive -> ButtonDefaults.outlinedButtonColors(
-                    contentColor = MaterialTheme.colorScheme.error
+                    contentColor = FormaDesign.colorScheme.error
                 )
                 isOverlay -> ButtonDefaults.outlinedButtonColors(
                     contentColor = Color.White
@@ -183,7 +181,7 @@ fun FormaActionButton(
                 else -> ButtonDefaults.outlinedButtonColors()
             }
             val border = when {
-                destructive -> BorderStroke(1.dp, MaterialTheme.colorScheme.error)
+                destructive -> BorderStroke(1.dp, FormaDesign.colorScheme.error)
                 isOverlay -> BorderStroke(1.dp, Color.White.copy(alpha = 0.4f))
                 else -> ButtonDefaults.outlinedButtonBorder(effectiveEnabled)
             }
@@ -202,7 +200,7 @@ fun FormaActionButton(
         FormaActionButtonStyle.Text -> {
             val colors = if (destructive) {
                 ButtonDefaults.textButtonColors(
-                    contentColor = MaterialTheme.colorScheme.error
+                    contentColor = FormaDesign.colorScheme.error
                 )
             } else {
                 ButtonDefaults.textButtonColors()
@@ -261,12 +259,12 @@ fun FormaTonalIconButton(
     val resolvedContainer = when {
         containerColor != Color.Unspecified -> containerColor
         isOverlay -> Color.White.copy(alpha = 0.15f)
-        else -> MaterialTheme.colorScheme.secondaryContainer
+        else -> FormaDesign.colorScheme.secondaryContainer
     }
     val resolvedContent = when {
         contentColor != Color.Unspecified -> contentColor
         isOverlay -> Color.White
-        else -> MaterialTheme.colorScheme.onSecondaryContainer
+        else -> FormaDesign.colorScheme.onSecondaryContainer
     }
 
     FilledTonalIconButton(
@@ -279,7 +277,7 @@ fun FormaTonalIconButton(
             contentColor = resolvedContent
         )
     ) {
-        Icon(
+        FormaIcon(
             imageVector = icon,
             contentDescription = contentDescription,
             modifier = Modifier.size(iconSize)
@@ -318,7 +316,7 @@ fun FormaIconButton(
     val resolvedContent = when {
         contentColor != Color.Unspecified -> contentColor
         isOverlay -> Color.White
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
+        else -> FormaDesign.colorScheme.onSurfaceVariant
     }
 
     IconButton(
@@ -329,7 +327,7 @@ fun FormaIconButton(
             contentColor = resolvedContent
         )
     ) {
-        Icon(
+        FormaIcon(
             imageVector = icon,
             contentDescription = contentDescription,
             modifier = Modifier.size(iconSize)

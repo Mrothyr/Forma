@@ -17,7 +17,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.FloatingActionButtonElevation
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
+import net.meekorah.forma.FormaDesign
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -44,8 +44,8 @@ fun FormaFloatingActionButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(20.dp),
-    containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
-    contentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
+    containerColor: Color = FormaDesign.colorScheme.primaryContainer,
+    contentColor: Color = FormaDesign.colorScheme.onPrimaryContainer,
     elevation: FloatingActionButtonElevation = FloatingActionButtonDefaults.elevation(
         defaultElevation = 4.dp,
         pressedElevation = 6.dp
