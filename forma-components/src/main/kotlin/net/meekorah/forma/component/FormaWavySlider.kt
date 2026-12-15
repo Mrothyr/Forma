@@ -18,7 +18,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,9 +51,9 @@ fun FormaWavySlider(
     onValueChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
     isPlaying: Boolean = false,
-    activeColor: Color = MaterialTheme.colorScheme.primary,
-    inactiveColor: Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-    handleColor: Color = MaterialTheme.colorScheme.primary,
+    activeColor: Color = FormaDesign.colorScheme.primary,
+    inactiveColor: Color = FormaDesign.colorScheme.outlineVariant.copy(alpha = 0.35f),
+    handleColor: Color = FormaDesign.colorScheme.primary,
     sliderHeight: Dp = 24.dp
 ) {
     val infiniteTransition = rememberInfiniteTransition(label = "WavyPhaseTransition")

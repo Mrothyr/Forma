@@ -6,7 +6,7 @@ package net.meekorah.forma.shape
 
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.MaterialTheme
+import net.meekorah.forma.FormaDesign
 import androidx.compose.material3.toPath
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
@@ -126,7 +126,7 @@ const val FORMA_AVATAR_SHAPE_COOKIE_9: Int = 20
 /** Resolves a [FormaExpressiveAvatarShape] index to a Compose [Shape]. 0 = squircle (Material `large`). */
 @Composable
 fun formaAvatarShape(shapeIndex: Int): Shape = when (shapeIndex) {
-    0 -> MaterialTheme.shapes.large
+    0 -> FormaDesign.shapes.large
     1 -> CircleShape
     2 -> FormaMaterialShapes.Square.toShape()
     3 -> FormaMaterialShapes.Slanted.toShape()
@@ -162,7 +162,7 @@ fun formaAvatarShape(shapeIndex: Int): Shape = when (shapeIndex) {
     33 -> FormaMaterialShapes.PixelTriangle.toShape()
     34 -> FormaMaterialShapes.Bun.toShape()
     35 -> FormaMaterialShapes.Heart.toShape()
-    else -> MaterialTheme.shapes.large
+    else -> FormaDesign.shapes.large
 }
 
 @Composable

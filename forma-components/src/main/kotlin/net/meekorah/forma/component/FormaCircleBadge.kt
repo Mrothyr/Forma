@@ -7,8 +7,8 @@ package net.meekorah.forma.component
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,12 +35,12 @@ fun FormaCircleBadge(
     val resolvedColor = when {
         color != Color.Unspecified -> color
         isOverlay -> Color.White.copy(alpha = 0.1f)
-        else -> MaterialTheme.colorScheme.primaryContainer
+        else -> FormaDesign.colorScheme.primaryContainer
     }
     val resolvedContentColor = when {
         contentColor != Color.Unspecified -> contentColor
         isOverlay -> Color.White
-        else -> MaterialTheme.colorScheme.onPrimaryContainer
+        else -> FormaDesign.colorScheme.onPrimaryContainer
     }
 
     Surface(

@@ -6,8 +6,8 @@ package net.meekorah.forma.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -40,12 +40,12 @@ fun FormaSurface(
     val resolvedColor = when {
         color != Color.Unspecified -> color
         isOverlay -> Color.White.copy(alpha = 0.1f)
-        else -> MaterialTheme.colorScheme.surfaceContainer
+        else -> FormaDesign.colorScheme.surfaceContainer
     }
     val resolvedContentColor = when {
         contentColor != Color.Unspecified -> contentColor
         isOverlay -> Color.White
-        else -> MaterialTheme.colorScheme.onSurface
+        else -> FormaDesign.colorScheme.onSurface
     }
 
     Surface(
@@ -79,12 +79,12 @@ fun FormaSurface(
     val resolvedColor = when {
         color != Color.Unspecified -> color
         isOverlay -> Color.White.copy(alpha = 0.1f)
-        else -> MaterialTheme.colorScheme.surfaceContainer
+        else -> FormaDesign.colorScheme.surfaceContainer
     }
     val resolvedContentColor = when {
         contentColor != Color.Unspecified -> contentColor
         isOverlay -> Color.White
-        else -> MaterialTheme.colorScheme.onSurface
+        else -> FormaDesign.colorScheme.onSurface
     }
 
     Surface(

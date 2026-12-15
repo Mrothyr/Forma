@@ -16,9 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -66,7 +65,7 @@ fun FormaSwipeToActionBox(
     enabled: Boolean = true,
     swipeRightAction: FormaSwipeAction? = null,
     swipeLeftAction: FormaSwipeAction? = null,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    containerColor: Color = FormaDesign.colorScheme.surfaceContainerLow,
     onSwipeRight: () -> Unit = {},
     onSwipeLeft: () -> Unit = {},
     content: @Composable () -> Unit
@@ -142,7 +141,7 @@ fun FormaSwipeToActionBox(
                         modifier = Modifier.size(42.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(
+                            FormaIcon(
                                 imageVector = swipeRightAction.icon,
                                 contentDescription = swipeRightAction.contentDescription,
                                 tint = swipeRightAction.contentColor,
@@ -180,7 +179,7 @@ fun FormaSwipeToActionBox(
                         modifier = Modifier.size(42.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(
+                            FormaIcon(
                                 imageVector = swipeLeftAction.icon,
                                 contentDescription = swipeLeftAction.contentDescription,
                                 tint = swipeLeftAction.contentColor,

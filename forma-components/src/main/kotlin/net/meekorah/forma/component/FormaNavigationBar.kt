@@ -5,7 +5,7 @@
 package net.meekorah.forma.component
 
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material3.MaterialTheme
+import net.meekorah.forma.FormaDesign
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Color
  * Forma-styled bottom navigation bar with semantic Material 3 color defaults.
  * Uses [surfaceContainer][androidx.compose.material3.ColorScheme.surfaceContainer]
  * as the bar background and derives item colors from the current
- * [MaterialTheme.colorScheme].
+ * [FormaDesign.colorScheme].
  *
  * @param modifier Modifier applied to the navigation bar.
  * @param containerColor Background color override.
@@ -27,8 +27,8 @@ import androidx.compose.ui.graphics.Color
 @Composable
 fun FormaNavigationBar(
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
-    contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    containerColor: Color = FormaDesign.colorScheme.surfaceContainer,
+    contentColor: Color = FormaDesign.colorScheme.onSurface,
     content: @Composable RowScope.() -> Unit
 ) {
     NavigationBar(
@@ -68,11 +68,11 @@ fun RowScope.FormaNavigationBarItem(
         enabled = enabled,
         alwaysShowLabel = alwaysShowLabel,
         colors = NavigationBarItemDefaults.colors(
-            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            selectedTextColor = MaterialTheme.colorScheme.onSurface,
-            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+            selectedIconColor = FormaDesign.colorScheme.onPrimaryContainer,
+            selectedTextColor = FormaDesign.colorScheme.onSurface,
+            indicatorColor = FormaDesign.colorScheme.primaryContainer,
+            unselectedIconColor = FormaDesign.colorScheme.onSurfaceVariant,
+            unselectedTextColor = FormaDesign.colorScheme.onSurfaceVariant
         )
     )
 }

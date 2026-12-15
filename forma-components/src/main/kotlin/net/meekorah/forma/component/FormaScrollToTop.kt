@@ -16,9 +16,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
@@ -69,16 +68,16 @@ fun FormaScrollToTopButton(
                     onClick()
                 },
                 shapes = IconButtonDefaults.shapes(
-                    shape = MaterialTheme.shapes.extraLarge,
-                    pressedShape = MaterialTheme.shapes.medium
+                    shape = FormaDesign.shapes.extraLarge,
+                    pressedShape = FormaDesign.shapes.medium
                 ),
                 modifier = Modifier.size(ScrollToTopSize),
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    containerColor = FormaDesign.colorScheme.secondaryContainer,
+                    contentColor = FormaDesign.colorScheme.onSecondaryContainer
                 )
             ) {
-                Icon(
+                FormaIcon(
                     imageVector = Icons.Default.KeyboardArrowUp,
                     contentDescription = contentDescription
                 )

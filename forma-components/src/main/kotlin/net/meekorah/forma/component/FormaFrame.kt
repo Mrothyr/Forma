@@ -8,8 +8,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
@@ -37,7 +37,7 @@ fun FormaFrame(
     modifier: Modifier = Modifier,
     index: Int = 0,
     total: Int = 1,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    containerColor: Color = FormaDesign.colorScheme.surfaceContainerLow,
     content: @Composable BoxScope.() -> Unit
 ) {
     val frameStyle = LocalFormaFrameStyle.current
@@ -60,7 +60,7 @@ fun FormaFrame(
                 modifier = modifier,
                 shape = shape,
                 color = Color.Transparent,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                border = BorderStroke(1.dp, FormaDesign.colorScheme.outlineVariant)
             ) {
                 Box(Modifier.fillMaxWidth(), content = content)
             }

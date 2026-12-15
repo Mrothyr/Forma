@@ -24,11 +24,9 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DashboardCustomize
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -82,23 +80,23 @@ fun FormaInteractiveFloatingBarSlider(
             FormaLeadingIconTile(icon = leadingIcon)
             Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                FormaText(
                     text = headline,
                     style = FormaListItemDefaults.headlineStyle()
                 )
                 if (supporting != null) {
-                    Text(
+                    FormaText(
                         text = supporting,
                         style = FormaListItemDefaults.supportingStyle(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = FormaDesign.colorScheme.onSurfaceVariant
                     )
                 }
             }
-            Text(
+            FormaText(
                 text = "${value.roundToInt()} dp",
-                style = MaterialTheme.typography.titleMedium,
+                style = FormaDesign.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+                color = FormaDesign.colorScheme.primary
             )
         }
 
@@ -107,12 +105,12 @@ fun FormaInteractiveFloatingBarSlider(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.40f))
+                    .background(FormaDesign.colorScheme.surfaceContainerHighest.copy(alpha = 0.40f))
                     .padding(vertical = 14.dp, horizontal = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
                 val previewBarShape = RoundedCornerShape(value.roundToInt().dp)
-                val previewBarColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                val previewBarColor = FormaDesign.colorScheme.surfaceContainerHigh
 
                 Surface(
                     shape = previewBarShape,
@@ -130,9 +128,9 @@ fun FormaInteractiveFloatingBarSlider(
                             val isSelected = previewSelectedIndex == index
                             val contentColor by animateColorAsState(
                                 targetValue = if (isSelected) {
-                                    MaterialTheme.colorScheme.onSecondaryContainer
+                                    FormaDesign.colorScheme.onSecondaryContainer
                                 } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                    FormaDesign.colorScheme.onSurfaceVariant
                                 },
                                 animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
                                 label = "previewItemContent"
@@ -155,7 +153,7 @@ fun FormaInteractiveFloatingBarSlider(
                                     .clip(itemShape)
                                     .background(
                                         if (isSelected) {
-                                            MaterialTheme.colorScheme.secondaryContainer
+                                            FormaDesign.colorScheme.secondaryContainer
                                         } else {
                                             Color.Transparent
                                         }
@@ -167,7 +165,7 @@ fun FormaInteractiveFloatingBarSlider(
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        Icon(
+                                        FormaIcon(
                                             imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
                                             contentDescription = tab.label,
                                             tint = contentColor,
@@ -180,16 +178,16 @@ fun FormaInteractiveFloatingBarSlider(
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         verticalArrangement = Arrangement.Center
                                     ) {
-                                        Icon(
+                                        FormaIcon(
                                             imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
                                             contentDescription = tab.label,
                                             tint = contentColor,
                                             modifier = Modifier.size(18.dp)
                                         )
                                         Spacer(Modifier.height(2.dp))
-                                        Text(
+                                        FormaText(
                                             text = tab.label,
-                                            style = MaterialTheme.typography.labelSmall,
+                                            style = FormaDesign.typography.labelSmall,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                             color = contentColor,
                                             maxLines = 1,
