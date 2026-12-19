@@ -75,7 +75,7 @@ Make Forma consumable as a standalone Maven artifact, independent of Kallisto.
 | **API documentation** | done | KDoc on all public APIs, Dokka 2.0 plugin configured (`./gradlew dokkaGenerate`) |
 | **Version contract** | done | Semver for Forma modules, independent of Kallisto app version |
 | **Theme presets** | done | Built-in named presets (e.g. "Corporate", "Playful", "Minimal") that set multiple config values at once — backed by `FormaConfigSnapshot` JSON files |
-| **Snapshot testing** | done | Roborazzi screenshot tests for components across frame styles × densities × color modes (`./gradlew :core:forma-components:verifyRoborazziDebug`) |
+| **Snapshot testing** | done | Roborazzi screenshot tests for components across frame styles × densities × color modes (`./gradlew :forma-components:verifyRoborazziDebug`) |
 
 ### Phase 4 — Adaptive & Multi-Platform (future)
 
@@ -94,7 +94,7 @@ device. Users set preferences once, every app follows.
 | Goal | Status | Description |
 |------|--------|-------------|
 | **Config externalization** | done | `FormaConfigSnapshot` serializable as JSON via `toJson()`/`fromJson()` — theme definition independent of app code |
-| **FormaThemeProvider** | done | `ContentProvider` in `:core:forma-provider` serves active theme config; any Forma app queries it instead of local `SharedPreferences` |
+| **FormaThemeProvider** | done | `ContentProvider` in `:forma-provider` serves active theme config; any Forma app queries it instead of local `SharedPreferences` |
 | **Cross-app consistency** | done | Palette, density, shapes, typography, frame style — all shared. Install a new Forma app, it looks like your other apps out of the box |
 | **Runtime switching** | done | `ContentObserver` pushes config changes live to all connected `FormaTheme` instances via `rememberSharedFormaConfig()` — no activity restart |
 | **Fallback** | done | No provider installed? App falls back to local config or `FormaDefaults`. Zero hard dependencies |
@@ -119,11 +119,11 @@ design system to app framework at this boundary.
 ## Module Structure
 
 ```
-:core:forma-core          Pure Kotlin — no Compose dependency
-:core:forma-theme         Compose + M3 — theme, colors, shapes, typography, motion
-:core:forma-components    Compose + M3 + Coil — UI components
-:core:forma-screens       Compose + M3 — screen templates
-:core:forma-provider      Compose + Lifecycle — ContentProvider for cross-app theme sharing
+:forma-core               Pure Kotlin — no Compose dependency
+:forma-theme              Compose + M3 — theme, colors, shapes, typography, motion
+:forma-components         Compose + M3 + Coil — UI components
+:forma-screens            Compose + M3 — screen templates
+:forma-provider           Compose + Lifecycle — ContentProvider for cross-app theme sharing
 
 Dependency chain:  core ← theme ← components ← screens
                               ↑
