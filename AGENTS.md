@@ -4,14 +4,24 @@ Anleitung für KI-Assistenten (Claude Code, Codex, Copilot, Cursor u. a.).
 Diese Datei ist die **einzige Quelle** für Agenten-Anweisungen; werkzeugspezifische
 Dateien (z. B. `CLAUDE.md`) verweisen nur hierher.
 
+## Styleguide (verbindlich)
+
+Für jeden Code, den du in diesem Projekt schreibst oder änderst, gilt `STYLEGUIDE.md`.
+Lies die Datei vollständig, bevor du mit einer Aufgabe beginnst, und halte dich daran.
+
+Kurzfassung der wichtigsten Regeln:
+- Minimaler Diff: nur ändern, was die Aufgabe verlangt. Keine neuen Abhängigkeiten, Refactorings oder Paketierung ohne Rückfrage.
+- Systemspezifisches erst abklären, dann gekapselt umsetzen.
+- Code, Kommentare und Docstrings auf Englisch; Dokumentation, CHANGELOG und Commit-Beschreibungen auf Deutsch.
+- Jede Änderung ein eigener Commit nach Conventional Commits (Schlüsselwörter englisch).
+- Versionierung nach SemVer, CHANGELOG.md nach Keep a Changelog pflegen.
+- Am Ende berichten: was geändert wurde, was offen oder ungetestet ist.
+
+Wenn projektspezifische Regeln in dieser AGENTS.md vom Styleguide abweichen, gelten die Regeln dieser Datei.
+
 ## Weiterführende Dokumente
 
-| Datei | Inhalt | Verbindlichkeit |
-|-------|--------|-----------------|
-| [STYLEGUIDE.md](STYLEGUIDE.md) | Arbeitsweise, Code-Stil, Git/Commits, Doku-Sprache, Verbote | **verbindlich** — vor jeder Änderung lesen |
-| [FORMA.md](FORMA.md) | Vision, Phasen, Modulstruktur, Komponenten-Inventar, Design-Prinzipien | Kontext |
-
-Regeln aus `STYLEGUIDE.md` werden hier nicht wiederholt.
+[FORMA.md](FORMA.md): Vision, Phasen, Modulstruktur, Komponenten-Inventar und Design-Prinzipien (Kontext).
 
 ## Projekt in einem Satz
 
