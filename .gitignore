@@ -9,3 +9,7 @@ build/
 .cxx
 local.properties
 .kotlin
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
