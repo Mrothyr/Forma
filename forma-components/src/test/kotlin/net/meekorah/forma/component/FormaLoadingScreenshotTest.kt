@@ -36,4 +36,14 @@ class FormaLoadingScreenshotTest(
             FormaContainedLoadingIndicatorView()
         }
     }
+
+    @Test
+    fun formaCircularProgressIndicator() {
+        val config = testConfig(colorMode = colorMode)
+        val name = "FormaCircularProgressIndicator_${colorModeName(colorMode)}"
+        // Only the determinate variant is stable enough for a screenshot.
+        captureFormaScreenshot(name, config) {
+            FormaCircularProgressIndicator(progress = { 0.65f })
+        }
+    }
 }

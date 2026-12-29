@@ -16,6 +16,10 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 /** Centered loading indicator occupying the full parent size. */
 @Composable
@@ -93,6 +97,52 @@ fun FormaLinearProgressIndicator(
         progress = progress,
         modifier = modifier.fillMaxWidth(),
         color = FormaDesign.colorScheme.primary,
+        trackColor = FormaDesign.colorScheme.surfaceContainerHighest
+    )
+}
+
+/** Defaults of the progress indicators. */
+object FormaProgressDefaults {
+    /** Stroke width of the circular progress indicators. */
+    val StrokeWidth: Dp = 4.dp
+}
+
+/**
+ * Indeterminate circular spinner.
+ *
+ * @param modifier Modifier applied to the indicator; set a size to scale it.
+ * @param color Color of the arc; the primary color by default.
+ * @param strokeWidth Width of the arc.
+ */
+@Composable
+fun FormaCircularProgressIndicator(
+    modifier: Modifier = Modifier,
+    color: Color = FormaDesign.colorScheme.primary,
+    strokeWidth: Dp = FormaProgressDefaults.StrokeWidth
+) {
+    CircularProgressIndicator(modifier = modifier, color = color, strokeWidth = strokeWidth)
+}
+
+/**
+ * Determinate circular progress indicator.
+ *
+ * @param progress Progress in 0..1, read lazily so that updates only redraw.
+ * @param modifier Modifier applied to the indicator; set a size to scale it.
+ * @param color Color of the arc; the primary color by default.
+ * @param strokeWidth Width of the arc.
+ */
+@Composable
+fun FormaCircularProgressIndicator(
+    progress: () -> Float,
+    modifier: Modifier = Modifier,
+    color: Color = FormaDesign.colorScheme.primary,
+    strokeWidth: Dp = FormaProgressDefaults.StrokeWidth
+) {
+    CircularProgressIndicator(
+        progress = progress,
+        modifier = modifier,
+        color = color,
+        strokeWidth = strokeWidth,
         trackColor = FormaDesign.colorScheme.surfaceContainerHighest
     )
 }

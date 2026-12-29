@@ -45,6 +45,7 @@ import net.meekorah.forma.FormaAvatarStyle
 import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.component.FormaAlphabetSideBar
 import net.meekorah.forma.component.FormaAvatar
+import net.meekorah.forma.component.FormaCircularProgressIndicator
 import net.meekorah.forma.component.FormaContainedLoadingIndicatorView
 import net.meekorah.forma.component.FormaDialogAction
 import net.meekorah.forma.component.FormaEmptyState
@@ -353,6 +354,8 @@ internal fun LoadingSection() {
             GroupRow {
                 FormaLoadingIndicatorView()
                 FormaContainedLoadingIndicatorView()
+                FormaCircularProgressIndicator()
+                FormaCircularProgressIndicator(progress = { LoadingProgress })
             }
         }
         item {
