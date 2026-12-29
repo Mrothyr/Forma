@@ -16,6 +16,22 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 import net.meekorah.forma.FormaPaletteStyle
 
+/** Error color roles of the light schemes (Material baseline), shared by all Forma schemes. */
+internal object FormaErrorLight {
+    val error = Color(0xFFB3261E)
+    val onError = Color(0xFFFFFFFF)
+    val container = Color(0xFFF9DEDC)
+    val onContainer = Color(0xFF410E0B)
+}
+
+/** Error color roles of the dark schemes (Material baseline), shared by all Forma schemes. */
+internal object FormaErrorDark {
+    val error = Color(0xFFF2B8B5)
+    val onError = Color(0xFF601410)
+    val container = Color(0xFF8C1D18)
+    val onContainer = Color(0xFFF9DEDC)
+}
+
 /** Default ARGB seed color (Material blue) used when no custom seed is set. */
 const val FORMA_DEFAULT_SEED: Int = 0xFF0061A4.toInt()
 
@@ -43,10 +59,10 @@ val FormaLightColorScheme: ColorScheme = lightColorScheme(
     surfaceTint = Color(0xFF0461A3),
     inverseSurface = Color(0xFF2E3135),
     inverseOnSurface = Color(0xFFEFF0F6),
-    error = Color(0xFFB3261E),
-    onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFFF9DEDC),
-    onErrorContainer = Color(0xFF410E0B),
+    error = FormaErrorLight.error,
+    onError = FormaErrorLight.onError,
+    errorContainer = FormaErrorLight.container,
+    onErrorContainer = FormaErrorLight.onContainer,
     outline = Color(0xFF73777F),
     outlineVariant = Color(0xFFC3C7D0),
     scrim = Color(0xFF000000),
@@ -95,10 +111,10 @@ val FormaDarkColorScheme: ColorScheme = darkColorScheme(
     surfaceTint = Color(0xFF9BCAFF),
     inverseSurface = Color(0xFFE1E2E8),
     inverseOnSurface = Color(0xFF2E3135),
-    error = Color(0xFFF2B8B5),
-    onError = Color(0xFF601410),
-    errorContainer = Color(0xFF8C1D18),
-    onErrorContainer = Color(0xFFF9DEDC),
+    error = FormaErrorDark.error,
+    onError = FormaErrorDark.onError,
+    errorContainer = FormaErrorDark.container,
+    onErrorContainer = FormaErrorDark.onContainer,
     outline = Color(0xFF8D9199),
     outlineVariant = Color(0xFF43474E),
     scrim = Color(0xFF000000),
@@ -302,10 +318,10 @@ fun formaColorSchemeFromSeed(
             surfaceTint = p(80f),
             inverseSurface = n(90f),
             inverseOnSurface = n(20f),
-            error = Color(0xFFF2B8B5),
-            onError = Color(0xFF601410),
-            errorContainer = Color(0xFF8C1D18),
-            onErrorContainer = Color(0xFFF9DEDC),
+            error = FormaErrorDark.error,
+            onError = FormaErrorDark.onError,
+            errorContainer = FormaErrorDark.container,
+            onErrorContainer = FormaErrorDark.onContainer,
             outline = nv(60f),
             outlineVariant = nv(40f),
             scrim = Color(0xFF000000),
@@ -353,10 +369,10 @@ fun formaColorSchemeFromSeed(
             surfaceTint = p(40f),
             inverseSurface = n(20f),
             inverseOnSurface = n(95f),
-            error = Color(0xFFB3261E),
-            onError = Color(0xFFFFFFFF),
-            errorContainer = Color(0xFFF9DEDC),
-            onErrorContainer = Color(0xFF410E0B),
+            error = FormaErrorLight.error,
+            onError = FormaErrorLight.onError,
+            errorContainer = FormaErrorLight.container,
+            onErrorContainer = FormaErrorLight.onContainer,
             outline = nv(50f),
             outlineVariant = nv(80f),
             scrim = Color(0xFF000000),
