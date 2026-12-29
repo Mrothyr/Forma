@@ -1077,18 +1077,28 @@ fun FormaDatePickerDialog(
 ) {
     if (!visible) return
 
-    val parsedMillis = remember(initialDate, dateFormat) {
-        if (initialDate.isNullOrBlank()) null
-        else try {
-            val sdf = java.text.SimpleDateFormat(dateFormat, java.util.Locale.US)
-            sdf.timeZone = java.util.TimeZone.getTimeZone("UTC")
-            sdf.parse(initialDate)?.time
-        } catch (_: Exception) { null }
+    // An invalid pattern throws IllegalArgumentException here, not later on confirm.
+    val formatter = remember(dateFormat) {
+        java.text.SimpleDateFormat(dateFormat, java.util.Locale.US).apply {
+            timeZone = java.util.TimeZone.getTimeZone("UTC")
+        }
+    }
+    val initialMillis = remember(initialDate, formatter) {
+        val parsed = if (initialDate.isNullOrBlank()) {
+            null
+        } else {
+            try {
+                formatter.parse(initialDate)?.time
+            } catch (_: java.text.ParseException) {
+                null // unparsable initialDate: fall back to today, as documented
+            }
+        }
+        // DatePicker works with UTC midnight of the *local* calendar day.
+        parsed ?: java.time.LocalDate.now()
+            .atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()
     }
 
-    val datePickerState = rememberDatePickerState(
-        initialSelectedDateMillis = parsedMillis ?: System.currentTimeMillis()
-    )
+    val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialMillis)
 
     DatePickerDialog(
         onDismissRequest = onDismiss,
@@ -1098,11 +1108,7 @@ fun FormaDatePickerDialog(
                 style = FormaActionButtonStyle.Text,
                 onClick = {
                     datePickerState.selectedDateMillis?.let { millis ->
-                        val sdf = java.text.SimpleDateFormat(dateFormat, java.util.Locale.US)
-                        sdf.timeZone = java.util.TimeZone.getTimeZone("UTC")
-                        val cal = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"))
-                        cal.timeInMillis = millis
-                        onDateSelected(sdf.format(cal.time))
+                        onDateSelected(formatter.format(java.util.Date(millis)))
                     }
                     onDismiss()
                 }

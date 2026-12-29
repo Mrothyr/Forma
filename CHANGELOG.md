@@ -22,6 +22,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `FormaDatePickerDialog` zeigt ohne `initialDate` den lokalen heutigen Tag (rund um Mitternacht war es der UTC-Tag), meldet ein ungültiges `dateFormat` sofort statt erst beim Bestätigen und verschluckt nur noch Parse-Fehler von `initialDate`.
 - `FormaPreviewTile` hebt den Titel der ausgewählten Kachel mit dem betonten Textstil hervor; beide Zweige verwendeten zuvor denselben Stil.
 - `FormaListItem` setzt die „ausgewählt“-Semantik nur noch bei auswählbaren oder ausgewählten Items; bisher meldete TalkBack jede Zeile als „nicht ausgewählt“.
 - `FormaListItem` mit `enabled = false` dimmt Überschrift und Beschreibung und meldet sich als deaktiviert (TalkBack).
