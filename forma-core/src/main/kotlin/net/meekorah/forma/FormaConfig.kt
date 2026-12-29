@@ -39,7 +39,8 @@ interface FormaConfig {
 
     /**
      * Corner radius in dp applied to card surfaces.
-     * Clamped to 5–32 by the shape system; values outside that range are coerced.
+     * Values below 5 are raised to 5 by the theme, and the shape scale is capped at 48.
+     * The shared theme provider accepts 5–32; the in-app picker offers 5, 12, 20, 28 and 32.
      */
     val cardRoundness: Int
 
