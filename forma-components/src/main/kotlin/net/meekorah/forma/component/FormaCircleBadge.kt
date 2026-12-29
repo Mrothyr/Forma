@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import net.meekorah.forma.LocalFormaOverlayMode
 
 /**
  * Circular badge surface with centered content.
@@ -31,17 +30,8 @@ fun FormaCircleBadge(
     contentColor: Color = Color.Unspecified,
     content: @Composable () -> Unit
 ) {
-    val isOverlay = LocalFormaOverlayMode.current
-    val resolvedColor = when {
-        color != Color.Unspecified -> color
-        isOverlay -> Color.White.copy(alpha = 0.1f)
-        else -> FormaDesign.colorScheme.primaryContainer
-    }
-    val resolvedContentColor = when {
-        contentColor != Color.Unspecified -> contentColor
-        isOverlay -> Color.White
-        else -> FormaDesign.colorScheme.onPrimaryContainer
-    }
+    val resolvedColor = formaContainerColor(color, FormaDesign.colorScheme.primaryContainer)
+    val resolvedContentColor = formaContentColor(contentColor, FormaDesign.colorScheme.onPrimaryContainer)
 
     Surface(
         modifier = modifier.then(Modifier.size(size)),

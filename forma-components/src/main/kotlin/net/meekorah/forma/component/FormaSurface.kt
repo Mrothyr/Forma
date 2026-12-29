@@ -35,18 +35,9 @@ fun FormaSurface(
     content: @Composable () -> Unit
 ) {
     val roundness = LocalCardRoundness.current
-    val isOverlay = LocalFormaOverlayMode.current
     val resolvedShape = shape ?: RoundedCornerShape(formaCornerDp(baseCornerDp, roundness))
-    val resolvedColor = when {
-        color != Color.Unspecified -> color
-        isOverlay -> Color.White.copy(alpha = 0.1f)
-        else -> FormaDesign.colorScheme.surfaceContainer
-    }
-    val resolvedContentColor = when {
-        contentColor != Color.Unspecified -> contentColor
-        isOverlay -> Color.White
-        else -> FormaDesign.colorScheme.onSurface
-    }
+    val resolvedColor = formaContainerColor(color, FormaDesign.colorScheme.surfaceContainer)
+    val resolvedContentColor = formaContentColor(contentColor, FormaDesign.colorScheme.onSurface)
 
     Surface(
         modifier = modifier,
@@ -74,18 +65,9 @@ fun FormaSurface(
     content: @Composable () -> Unit
 ) {
     val roundness = LocalCardRoundness.current
-    val isOverlay = LocalFormaOverlayMode.current
     val resolvedShape = shape ?: RoundedCornerShape(formaCornerDp(baseCornerDp, roundness))
-    val resolvedColor = when {
-        color != Color.Unspecified -> color
-        isOverlay -> Color.White.copy(alpha = 0.1f)
-        else -> FormaDesign.colorScheme.surfaceContainer
-    }
-    val resolvedContentColor = when {
-        contentColor != Color.Unspecified -> contentColor
-        isOverlay -> Color.White
-        else -> FormaDesign.colorScheme.onSurface
-    }
+    val resolvedColor = formaContainerColor(color, FormaDesign.colorScheme.surfaceContainer)
+    val resolvedContentColor = formaContentColor(contentColor, FormaDesign.colorScheme.onSurface)
 
     Surface(
         onClick = onClick,
@@ -97,4 +79,25 @@ fun FormaSurface(
         border = border,
         content = content
     )
+}
+
+private const val OverlayContainerAlpha = 0.1f
+
+/**
+ * Container color: an explicit [color] wins; in overlay mode a translucent white; otherwise [default].
+ * Shared by the surface-like components so the overlay look is defined in one place.
+ */
+@Composable
+internal fun formaContainerColor(color: Color, default: Color): Color = when {
+    color != Color.Unspecified -> color
+    LocalFormaOverlayMode.current -> Color.White.copy(alpha = OverlayContainerAlpha)
+    else -> default
+}
+
+/** Content color counterpart of [formaContainerColor]: explicit, white in overlay mode, else [default]. */
+@Composable
+internal fun formaContentColor(contentColor: Color, default: Color): Color = when {
+    contentColor != Color.Unspecified -> contentColor
+    LocalFormaOverlayMode.current -> Color.White
+    else -> default
 }

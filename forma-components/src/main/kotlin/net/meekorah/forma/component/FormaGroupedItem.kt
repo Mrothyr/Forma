@@ -10,7 +10,6 @@ import net.meekorah.forma.FormaDesign
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import net.meekorah.forma.LocalFormaOverlayMode
 
 /**
  * Surface item within a grouped list, using [formaGroupedItemShape] for
@@ -27,12 +26,7 @@ fun FormaGroupedItem(
     color: Color = Color.Unspecified,
     content: @Composable () -> Unit
 ) {
-    val isOverlay = LocalFormaOverlayMode.current
-    val resolvedColor = when {
-        color != Color.Unspecified -> color
-        isOverlay -> Color.White.copy(alpha = 0.1f)
-        else -> FormaDesign.colorScheme.surfaceContainerLow
-    }
+    val resolvedColor = formaContainerColor(color, FormaDesign.colorScheme.surfaceContainerLow)
 
     Surface(
         modifier = modifier.then(Modifier.fillMaxWidth()),
