@@ -250,7 +250,7 @@ FormaTheme(config = config) { /* ... */ }
 |-----------|---------|
 | `FormaDialog`, `FormaConfirmationDialog`, `FormaSelectionDialog` | Modal dialogs with animated entry/exit; `onDismissRequest` is called once |
 | `FormaBottomSheet` | Modal bottom sheet; actions with `dismissOnClick` hide it |
-| `FormaDatePickerDialog`, `FormaNumberPickerDialog` | Date picker (string API) and phone-number picker |
+| `FormaDatePickerDialog`, `FormaTimePickerDialog`, `FormaNumberPickerDialog` | Date and time picker (string API) and phone-number picker |
 | `FormaDropdownMenu`, `FormaDropdownMenuItem` | Dropdown menu |
 | `FormaNavigationBar`, `FormaNavigationBarItem` | Bottom navigation bar |
 | `FormaTabRow`, `FormaTab` | Tab row with primary indicator |

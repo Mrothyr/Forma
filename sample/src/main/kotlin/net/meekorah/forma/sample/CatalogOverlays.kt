@@ -54,11 +54,13 @@ import net.meekorah.forma.component.FormaSelectionDialog
 import net.meekorah.forma.component.FormaSnackbarHost
 import net.meekorah.forma.component.FormaSnackbarResult
 import net.meekorah.forma.component.FormaText
+import net.meekorah.forma.component.FormaTimePickerDialog
 import net.meekorah.forma.component.rememberFormaSnackbarHostState
 import kotlinx.coroutines.launch
 import net.meekorah.forma.component.FormaTonalIconButton
 
 private const val InitialDate = "2026-12-29"
+private const val InitialTime = "08:30"
 
 @Composable
 internal fun DialogsSection() {
@@ -137,20 +139,27 @@ internal fun DialogsSection() {
 @Composable
 internal fun PickersSection() {
     var showDate by remember { mutableStateOf(false) }
+    var showTime by remember { mutableStateOf(false) }
     var showNumber by remember { mutableStateOf(false) }
     var date by remember { mutableStateOf(InitialDate) }
+    var time by remember { mutableStateOf(InitialTime) }
     var number by remember { mutableStateOf<String?>(null) }
 
     FormaExpressiveGroup {
         item {
             GroupRow {
                 FormaActionButton(onClick = { showDate = true }, text = stringResource(R.string.picker_date), style = FormaActionButtonStyle.Tonal)
+                FormaActionButton(onClick = { showTime = true }, text = stringResource(R.string.picker_time), style = FormaActionButtonStyle.Tonal)
+            }
+        }
+        item {
+            GroupRow {
                 FormaActionButton(onClick = { showNumber = true }, text = stringResource(R.string.picker_number), style = FormaActionButtonStyle.Tonal)
             }
         }
         item {
             FormaText(
-                text = stringResource(R.string.picker_result, date, number ?: "–"),
+                text = stringResource(R.string.picker_result, date, time, number ?: "–"),
                 style = FormaDesign.typography.bodySmall,
                 modifier = Modifier.padding(16.dp)
             )
@@ -162,6 +171,13 @@ internal fun PickersSection() {
         onDismiss = { showDate = false },
         onDateSelected = { date = it },
         initialDate = date
+    )
+
+    FormaTimePickerDialog(
+        visible = showTime,
+        onDismiss = { showTime = false },
+        onTimeSelected = { time = it },
+        initialTime = time
     )
 
     if (showNumber) {

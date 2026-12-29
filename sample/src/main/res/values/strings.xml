@@ -161,7 +161,7 @@
     <string name="percent_value">%1$d %%</string>
     <string name="picker_date">Pick date</string>
     <string name="picker_number">Pick number</string>
-    <string name="picker_result">Date: %1$s · Number: %2$s</string>
+    <string name="picker_result">Date: %1$s · Time: %2$s · Number: %3$s</string>
     <string name="reorder_hint">Long-press an entry and drag it</string>
     <string name="ringtone_bell">Bell</string>
     <string name="ringtone_chime">Chime</string>
@@ -198,4 +198,5 @@
     <string name="snackbar_action">Undo</string>
     <string name="snackbar_result_action">Undo pressed</string>
     <string name="snackbar_result_dismissed">Dismissed</string>
+    <string name="picker_time">Pick time</string>
 </resources>

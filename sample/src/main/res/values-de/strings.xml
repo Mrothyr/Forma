@@ -161,7 +161,7 @@
     <string name="percent_value">%1$d %%</string>
     <string name="picker_date">Datum wählen</string>
     <string name="picker_number">Nummer wählen</string>
-    <string name="picker_result">Datum: %1$s · Nummer: %2$s</string>
+    <string name="picker_result">Datum: %1$s · Uhrzeit: %2$s · Nummer: %3$s</string>
     <string name="reorder_hint">Eintrag lange drücken und ziehen</string>
     <string name="ringtone_bell">Glocke</string>
     <string name="ringtone_chime">Glockenspiel</string>
@@ -198,4 +198,5 @@
     <string name="snackbar_action">Rückgängig</string>
     <string name="snackbar_result_action">Rückgängig gedrückt</string>
     <string name="snackbar_result_dismissed">Ausgeblendet</string>
+    <string name="picker_time">Uhrzeit wählen</string>
 </resources>

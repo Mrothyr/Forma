@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- `FormaTimePickerDialog`: Uhrzeit-Auswahl mit String-API (`HH:mm`), Gegenstück zu `FormaDatePickerDialog`.
 - `FormaTabRow` und `FormaTab`: Tab-Leiste in Forma-Farben; Forma Settings nutzt sie.
 - `FormaSnackbarHost`, `FormaSnackbarHostState` und `rememberFormaSnackbarHostState()` (mit `FormaSnackbarDuration`/`FormaSnackbarResult`); `FormaScaffold` hat einen `snackbarHost`-Slot.
 - `FormaPullToRefreshBox` mit `FormaPullToRefreshState`/`rememberFormaPullToRefreshState()`: Pull-to-Refresh mit Forma-Indikator, ohne Material-Typen in der Signatur.
