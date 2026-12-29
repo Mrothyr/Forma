@@ -49,10 +49,12 @@ jobs:
           GRADLE_OPTS: "-Xmx4096m -XX:+UseParallelGC"
         run: ./gradlew :sample:assembleDebug --no-daemon
 
-      - name: Run Screenshot Tests (compare mode)
+      # verify fails on a changed screenshot; compare only wrote a report and never failed.
+      # Non-blocking until a run on Linux shows that the references (recorded on Windows) match.
+      - name: Run Screenshot Tests (verify mode)
         env:
           GRADLE_OPTS: "-Xmx4096m -XX:+UseParallelGC"
-        run: ./gradlew :forma-components:compareRoborazziDebug --no-daemon
+        run: ./gradlew :forma-components:verifyRoborazziDebug --no-daemon
         continue-on-error: true
 
       - name: Upload Screenshot Comparison Report
