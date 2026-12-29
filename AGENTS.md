@@ -80,10 +80,14 @@ Paket-Root: `net.meekorah.forma`. Quellcode unter `<modul>/src/main/kotlin`.
 ## Screenshot-Tests
 
 - Tests liegen in `forma-components/src/test/kotlin`, Basis: `FormaScreenshotTestBase`.
-- Referenzbilder: `forma-components/src/test/screenshots/`.
-- Visuelle Änderung an einer Komponente → Screenshots neu aufnehmen und die
-  geänderten PNGs im selben Commit einchecken. Unbeabsichtigte Diffs nicht
-  „wegrecorden“, sondern Ursache klären.
+- Referenzbilder: `forma-components/src/test/screenshots/`. Sie sind **unter Linux gerendert**
+  (Schrift und Kantenglättung unterscheiden sich je Betriebssystem, die CI läuft auf ubuntu).
+- Aufnehmen: GitHub Actions → „Record Screenshots“ → Run workflow auf dem Branch der Änderung;
+  der Job committet die neuen PNGs. Lokal unter Windows aufgenommene Bilder **nicht einchecken**
+  (`recordRoborazziDebug` lokal nur zum Ansehen); `verifyRoborazziDebug` meldet unter Windows daher
+  Abweichungen, die keine Fehler sind. Unter Linux/WSL gilt `verifyRoborazziDebug` wie in der CI.
+- Visuelle Änderung an einer Komponente → Workflow „Record Screenshots“ starten und das Ergebnis
+  ansehen. Unbeabsichtigte Diffs nicht „wegrecorden“, sondern Ursache klären.
 - Neue Komponente → passenden Screenshot-Test ergänzen.
 - Reine Logik (Konfiguration, Farbmathematik, Helfer) bekommt JUnit-Tests im jeweiligen Modul
   (`<modul>/src/test/kotlin`).
@@ -91,7 +95,8 @@ Paket-Root: `net.meekorah.forma`. Quellcode unter `<modul>/src/main/kotlin`.
 ## Abschluss einer Aufgabe
 
 1. `./gradlew assembleDebug` läuft durch.
-2. Bei UI-Änderungen: `verifyRoborazziDebug` grün oder Screenshots bewusst aktualisiert.
+2. Bei UI-Änderungen: Screenshots über den Workflow „Record Screenshots“ (Linux) aktualisiert und angesehen;
+   die Logik- und Verhaltenstests laufen auch lokal.
 3. `FORMA.md` (Komponenten-Inventar) mitpflegen, wenn Komponenten hinzukommen oder entfallen;
    Abschnitt „Open Topics“ aktualisieren, wenn Lücken geschlossen werden oder neue auffallen.
 4. `CHANGELOG.md` unter `[Unreleased]` ergänzen (Einträge auf Deutsch, Wirkung für Nutzer).

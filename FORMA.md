@@ -377,7 +377,10 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
 - **Accessibility:** a formal audit is still open (Phase 4). Fixed: minimum instead of fixed heights for dialog and reset buttons, TalkBack actions for swipe, slider semantics, 48 dp targets (top bar buttons, dialog close button, alphabet sidebar, expressive button tiles), per-letter buttons in the alphabet sidebar, and a debug log warning (`FormaA11y`) for icon-only controls without `contentDescription`. The alphabet sidebar rows stay 18 dp tall (the 48 dp touch area is its width).
 - **Tests:** pickers, bottom sheet and dropdown items have screenshots (the dropdown popup window cannot be captured by Robolectric, so only its items are rendered inline). Tooltip and pull-to-refresh are covered by behavior tests only (their windows or endless animations cannot be captured). The swipe-to-action drag and the reorder overscroll request are covered by `FormaGestureTest`; the real long-press drag of the reorder lists and the swipe-to-dismiss drag are not gesture-tested.
 - **Material in app code:** `scripts/check-app-material-imports.sh` (CI step) fails if an app module imports Material 3; the sample is clean. The public library API still exposes Material types until 2.0, see API-KONSISTENZ.md.
-- **CI:** the screenshot comparison step runs with `continue-on-error`, regressions do not fail the build.
+- **CI:** the first Linux run failed 330 of 445 tests, all screenshot comparisons: references recorded on Windows do not
+  match the Linux rendering. They are now recorded on Linux by the manual workflow `record-screenshots.yaml`. Until
+  that has run once and a CI run is green, the screenshot step in `build.yaml` keeps `continue-on-error`; remove it
+  afterwards. Screenshots can no longer be verified locally on Windows.
 - **Sample app:** the smoke test only checks that composition does not crash; layout and behavior of the catalog sections are not verified visually.
 - **Not verified on a device:** blur-behind restore (`FormaApplyDialogBlurBehind`), TalkBack behavior of the
   changed semantics, and the harmonized light call colors.

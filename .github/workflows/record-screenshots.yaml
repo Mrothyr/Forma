@@ -1,0 +1,53 @@
+name: Record Screenshots
+
+# The reference screenshots must be rendered on the same OS as the CI check (text and edge
+# anti-aliasing differ between Windows and Linux), so they are recorded here, on ubuntu.
+# Start it manually (Actions > Record Screenshots > Run workflow) on the branch whose screenshots changed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
+
+      - name: Record reference screenshots
+        env:
+          GRADLE_OPTS: "-Xmx4096m -XX:+UseParallelGC"
+        run: ./gradlew :forma-components:recordRoborazziDebug --no-daemon
+
+      - name: Commit changed screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forma-components/src/test/screenshots
+          if git diff --cached --quiet; then
+            echo "Screenshots are unchanged."
+          else
+            git commit -m "test(screenshots): Referenzbilder auf Linux neu aufgenommen"
+            git push
+          fi
+
+      - name: Upload recorded screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Recorded-Screenshots
+          path: forma-components/src/test/screenshots/
+          if-no-files-found: ignore
