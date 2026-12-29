@@ -130,9 +130,9 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 | **Befund** | Die Struktur eines Screens steht im Compose-Code der App und ist dort mit den Daten vermischt. Forma besitzt als einzige Datenschicht die geteilte Konfiguration; für Inhalte (Listen, Texte, Eingaben) gibt es kein Bindungsmodell. Die Komponenten sind überwiegend zustandslos (Zustand rein, Callback raus), die Logik liegt in der App (Beispiel: `ThemeViewModel`, `ThemeEvent`, `reduceThemeEvent` im Sample). |
 | **Ziel** | Eine Beschreibung der UI (App → Screen → Zeile → Spalte → Feld), die einmal definiert wird, und eine Datenschicht mit **Zustand** (Ausgaben der Logik) und **Ereignissen** (Eingaben der Nutzer), einseitig (`UI = f(state)`). Typisierte Schlüssel statt String-Namen (`FormaField<String>`, `FormaList<Contact>`), einmalige Effekte (Navigation, Dialoge) über einen eigenen Kanal. Erste Form: getypter Kotlin-Builder; eine serialisierte Beschreibung (JSON, teilbar über den Provider) bleibt möglich. Offene Punkte: lokaler Zustand (Cursor, Scroll, Swipe) gegen Ereignis, Listen-Diffs mit stabilen Schlüsseln, Validierung im Zustand, Ausstiege zu normalem Compose. Entwurf: `FORMA.md`, Phase 6. |
 | **Grundprinzip** | **Struktur und Logik vermischen sich nicht.** Die UI einer App ist eine vordefinierte Struktur; die Logik spricht nur über getrennte, typisierte Daten (Ausgaben, Eingaben) mit ihr. Die Logik erzeugt oder ordnet keine UI-Elemente an, die Struktur beschafft keine Daten. Ausgaben sind **semantische Werte, keine Anzeigetexte** (`Fehler.Netzwerk`, `Anzahl = 3`); wie sie dargestellt werden, legt die Struktur fest. Durchsetzung technisch: Die App-Seite sieht nur Definition und Ein-/Ausgabetypen, nicht die einzelnen Bausteine (Sichtbarkeit, Prüfschritt wie `check-app-material-imports.sh` eine Ebene höher); der Elementsatz ist geschlossen. **Aktueller Code (1.x):** Apps dürfen die Komponenten weiter direkt zusammenstecken, nicht geprüft. **Ab 2.0:** harte Regel ohne Ausnahmen, kein Ausstieg zu freiem Compose in der UI-Schicht; ein Sonderfall braucht ein neues Element in der Definition. |
-| **Folge für die Sichtbarkeit** | Eine harte Regel verlangt, dass App-Module die Einzelkomponenten (`FormaListItem`, `FormaText` …) nicht mehr importieren können (z. B. Komponenten-Modul `internal` oder getrennt, App sieht nur `forma-ui`). Das ist inkompatibel und gehört dann in den Bruch-Release; offen ist, ob `forma-ui` selbst Teil von 2.0 wird (siehe Reihenfolge). |
-| **Kompatibilität** | **Nicht inkompatibel:** neues Modul oberhalb der bestehenden Komponenten, ändert keine Signatur (MINOR). |
-| **Reihenfolge** | **Nach** der Signatur-Neuordnung von Punkt 7 und 10 (Parameter-Budget, Slots, keine Material-Typen), weil der Interpreter die Komponenten über ihre Signaturen ansteuert und sonst in 2.0 nachgezogen werden müsste. Ein Wegwerf-Prototyp mit einem Screen (Kontaktliste mit Suche, Löschen und Rückfrage-Dialog) ist vorher möglich, um den Schnitt zu prüfen; er wird nicht veröffentlicht. |
+| **Folge für die Sichtbarkeit** | **Entschieden:** `forma-ui` ist Teil von 2.0, und die Regel ist dort von Anfang an hart. App-Module können die Einzelkomponenten (`FormaListItem`, `FormaText` …) nicht mehr importieren (Komponenten-Modul `internal` oder getrennt, die App sieht nur `forma-ui`). Das ist inkompatibel und gehört in den Bruch-Release. Aufweichen ist später möglich (z. B. benannte Erweiterungspunkte), eine harte Definition lässt sich lockern, eine lockere nicht verschärfen. |
+| **Kompatibilität** | Das neue Modul selbst ändert keine bestehende Signatur. **Inkompatibel** ist die Sichtbarkeitsregel für Apps (siehe oben); sie ist Teil des 2.0-Bruchs. |
+| **Reihenfolge** | Innerhalb von 2.0 **nach** der Signatur-Neuordnung von Punkt 7 und 10 (Parameter-Budget, Slots, keine Material-Typen), weil der Interpreter die Komponenten über ihre Signaturen ansteuert; die Sichtbarkeit der Einzelkomponenten wird erst danach geschlossen. Ein Wegwerf-Prototyp mit einem Screen (Kontaktliste mit Suche, Löschen und Rückfrage-Dialog) ist vorher möglich, um den Schnitt zu prüfen; er wird nicht veröffentlicht. |
 
 ---
 
@@ -140,10 +140,10 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 
 1. **Vorarbeit (nicht inkompatibel, jederzeit):** Bugs, tote Parameter implementieren, `strings.xml`, Datei-Splits, Lizenz-Header, Version an einer Stelle (Punkt 9).
 2. **Entscheidungen** (siehe unten) sind getroffen; Umsetzungsdetails vor Beginn festlegen.
-3. **Ein Bruch-Release:** Punkte 1–11 und 13 gemeinsam; Punkt 6 (neue Module `forma-contacts`, `forma-settings`) und Punkt 12 im selben Release.
+3. **Ein Bruch-Release:** Punkte 1–11, 13 und 14 gemeinsam; Punkt 6 (neue Module `forma-contacts`, `forma-settings`) und Punkt 12 im selben Release.
 4. Nach der Signatur-Neuordnung: `@param`-KDoc für alle öffentlichen Composables ergänzen (Punkt 7).
 5. `CHANGELOG.md` mit Abschnitt „Migration“ je Punkt; `@Deprecated`-Alias nur dort, wo Umbenennung ohne Verhaltensänderung möglich ist (Styleguide §7).
-6. Danach (nicht inkompatibel): Struktur- und Datenschicht `forma-ui` (Punkt 14).
+6. Zuletzt innerhalb von 2.0: Struktur- und Datenschicht `forma-ui` (Punkt 14) und Schließen der Sichtbarkeit der Einzelkomponenten für Apps.
 
 ## Entscheidungen (2026-12-29)
 
@@ -152,5 +152,6 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 3. **Material-Typen in der öffentlichen API:** alle werden durch Forma-Typen gekapselt (Punkt 10).
 4. **`FormaConfig`:** reine Datenklasse, Interface entfällt (Punkt 9).
 5. **`forma-core`:** bleibt Android-Library, `AGENTS.md` wird präzisiert (Punkt 13).
+6. **Struktur-/Logik-Trennung:** `forma-ui` ist Teil von 2.0, die Regel ist dort hart und ohne Ausnahmen; Aufweichen später möglich (Punkt 14).
 
 Offen sind damit nur noch Umsetzungsdetails (Namen der neuen Typen und Module, Reihenfolge innerhalb von `2.0.0`).

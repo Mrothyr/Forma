@@ -152,9 +152,10 @@ changes as diffs with stable keys; validation and errors belong to the state. Sp
 custom layouts) get their own element in the definition; there is deliberately no escape hatch (see principle). The first form is a typed Kotlin builder; a serialized
 description (JSON, shareable between apps and via the provider) stays possible.
 
-**Compatibility:** a new module on top of the existing components changes no existing signature, so it is a
-MINOR step, not a breaking one. **Order:** build it *after* the 2.0 signature redesign (parameter budget, slots,
-no Material types), because the interpreter drives the components through their signatures. A throwaway
+**Scope:** decided to be part of 2.0, with the rule hard from the start (it can be relaxed later, not tightened).
+The module itself changes no existing signature; the breaking part is that app modules can no longer import the
+individual components. **Order within 2.0:** *after* the signature redesign (parameter budget, slots, no
+Material types), because the interpreter drives the components through their signatures. A throwaway
 prototype of one screen (contact list with search, delete and confirmation dialog) can be built earlier to test
 the cut between structure, state and events; it is not released.
 
@@ -342,10 +343,10 @@ FormaTheme(config = config) { /* ... */ }
 Status of 2026-12-29. Known problems and planned work that are **not** done yet. User-visible changes
 that are done are listed in [CHANGELOG.md](CHANGELOG.md).
 
-### UI definition layer (after 2.0)
+### UI definition layer (part of 2.0)
 
-Structure, state and events as separate parts, in a new module `forma-ui`; not breaking, planned after the
-signature redesign. Draft under Phase 6 above.
+Structure, state and events as separate parts, in a new module `forma-ui`, part of 2.0 with a hard rule
+(apps cannot import the individual components); built after the signature redesign. Draft under Phase 6 above.
 
 ### API cleanup for 2.0.0 (breaking, planned as one step)
 
