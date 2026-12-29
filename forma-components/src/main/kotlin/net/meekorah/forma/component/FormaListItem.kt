@@ -57,7 +57,7 @@ import net.meekorah.forma.FormaSpacing
 /**
  * Default dimension and typography constants for Forma list item components.
  *
- * The padding, spacing, avatar and height constants describe the `Standard` density and the fixed`compact` variant;
+ * The padding, spacing, avatar and height constants describe the `Standard` density and the fixed `compact` variant;
  * regular items take their values from [net.meekorah.forma.FormaSpacing] and follow the density setting.
  */
 object FormaListItemDefaults {
