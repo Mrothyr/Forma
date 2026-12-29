@@ -229,6 +229,7 @@ FormaTheme(config = config) { /* ... */ }
 | `FormaAvatar` | Contact avatar: photo (falls back to icon/initials on load failure), initials, colorful tinting, gradient, morph-on-press |
 | `FormaEmptyState` | Empty/error placeholder |
 | `FormaSwipeToActionBox` | Swipe-to-action container |
+| `FormaSwipeToDismissBox` | Swipe an entry out of a list; stays dismissed |
 | `FormaAlphabetSideBar` | A–Z fast scroll sidebar |
 | `rememberGridDragDropState`, `rememberRowDragDropState`, `rememberColumnDragDropState` | Drag-to-reorder state for lazy grids, rows and columns |
 

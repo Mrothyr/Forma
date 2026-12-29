@@ -54,6 +54,7 @@ internal val CatalogSections = listOf(
     CatalogSection(R.string.cat_groups) { GroupsSection() },
     CatalogSection(R.string.cat_cards) { CardsSection() },
     CatalogSection(R.string.cat_swipe) { SwipeSection() },
+    CatalogSection(R.string.cat_dismiss) { DismissSection() },
     CatalogSection(R.string.cat_reorder) { ReorderSection() },
     CatalogSection(R.string.cat_alphabet) { AlphabetSection() },
     CatalogSection(R.string.cat_empty_state) { EmptyStateSection() },

@@ -45,6 +45,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import net.meekorah.forma.FormaAvatarStyle
 import net.meekorah.forma.FormaDesign
+import net.meekorah.forma.component.FormaActionButton
+import net.meekorah.forma.component.FormaActionButtonStyle
 import net.meekorah.forma.component.FormaAlphabetSideBar
 import net.meekorah.forma.component.FormaAvatar
 import net.meekorah.forma.component.FormaCircularProgressIndicator
@@ -60,6 +62,7 @@ import net.meekorah.forma.component.FormaPullToRefreshBox
 import net.meekorah.forma.component.FormaSelectListItem
 import net.meekorah.forma.component.FormaSwipeAction
 import net.meekorah.forma.component.FormaSwipeToActionBox
+import net.meekorah.forma.component.FormaSwipeToDismissBox
 import net.meekorah.forma.component.FormaSwitchListItem
 import net.meekorah.forma.component.FormaText
 import net.meekorah.forma.component.rememberColumnDragDropState
@@ -67,6 +70,7 @@ import net.meekorah.forma.shape.formaAvatarShape
 
 private val DemoNames = listOf("Alice Johnson", "Bob Smith", "Charlie Brown", "Diana Prince", "Eve Adams", "Frank Miller")
 private const val ShapeCookie9 = 20
+private const val DismissCount = 3
 private val AvatarSize = 56.dp
 
 @Composable
@@ -257,6 +261,51 @@ internal fun SwipeSection() {
                 style = FormaDesign.typography.bodySmall,
                 modifier = Modifier.padding(16.dp)
             )
+        }
+    }
+}
+
+@Composable
+internal fun DismissSection() {
+    val names = remember { mutableStateListOf(*DemoNames.take(DismissCount).toTypedArray()) }
+    val scheme = FormaDesign.colorScheme
+    FormaExpressiveGroup {
+        names.forEach { name ->
+            item(key = name) {
+                FormaSwipeToDismissBox(
+                    onDismiss = { names.remove(name) },
+                    startToEndAction = FormaSwipeAction(
+                        icon = Icons.Outlined.Delete,
+                        contentDescription = stringResource(R.string.swipe_delete),
+                        containerColor = scheme.errorContainer,
+                        contentColor = scheme.onErrorContainer
+                    ),
+                    endToStartAction = FormaSwipeAction(
+                        icon = Icons.Outlined.Delete,
+                        contentDescription = stringResource(R.string.swipe_delete),
+                        containerColor = scheme.errorContainer,
+                        contentColor = scheme.onErrorContainer
+                    )
+                ) {
+                    FormaListItem(
+                        headline = name,
+                        avatarName = name,
+                        containerColor = scheme.surfaceContainerLow
+                    )
+                }
+            }
+        }
+        item {
+            GroupRow {
+                FormaActionButton(
+                    onClick = {
+                        names.clear()
+                        names.addAll(DemoNames.take(DismissCount))
+                    },
+                    text = stringResource(R.string.dismiss_restore),
+                    style = FormaActionButtonStyle.Text
+                )
+            }
         }
     }
 }

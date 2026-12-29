@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- `FormaSwipeToDismissBox` (mit `FormaSwipeDirection`): Einträge aus einer Liste wegwischen; der Eintrag bleibt entfernt, im Gegensatz zu `FormaSwipeToActionBox`, das zurückschnappt.
 - `FormaNavigationRail` und `FormaNavigationRailItem`: vertikale Navigation für breite Layouts, gleiche Farbsemantik wie `FormaNavigationBar`.
 - `FormaTooltip`: Textlabel bei langem Drücken oder Hover für Icon-only-Elemente.
 - `FormaTimePickerDialog`: Uhrzeit-Auswahl mit String-API (`HH:mm`), Gegenstück zu `FormaDatePickerDialog`.

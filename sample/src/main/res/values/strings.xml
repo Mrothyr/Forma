@@ -200,4 +200,6 @@
     <string name="snackbar_result_dismissed">Dismissed</string>
     <string name="picker_time">Pick time</string>
     <string name="tooltip_settings">Long-press shows this tooltip</string>
+    <string name="cat_dismiss">Swipe to dismiss</string>
+    <string name="dismiss_restore">Restore entries</string>
 </resources>
