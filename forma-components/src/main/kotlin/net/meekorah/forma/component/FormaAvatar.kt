@@ -11,7 +11,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -34,10 +33,12 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
@@ -52,6 +53,7 @@ import net.meekorah.forma.shape.FORMA_AVATAR_SHAPE_SQUIRCLE
 import net.meekorah.forma.shape.formaAvatarShape
 import net.meekorah.forma.shape.rememberFormaMorphShape
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 // ---------------------------------------------------------------------------
 // FormaAvatarColors
@@ -274,6 +276,27 @@ private fun rememberMorphShapeIfEnabled(
     return rememberFormaMorphShape(morphStart, morphEnd) { morphProgress }
 }
 
+/**
+ * Sizes an avatar icon: [explicit] if given, otherwise 48% of the available width for avatars wider than
+ * 56 dp (never below the default icon size) and the default icon size for smaller ones.
+ */
+private fun Modifier.avatarIconSize(explicit: Dp?): Modifier =
+    if (explicit != null) {
+        size(explicit)
+    } else {
+        layout { measurable, constraints ->
+            val minPx = FormaAvatarDefaults.IconSize.roundToPx()
+            val maxWidth = constraints.maxWidth
+            val iconPx = if (constraints.hasBoundedWidth && maxWidth > 56.dp.roundToPx()) {
+                (maxWidth * 0.48f).roundToInt().coerceAtLeast(minPx)
+            } else {
+                minPx
+            }
+            val placeable = measurable.measure(Constraints.fixed(iconPx, iconPx))
+            layout(iconPx, iconPx) { placeable.place(0, 0) }
+        }
+    }
+
 // ---------------------------------------------------------------------------
 // FormaAvatar composable
 // ---------------------------------------------------------------------------
@@ -374,14 +397,9 @@ fun FormaAvatar(
         Modifier.background(colors.container, avatarShape)
     }
 
-    BoxWithConstraints(modifier = rootModifier) {
-        val effectiveIconSize = iconSize ?: run {
-            if (maxWidth != Dp.Infinity && maxWidth > 56.dp) {
-                (maxWidth * 0.48f).coerceAtLeast(FormaAvatarDefaults.IconSize)
-            } else {
-                FormaAvatarDefaults.IconSize
-            }
-        }
+    // A plain Box: sizing the icon from the incoming constraints avoids a SubcomposeLayout per avatar in lists.
+    Box(modifier = rootModifier) {
+        val iconModifier = Modifier.avatarIconSize(iconSize)
 
         Box(
             modifier = Modifier
@@ -403,14 +421,14 @@ fun FormaAvatar(
                     imageVector = icon,
                     contentDescription = null,
                     tint = contentColor,
-                    modifier = Modifier.size(effectiveIconSize)
+                    modifier = iconModifier
                 )
             } else if (photoUri == "voicemail://icon" || name.equals("Voicemail", ignoreCase = true) || name.equals("Messagerie vocale", ignoreCase = true) || name.equals("Poczta g\u0142osowa", ignoreCase = true)) {
                 FormaIcon(
                     imageVector = Icons.Outlined.Voicemail,
                     contentDescription = null,
                     tint = contentColor,
-                    modifier = Modifier.size(effectiveIconSize)
+                    modifier = iconModifier
                 )
             } else if (style.showFirstLetter && hasLetters) {
                 FormaText(
@@ -423,7 +441,7 @@ fun FormaAvatar(
                     imageVector = Icons.Default.Person,
                     contentDescription = null,
                     tint = contentColor,
-                    modifier = Modifier.size(effectiveIconSize)
+                    modifier = iconModifier
                 )
             }
         }

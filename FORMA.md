@@ -364,9 +364,13 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
 ### Known gaps without API impact
 
 - **Density coverage:** `FormaSpacing` covers list items, headers, empty states, action buttons, dialogs and screens. Text fields, chips, icon buttons and the navigation bar/rail still use fixed Material sizes (Material does not expose their height).
-- **Performance:** review findings (animated state read during composition in `FormaSelectionRow`, shapes
-  allocated per frame in `FormaExpressiveButton`/`FormaPreviewTile`, missing `key`s in lazy rows) are not
-  measured and not fixed.
+- **Performance:** a code review (not a measurement, no profiler/benchmark run) fixed the `BoxWithConstraints`
+  (SubcomposeLayout) per `FormaAvatar`, the `Path` allocated per frame in `FormaWavySlider`, a new morph shape per
+  recomposition in `FormaSelectionRow`, and missing `key`s in the selector rows. Left as is, as the effect is limited to
+  the short animation of the touched element: animated values read during composition in `FormaSelectionRow`,
+  `FormaPreviewTile` and `FormaExpressiveButton` (they recompose per frame while animating), and
+  `formaAvatarShape(index)` creating a new polygon shape per call. A benchmark (Macrobenchmark on a long contact
+  list) is still missing.
 - **`samsungOneFontFamily`:** the check against `Typeface.DEFAULT` compares by reference; whether it works
   on real devices is unverified.
 - **Accessibility:** a formal audit is still open (Phase 4). Fixed: minimum instead of fixed heights for dialog and reset buttons, TalkBack actions for swipe, slider semantics, 48 dp targets (top bar buttons, dialog close button, alphabet sidebar, expressive button tiles), per-letter buttons in the alphabet sidebar, and a debug log warning (`FormaA11y`) for icon-only controls without `contentDescription`. The alphabet sidebar rows stay 18 dp tall (the 48 dp touch area is its width).

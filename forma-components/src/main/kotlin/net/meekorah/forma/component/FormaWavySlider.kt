@@ -84,6 +84,8 @@ fun FormaWavySlider(
         }
     }
 
+    // Reused across frames: a Path is a native object and must not be allocated per draw.
+    val wavePath = remember { Path() }
     val wavelengthPx = with(density) { 20.dp.toPx() }
     val strokeWidthPx = with(density) { 3.5.dp.toPx() }
     val handleHeightPx = with(density) { 14.dp.toPx() }
@@ -132,7 +134,8 @@ fun FormaWavySlider(
 
             if (currentX > 0f) {
                 if (animatedAmplitude > MinVisibleAmplitudePx) {
-                    val path = Path()
+                    val path = wavePath
+                    path.rewind()
                     path.moveTo(0f, centerY)
 
                     val taperLength = (wavelengthPx * 0.75f).coerceAtMost(currentX * 0.5f)

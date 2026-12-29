@@ -270,7 +270,7 @@ fun FormaAvatarShapeSelectorRow(
             contentPadding = PaddingValues(horizontal = FormaSpacing.horizontalPadding()),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            items(options) { (label, shapeIndex) ->
+            items(options, key = { it.second }) { (label, shapeIndex) ->
                 val selected = shapeIndex == selectedValue
                 val shape = formaAvatarShape(shapeIndex)
 
@@ -365,7 +365,7 @@ fun FormaVisualOptionSelectorRow(
             contentPadding = PaddingValues(horizontal = FormaSpacing.horizontalPadding()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(options) { (label, value) ->
+            items(options, key = { it.second }) { (label, value) ->
                 val selected = value == selectedValue
 
                 FormaPreviewTile(

@@ -815,8 +815,7 @@ fun FormaSelectionRow(
         label = "FormaSelectionRowTileContent"
     )
 
-    val tileMorph = rememberFormaMorph(FormaMaterialShapes.Circle, FormaMaterialShapes.Cookie12Sided)
-    val tileShape: Shape = FormaMorphShape(tileMorph) { selection }
+    val tileShape: Shape = rememberFormaMorphShape(FormaMaterialShapes.Circle, FormaMaterialShapes.Cookie12Sided) { selection }
 
     Surface(
         modifier = modifier
