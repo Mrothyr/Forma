@@ -48,6 +48,9 @@ import net.meekorah.forma.shape.FormaShapeDefaults
 import net.meekorah.forma.shape.formaAvatarShape
 import net.meekorah.forma.shape.formaCornerDp
 import net.meekorah.forma.shape.rememberFormaMorphShape
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 
 // ---------------------------------------------------------------------------
 // FormaPreviewTileDefaults & FormaPreviewTile
@@ -113,8 +116,11 @@ fun FormaPreviewTile(
     Column(
         modifier = modifier
             .width(width)
-            .clickable(
+            // The whole tile (preview and label) is the single selectable target for accessibility.
+            .selectable(
+                selected = selected,
                 enabled = enabled,
+                role = Role.RadioButton,
                 onClick = onClick,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null
@@ -123,13 +129,14 @@ fun FormaPreviewTile(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Box {
+            // The preview surface only supplies the ripple; its own click semantics would duplicate the tile's.
             Surface(
-                selected = selected,
                 onClick = onClick,
                 enabled = enabled,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(previewHeight),
+                    .height(previewHeight)
+                    .clearAndSetSemantics { },
                 shape = shape,
                 color = previewContainerColor,
                 border = BorderStroke(borderWidth, borderColor),
