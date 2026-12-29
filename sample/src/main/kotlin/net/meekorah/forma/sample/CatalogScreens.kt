@@ -5,24 +5,39 @@
 package net.meekorah.forma.sample
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import net.meekorah.forma.FormaDesign
+import net.meekorah.forma.FormaSpacing
 import net.meekorah.forma.component.FormaActionButton
 import net.meekorah.forma.component.FormaActionButtonStyle
 import net.meekorah.forma.component.FormaExpressiveGroup
+import net.meekorah.forma.component.FormaFabPosition
 import net.meekorah.forma.component.FormaFloatingActionButton
+import net.meekorah.forma.component.FormaFullScreenLoadingIndicator
 import net.meekorah.forma.component.FormaIcon
 import net.meekorah.forma.component.FormaListItem
+import net.meekorah.forma.component.FormaNavigationBar
+import net.meekorah.forma.component.FormaNavigationBarItem
+import net.meekorah.forma.component.FormaScaffold
+import net.meekorah.forma.component.FormaSnackbarHost
 import net.meekorah.forma.component.FormaSurface
+import net.meekorah.forma.component.rememberFormaSnackbarHostState
 import net.meekorah.forma.component.FormaText
 import net.meekorah.forma.component.FormaTopAppBar
 import net.meekorah.forma.component.FormaTopBarIconButton
@@ -30,7 +45,7 @@ import net.meekorah.forma.screen.FormaDetailScreen
 import net.meekorah.forma.screen.FormaListScreen
 
 /** Full-screen examples of the Forma screen templates, opened from the catalog. */
-internal enum class DemoScreen { List, ListCustomBar, Detail }
+internal enum class DemoScreen { List, ListCustomBar, Detail, Scaffold, Loading }
 
 private const val ListItemCount = 40
 
@@ -46,6 +61,12 @@ internal fun ScreensSection(onOpen: (DemoScreen) -> Unit) {
         item {
             GroupRow {
                 FormaActionButton(onClick = { onOpen(DemoScreen.ListCustomBar) }, text = stringResource(R.string.screen_custom_bar), style = FormaActionButtonStyle.Tonal)
+            }
+        }
+        item {
+            GroupRow {
+                FormaActionButton(onClick = { onOpen(DemoScreen.Scaffold) }, text = stringResource(R.string.screen_scaffold), style = FormaActionButtonStyle.Tonal)
+                FormaActionButton(onClick = { onOpen(DemoScreen.Loading) }, text = stringResource(R.string.screen_loading), style = FormaActionButtonStyle.Tonal)
             }
         }
     }
@@ -102,6 +123,19 @@ internal fun DemoScreenHost(screen: DemoScreen, onClose: () -> Unit) {
             demoItems()
         }
 
+        DemoScreen.Scaffold -> ScaffoldDemo(onClose)
+
+        DemoScreen.Loading -> FormaScaffold(
+            topBar = {
+                FormaTopAppBar(
+                    titleContent = { FormaText(text = stringResource(R.string.screen_loading), style = FormaDesign.textStyles.titleLarge) },
+                    onBack = onClose
+                )
+            }
+        ) { padding ->
+            FormaFullScreenLoadingIndicator(modifier = Modifier.padding(padding))
+        }
+
         DemoScreen.Detail -> FormaDetailScreen(
             title = stringResource(R.string.screen_detail),
             onNavigateBack = onClose
@@ -117,6 +151,68 @@ internal fun DemoScreenHost(screen: DemoScreen, onClose: () -> Unit) {
                     item { FormaListItem(headline = stringResource(R.string.group_third), onClick = {}) }
                 }
             }
+        }
+    }
+}
+
+/** [FormaScaffold] with a switchable FAB position and a snackbar shown through the `snackbarHost` slot. */
+@Composable
+private fun ScaffoldDemo(onClose: () -> Unit) {
+    var position by remember { mutableStateOf(FormaFabPosition.End) }
+    val hostState = rememberFormaSnackbarHostState()
+    val scope = rememberCoroutineScope()
+    val message = stringResource(R.string.snackbar_message)
+    val positions = listOf(
+        FormaFabPosition.Start to R.string.scaffold_fab_start,
+        FormaFabPosition.Center to R.string.scaffold_fab_center,
+        FormaFabPosition.End to R.string.scaffold_fab_end,
+        FormaFabPosition.EndOverlay to R.string.scaffold_fab_end_overlay
+    )
+
+    FormaScaffold(
+        topBar = {
+            FormaTopAppBar(
+                titleContent = { FormaText(text = stringResource(R.string.screen_scaffold), style = FormaDesign.textStyles.titleLarge) },
+                onBack = onClose
+            )
+        },
+        bottomBar = {
+            FormaNavigationBar {
+                FormaNavigationBarItem(
+                    selected = true,
+                    onClick = {},
+                    icon = { FormaIcon(imageVector = Icons.Outlined.Search, contentDescription = null) },
+                    label = { FormaText(text = stringResource(R.string.nav_search)) }
+                )
+            }
+        },
+        floatingActionButton = {
+            FormaFloatingActionButton(onClick = { scope.launch { hostState.showSnackbar(message) } }) {
+                FormaIcon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.btn_add))
+            }
+        },
+        fabPosition = position,
+        snackbarHost = { FormaSnackbarHost(hostState = hostState) }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .padding(horizontal = FormaSpacing.horizontalPadding()),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            FormaText(text = stringResource(R.string.scaffold_fab_position), style = FormaDesign.textStyles.titleMedium)
+            positions.forEach { (value, label) ->
+                FormaActionButton(
+                    onClick = { position = value },
+                    text = stringResource(label),
+                    style = if (value == position) FormaActionButtonStyle.Filled else FormaActionButtonStyle.Tonal
+                )
+            }
+            FormaActionButton(
+                onClick = { scope.launch { hostState.showSnackbar(message) } },
+                text = stringResource(R.string.scaffold_show_snackbar),
+                style = FormaActionButtonStyle.Outlined
+            )
         }
     }
 }

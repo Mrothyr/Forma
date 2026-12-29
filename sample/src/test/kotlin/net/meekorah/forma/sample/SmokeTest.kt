@@ -4,6 +4,9 @@
  */
 package net.meekorah.forma.sample
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onFirst
@@ -43,6 +46,17 @@ class SmokeTest {
         for (index in 0 until ThemeItemCount) {
             rule.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(index)
             rule.waitForIdle()
+        }
+    }
+
+    @Test
+    fun everyDemoScreenComposes() {
+        rule.mainClock.autoAdvance = false
+        var screen by mutableStateOf(DemoScreen.entries.first())
+        rule.setContent { FormaTheme(config = FormaPresets.Playful) { DemoScreenHost(screen = screen, onClose = {}) } }
+        for (entry in DemoScreen.entries) {
+            screen = entry
+            rule.mainClock.advanceTimeBy(FrameStepMillis)
         }
     }
 

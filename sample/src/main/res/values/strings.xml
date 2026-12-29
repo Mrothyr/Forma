@@ -173,6 +173,14 @@
     <string name="screen_detail">Detail screen</string>
     <string name="screen_list">List screen</string>
     <string name="screen_list_item">Entry</string>
+    <string name="screen_scaffold">Scaffold with FAB and snackbar</string>
+    <string name="screen_loading">Full-screen loading</string>
+    <string name="scaffold_fab_position">FAB position</string>
+    <string name="scaffold_fab_start">Start</string>
+    <string name="scaffold_fab_center">Center</string>
+    <string name="scaffold_fab_end">End</string>
+    <string name="scaffold_fab_end_overlay">End overlay</string>
+    <string name="scaffold_show_snackbar">Show snackbar in own host</string>
     <string name="sheet_content">Content of the sheet.</string>
     <string name="sheet_message">Modal bottom sheet with actions</string>
     <string name="sheet_title">Bottom sheet</string>

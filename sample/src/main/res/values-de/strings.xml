@@ -173,6 +173,14 @@
     <string name="screen_detail">Detail-Screen</string>
     <string name="screen_list">Listen-Screen</string>
     <string name="screen_list_item">Eintrag</string>
+    <string name="screen_scaffold">Scaffold mit FAB und Snackbar</string>
+    <string name="screen_loading">Vollbild-Ladeanzeige</string>
+    <string name="scaffold_fab_position">FAB-Position</string>
+    <string name="scaffold_fab_start">Start</string>
+    <string name="scaffold_fab_center">Mitte</string>
+    <string name="scaffold_fab_end">Ende</string>
+    <string name="scaffold_fab_end_overlay">Ende überlappend</string>
+    <string name="scaffold_show_snackbar">Snackbar im eigenen Host zeigen</string>
     <string name="sheet_content">Inhalt des Sheets.</string>
     <string name="sheet_message">Modales Bottom Sheet mit Aktionen</string>
     <string name="sheet_title">Bottom Sheet</string>
