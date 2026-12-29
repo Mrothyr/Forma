@@ -252,7 +252,7 @@ FormaTheme(config = config) { /* ... */ }
 | Component | Purpose |
 |-----------|---------|
 | `FormaDialog`, `FormaConfirmationDialog`, `FormaSelectionDialog` | Modal dialogs with animated entry/exit; `onDismissRequest` is called once |
-| `FormaBottomSheet` | Modal bottom sheet; actions with `dismissOnClick` hide it |
+| `FormaBottomSheet`, `FormaSheetState` | Modal bottom sheet; actions with `dismissOnClick` hide it; Forma state type instead of Material `SheetState` |
 | `FormaDatePickerDialog`, `FormaTimePickerDialog`, `FormaNumberPickerDialog` | Date and time picker (string API) and phone-number picker |
 | `FormaDropdownMenu`, `FormaDropdownMenuItem` | Dropdown menu |
 | `FormaNavigationBar`, `FormaNavigationBarItem` | Bottom navigation bar |

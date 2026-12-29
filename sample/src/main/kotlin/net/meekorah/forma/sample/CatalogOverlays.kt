@@ -61,6 +61,7 @@ import net.meekorah.forma.component.FormaTimePickerDialog
 import net.meekorah.forma.component.rememberFormaSnackbarHostState
 import kotlinx.coroutines.launch
 import net.meekorah.forma.component.FormaTonalIconButton
+import net.meekorah.forma.component.rememberFormaSheetState
 
 private val RailHeight = 220.dp
 private const val InitialDate = "2026-12-29"
@@ -132,6 +133,7 @@ internal fun DialogsSection() {
             title = stringResource(R.string.sheet_title),
             icon = Icons.Outlined.Settings,
             supportingText = stringResource(R.string.sheet_message),
+            state = rememberFormaSheetState(),
             confirmAction = FormaDialogAction(label = stringResource(R.string.dialog_ok), onClick = {}),
             dismissAction = FormaDialogAction(label = stringResource(R.string.action_cancel), onClick = {})
         ) {

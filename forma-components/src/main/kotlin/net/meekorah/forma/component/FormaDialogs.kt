@@ -862,6 +862,11 @@ fun FormaSelectionRow(
  *
  * Like [FormaDialog], an action with [FormaDialogAction.dismissOnClick] hides the sheet after its
  * `onClick` ran and then calls [onDismissRequest] — `onClick` must not call it again.
+ *
+ * @param sheetState Material sheet state. Prefer [state]; it takes precedence and will replace this
+ *   parameter in 2.0.
+ * @param state Forma sheet state created with [rememberFormaSheetState], e.g. to show or hide the sheet
+ *   from outside.
  */
 @Composable
 fun FormaBottomSheet(
@@ -874,15 +879,17 @@ fun FormaBottomSheet(
     confirmAction: FormaDialogAction? = null,
     dismissAction: FormaDialogAction? = null,
     blurEnabled: Boolean = false,
+    state: FormaSheetState? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val resolvedSheetState = state?.state ?: sheetState
     val roundness = LocalCardRoundness.current
     val topCorner = formaCornerDp(FormaShapeDefaults.BaseExtraLarge, roundness)
     val destructive = confirmAction?.destructive == true
     val scope = rememberCoroutineScope()
     val hideThenDismiss: (() -> Unit) -> Unit = { action ->
         scope.launch {
-            sheetState.hide()
+            resolvedSheetState.hide()
             action()
             onDismissRequest()
         }
@@ -891,7 +898,7 @@ fun FormaBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
-        sheetState = sheetState,
+        sheetState = resolvedSheetState,
         shape = RoundedCornerShape(topStart = topCorner, topEnd = topCorner),
         containerColor = FormaDesign.colorScheme.surfaceContainerLow,
         contentColor = FormaDesign.colorScheme.onSurface,
