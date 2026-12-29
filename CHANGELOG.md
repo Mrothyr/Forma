@@ -6,3 +6,16 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/)
 die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
+
+### Changed
+
+- `customSeedColor` hat nun Vorrang vor der dynamischen Wallpaper-Farbe, wie in der Doku beschrieben.
+
+### Fixed
+
+- Die gewählte Palette (`paletteStyle`) wird jetzt auch mit eigener Seed-Farbe angewendet.
+- Reines Weiß (`0xFFFFFFFF`) als eigene Seed-Farbe wird nicht mehr als „nicht gesetzt“ behandelt.
+
+### Deprecated
+
+- `CUSTOM_PRIMARY_COLOR_UNSET`: stattdessen `customSeedColor == null` verwenden.

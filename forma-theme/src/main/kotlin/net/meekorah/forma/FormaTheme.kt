@@ -25,7 +25,11 @@ import net.meekorah.forma.shape.formaShapes
 import net.meekorah.forma.typography.formaFontFamilyFromId
 import net.meekorah.forma.typography.formaTypography
 
-/** Sentinel value indicating no custom primary seed color has been set. */
+/**
+ * Sentinel value indicating no custom primary seed color has been set.
+ * It collides with opaque white (`0xFFFFFFFF`); [FormaConfig.customSeedColor] is nullable instead.
+ */
+@Deprecated("Use FormaConfig.customSeedColor == null instead.")
 const val CUSTOM_PRIMARY_COLOR_UNSET: Int = -1
 
 /**
@@ -54,11 +58,14 @@ fun FormaTheme(
         FormaColorMode.SYSTEM -> systemDark
     }
 
-    val customPrimaryInt = config.customSeedColor ?: CUSTOM_PRIMARY_COLOR_UNSET
+    val customSeedColor = config.customSeedColor
     val paletteStyle = config.paletteStyle
 
-    val colorScheme = remember(config.useDynamicColor, config.amoledMode, customPrimaryInt, darkTheme, paletteStyle) {
+    val colorScheme = remember(config.useDynamicColor, config.amoledMode, customSeedColor, darkTheme, paletteStyle) {
         val base = when {
+            customSeedColor != null ->
+                formaColorSchemeFromSeed(customSeedColor, darkTheme, paletteStyle)
+
             config.useDynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
                 val systemScheme = if (darkTheme) {
                     androidx.compose.material3.dynamicDarkColorScheme(context)
@@ -71,9 +78,6 @@ fun FormaTheme(
                     formaColorSchemeFromSeed(systemScheme.primary.toArgb(), darkTheme, paletteStyle)
                 }
             }
-
-            customPrimaryInt != CUSTOM_PRIMARY_COLOR_UNSET ->
-                formaColorSchemeFromSeed(customPrimaryInt, darkTheme)
 
             darkTheme -> FormaDarkColorScheme
             else -> FormaLightColorScheme
