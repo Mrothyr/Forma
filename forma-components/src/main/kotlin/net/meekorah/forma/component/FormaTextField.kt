@@ -74,7 +74,22 @@ fun FormaTextField(
 
     val resolvedModifier = if (modifier === Modifier) Modifier.fillMaxWidth() else modifier
 
-    if (embedded) {
+    // The embedded variant is a filled field without container and indicator.
+    if (embedded || inputStyle == FormaInputStyle.Filled) {
+        val colors = if (embedded) {
+            TextFieldDefaults.colors(
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                disabledContainerColor = Color.Transparent,
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent
+            )
+        } else {
+            TextFieldDefaults.colors(
+                unfocusedContainerColor = FormaDesign.colorScheme.surfaceContainerLow,
+                focusedContainerColor = FormaDesign.colorScheme.surfaceContainerHigh
+            )
+        }
         TextField(
             value = value,
             onValueChange = onValueChange,
@@ -94,66 +109,29 @@ fun FormaTextField(
             keyboardActions = keyboardActions,
             visualTransformation = visualTransformation,
             shape = shape,
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                disabledContainerColor = Color.Transparent,
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent
-            )
+            colors = colors
         )
-        return
-    }
-
-    when (inputStyle) {
-        FormaInputStyle.Filled -> {
-            TextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = resolvedModifier,
-                label = labelContent,
-                placeholder = placeholderContent,
-                supportingText = supportingContent,
-                leadingIcon = resolvedLeading,
-                trailingIcon = trailingIcon,
-                isError = isError,
-                enabled = enabled,
-                readOnly = readOnly,
-                singleLine = singleLine,
-                maxLines = maxLines,
-                minLines = minLines,
-                keyboardOptions = keyboardOptions,
-                keyboardActions = keyboardActions,
-                visualTransformation = visualTransformation,
-                shape = shape,
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = FormaDesign.colorScheme.surfaceContainerLow,
-                    focusedContainerColor = FormaDesign.colorScheme.surfaceContainerHigh
-                )
-            )
-        }
-        FormaInputStyle.Outlined -> {
-            OutlinedTextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = resolvedModifier,
-                label = labelContent,
-                placeholder = placeholderContent,
-                supportingText = supportingContent,
-                leadingIcon = resolvedLeading,
-                trailingIcon = trailingIcon,
-                isError = isError,
-                enabled = enabled,
-                readOnly = readOnly,
-                singleLine = singleLine,
-                maxLines = maxLines,
-                minLines = minLines,
-                keyboardOptions = keyboardOptions,
-                keyboardActions = keyboardActions,
-                visualTransformation = visualTransformation,
-                shape = shape
-            )
-        }
+    } else {
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = resolvedModifier,
+            label = labelContent,
+            placeholder = placeholderContent,
+            supportingText = supportingContent,
+            leadingIcon = resolvedLeading,
+            trailingIcon = trailingIcon,
+            isError = isError,
+            enabled = enabled,
+            readOnly = readOnly,
+            singleLine = singleLine,
+            maxLines = maxLines,
+            minLines = minLines,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            visualTransformation = visualTransformation,
+            shape = shape
+        )
     }
 }
 
