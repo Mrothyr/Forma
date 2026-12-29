@@ -27,6 +27,7 @@
     <string name="amoled_mode_summary">Pure black background in the dark theme</string>
     <string name="color_mode">Color mode</string>
     <string name="density">Density</string>
+    <string name="density_summary">Applies to lists, buttons, dialogs and headers. Text fields, chips, icon buttons and navigation keep their size.</string>
     <string name="frame_style">Frame style</string>
     <string name="elevation">Elevation</string>
     <string name="card_roundness">Card roundness</string>

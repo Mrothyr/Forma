@@ -27,6 +27,7 @@
     <string name="amoled_mode_summary">Reines Schwarz im dunklen Design</string>
     <string name="color_mode">Farbmodus</string>
     <string name="density">Dichte</string>
+    <string name="density_summary">Wirkt auf Listen, Buttons, Dialoge und Überschriften. Textfelder, Chips, Icon-Buttons und Navigation behalten ihre Größe.</string>
     <string name="frame_style">Rahmenstil</string>
     <string name="elevation">Erhöhung</string>
     <string name="card_roundness">Kartenrundung</string>

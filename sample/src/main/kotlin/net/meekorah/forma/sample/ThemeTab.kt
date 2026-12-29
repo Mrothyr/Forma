@@ -192,6 +192,7 @@ private fun LayoutControls(
         item {
             FormaOptionRow(
                 headline = stringResource(R.string.density),
+                supporting = stringResource(R.string.density_summary),
                 options = densityOptions,
                 selectedValue = state.density.ordinal,
                 onValueChange = { index -> onEvent(ThemeEvent.SetDensity(FormaDensity.entries[index])) },

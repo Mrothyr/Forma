@@ -30,6 +30,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Changed
 
+- Forma Settings: Die Dichte-Einstellung nennt, worauf sie wirkt und was die festen Material-Größen behält.
 - Die Dichte (`FormaDensity`) wirkt jetzt auf Listeneinträge (Innenabstand, Abstand zum Avatar, Mindesthöhe, Avatar-Größe), Gruppen-/Karten-Überschriften und Leerzustände sowie auf die Einstellungs-Zeilen (Option-, Slider-, Text-Zeilen). `Standard` entspricht den bisherigen Werten; `Compact` und `Comfortable` sehen anders aus.
 - Die Dichte wirkt jetzt auch auf `FormaActionButton` (Mindesthöhe und Innenabstand), `FormaExpressiveButton` (Standardgröße) und Dialoge (Innenabstände, Abstand und Höhe der Aktions-Buttons, Auswahlzeilen). Textfelder, Chips, Icon-Buttons und Navigationsleisten behalten die festen Material-Größen. `Standard` ist unverändert.
 - `FormaScaffold` vereint seine zwei Scaffold-Aufrufe zu einem; Verhalten unverändert.
