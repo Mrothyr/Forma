@@ -24,6 +24,8 @@ import androidx.compose.ui.Modifier
  * @param snackbarHostState Material host state; shown with the default Material snackbar host.
  *   Prefer [snackbarHost] with a [FormaSnackbarHost].
  * @param contentWindowInsets Insets handed to the content; the Material default when `null`.
+ * @param floatingActionButtonPosition Material FAB position; prefer [fabPosition], which takes precedence.
+ * @param fabPosition Where the floating action button is placed.
  * @param snackbarHost Snackbar slot, typically `{ FormaSnackbarHost(state) }`. Takes precedence over [snackbarHostState].
  */
 @Composable
@@ -36,6 +38,7 @@ fun FormaScaffold(
     floatingActionButtonPosition: FabPosition = FabPosition.End,
     contentWindowInsets: WindowInsets? = null,
     snackbarHost: (@Composable () -> Unit)? = null,
+    fabPosition: FormaFabPosition? = null,
     content: @Composable (PaddingValues) -> Unit
 ) {
     Scaffold(
@@ -46,9 +49,31 @@ fun FormaScaffold(
             if (snackbarHostState != null) SnackbarHost(snackbarHostState)
         },
         floatingActionButton = floatingActionButton,
-        floatingActionButtonPosition = floatingActionButtonPosition,
+        floatingActionButtonPosition = fabPosition?.toMaterial() ?: floatingActionButtonPosition,
         containerColor = FormaDesign.colorScheme.surface,
         contentWindowInsets = contentWindowInsets ?: ScaffoldDefaults.contentWindowInsets,
         content = content
     )
+}
+
+/** Position of the floating action button in a [FormaScaffold]. */
+enum class FormaFabPosition {
+    /** At the start edge. */
+    Start,
+
+    /** Centered. */
+    Center,
+
+    /** At the end edge. */
+    End,
+
+    /** At the end edge, overlapping the bottom bar. */
+    EndOverlay
+}
+
+private fun FormaFabPosition.toMaterial(): FabPosition = when (this) {
+    FormaFabPosition.Start -> FabPosition.Start
+    FormaFabPosition.Center -> FabPosition.Center
+    FormaFabPosition.End -> FabPosition.End
+    FormaFabPosition.EndOverlay -> FabPosition.EndOverlay
 }

@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- `FormaFabPosition` und der Parameter `fabPosition` an `FormaScaffold`: FAB-Position ohne Material-Typ (hat Vorrang vor `floatingActionButtonPosition`, der in 2.0 entfällt).
 - `FormaFabElevation` und der Parameter `fabElevation` an `FormaFloatingActionButton`: Elevation ohne Material-Typ (hat Vorrang vor `elevation`, der in 2.0 entfällt).
 - `FormaCheckboxColors` und der Parameter `colorSet` an `FormaCheckbox`: Checkbox-Farben ohne Material-Typ (hat Vorrang vor `colors`, der in 2.0 entfällt).
 - `FormaScrollBehavior` mit `rememberFormaPinnedScrollBehavior()` und `rememberFormaEnterAlwaysScrollBehavior()` sowie der Parameter `behavior` an `FormaTopAppBar` und `FormaMenuTopAppBar`: Scroll-Verhalten der Top-Bar ohne Material-Typ (hat Vorrang vor `scrollBehavior`, der in 2.0 entfällt).
