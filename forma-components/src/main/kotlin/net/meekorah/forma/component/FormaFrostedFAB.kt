@@ -4,9 +4,6 @@
  */
 package net.meekorah.forma.component
 
-import android.graphics.RenderEffect
-import android.graphics.Shader
-import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -28,17 +25,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.asComposeRenderEffect
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 private val FabDefaultSize = 56.dp
+private const val TranslucentContainerAlpha = 0.85f
 
-/** FAB with optional frosted-glass blur effect on API 31+. Falls back to standard FAB on older devices. */
+/**
+ * FAB with an optional translucent ("frosted") look.
+ *
+ * With [blurEnabled] the container is drawn at 85 % opacity with a fixed shadow instead of the
+ * standard Material FAB. This is **not** a backdrop blur: Compose cannot blur the content behind
+ * a composable without an explicitly captured layer. [elevation] only applies when [blurEnabled]
+ * is `false`.
+ */
 @Composable
 fun FormaFloatingActionButton(
     onClick: () -> Unit,
@@ -54,15 +56,7 @@ fun FormaFloatingActionButton(
     interactionSource: MutableInteractionSource? = null,
     content: @Composable () -> Unit
 ) {
-    if (blurEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val density = LocalDensity.current
-        val blurRadiusPx = remember(density) { with(density) { 36.dp.toPx() } }
-        val blurEffect = remember(blurRadiusPx) {
-            RenderEffect.createBlurEffect(
-                blurRadiusPx, blurRadiusPx,
-                Shader.TileMode.CLAMP
-            ).asComposeRenderEffect()
-        }
+    if (blurEnabled) {
         val resolvedInteractionSource = interactionSource ?: remember { MutableInteractionSource() }
 
         Box(
@@ -75,10 +69,7 @@ fun FormaFloatingActionButton(
                 modifier = Modifier
                     .matchParentSize()
                     .clip(shape)
-                    .graphicsLayer {
-                        renderEffect = blurEffect
-                    }
-                    .background(containerColor.copy(alpha = 0.85f))
+                    .background(containerColor.copy(alpha = TranslucentContainerAlpha))
             )
 
             Box(

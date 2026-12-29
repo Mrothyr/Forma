@@ -57,7 +57,7 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 
 | Befund | Ziel |
 |---|---|
-| `FormaFloatingActionButton` liegt in `FormaFrostedFAB.kt`; der Blur ist nur ein Alpha-Overlay auf einer Farbfläche (kein Backdrop-Blur). | Datei und Name angleichen; Blur-Variante entweder echt implementieren oder `blurEnabled` entfernen. |
+| `FormaFloatingActionButton` liegt in `FormaFrostedFAB.kt`; der Blur ist nur ein Alpha-Overlay auf einer Farbfläche (kein Backdrop-Blur). | Datei und Name angleichen. Der wirkungslose `RenderEffect` ist entfernt (Zwischenstand: nur 85 % Transluzenz). **Entschieden:** echter Backdrop-Blur wird in 2.0 geprüft (Inhalt in `GraphicsLayer` aufzeichnen, `FormaBackdropState` + Modifier am Host, `backdrop`-Parameter am FAB); sonst `blurEnabled` entfernen. |
 | `FormaLoadingIndicatorView`, `FormaFullScreenLoadingIndicator`, `FormaContainedLoadingIndicatorView`, `FormaLinearProgressIndicator` (Suffix „View“ nur bei zweien). | Ein Namensschema (`FormaLoadingIndicator`, `…Contained`, `…FullScreen`). |
 | `FormaExpressiveUI.kt` (≈1800 Zeilen) bündelte ~25 unabhängige Komponenten. | **Erledigt:** aufgeteilt in `FormaGroup.kt`, `FormaListItem.kt`, `FormaExpressiveButton.kt`, `FormaSettingListItems.kt`, `FormaOptionControls.kt`, `FormaSettingsWidgets.kt` (letztere wandert mit `forma-settings` aus). Kein API-Bruch. |
 | `FormaInteractiveFloatingBarSlider`, `FormaInteractiveRoundnessSlider`, `FormaAvatarShapeSelectorRow`, `FormaPreviewTile*`, `FormaColorSwatchRow` sind Einstellungs-UI der Sample-App. | **Entschieden:** In ein eigenes optionales Modul `forma-settings` verschieben. |
