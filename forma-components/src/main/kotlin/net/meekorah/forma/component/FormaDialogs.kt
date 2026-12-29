@@ -156,25 +156,39 @@ fun FormaApplyDialogBlurBehind(blurEnabled: Boolean = false) {
                 }
                 null
             }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && window != null) {
-            if (blurEnabled) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-                val lp = window.attributes
-                lp.blurBehindRadius = 80
-                window.attributes = lp
-                window.setDimAmount(0.25f)
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-                val lp = window.attributes
-                lp.blurBehindRadius = 0
-                window.attributes = lp
-                window.setDimAmount(0f)
-            }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || window == null) {
+            return@DisposableEffect onDispose { }
+        }
+        // Remember the window state so a shared window (e.g. the Activity window used as
+        // fallback) does not keep our dim amount and blur radius after the dialog closed.
+        val original = window.attributes
+        val hadBlurFlag = (original.flags and WindowManager.LayoutParams.FLAG_BLUR_BEHIND) != 0
+        val originalRadius = original.blurBehindRadius
+        val originalDim = original.dimAmount
+
+        if (blurEnabled) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+            val lp = window.attributes
+            lp.blurBehindRadius = 80
+            window.attributes = lp
+            window.setDimAmount(0.25f)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+            val lp = window.attributes
+            lp.blurBehindRadius = 0
+            window.attributes = lp
+            window.setDimAmount(0f)
         }
         onDispose {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && window != null) {
+            if (hadBlurFlag) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+            } else {
                 window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
             }
+            val lp = window.attributes
+            lp.blurBehindRadius = originalRadius
+            window.attributes = lp
+            window.setDimAmount(originalDim)
         }
     }
 }
