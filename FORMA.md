@@ -210,7 +210,8 @@ FormaTheme(config = config) { /* ... */ }
 |-----------|---------|
 | `FormaText`, `FormaIcon` | Bridge primitives over Material `Text` / `Icon` |
 | `FormaSurface` | Surface with roundness-scaled corners, overlay-aware colors (plain and clickable) |
-| `FormaScaffold` | Scaffold with themed container color |
+| `FormaScaffold` | Scaffold with themed container color; `snackbarHost` slot |
+| `FormaSnackbarHost`, `FormaSnackbarHostState` | Snackbars in Forma colors; queue state hides the Material host state |
 | `FormaCircleBadge` | Circular badge surface |
 | `FormaImmersiveOverlay` | Full-screen overlay container — sets `LocalFormaOverlayMode`, nested components auto-adapt |
 | `FormaFrame` | Semantic surface wrapper (card/outlined/divider/none) |

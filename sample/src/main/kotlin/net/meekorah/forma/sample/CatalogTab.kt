@@ -60,6 +60,7 @@ internal val CatalogSections = listOf(
     CatalogSection(R.string.cat_loading) { LoadingSection() },
     CatalogSection(R.string.cat_refresh) { RefreshSection() },
     CatalogSection(R.string.cat_dialogs) { DialogsSection() },
+    CatalogSection(R.string.cat_snackbar) { SnackbarSection() },
     CatalogSection(R.string.cat_pickers) { PickersSection() },
     CatalogSection(R.string.cat_menus) { MenusSection() },
     CatalogSection(R.string.cat_navigation) { NavigationSection() },

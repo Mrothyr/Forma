@@ -192,4 +192,10 @@
     <string name="toggle_favorite">Favorit</string>
     <string name="toggle_star">Stern</string>
     <string name="cat_refresh">Zum Aktualisieren ziehen</string>
+    <string name="cat_snackbar">Snackbar</string>
+    <string name="snackbar_show">Snackbar anzeigen</string>
+    <string name="snackbar_message">Nachricht gesendet</string>
+    <string name="snackbar_action">Rückgängig</string>
+    <string name="snackbar_result_action">Rückgängig gedrückt</string>
+    <string name="snackbar_result_dismissed">Ausgeblendet</string>
 </resources>

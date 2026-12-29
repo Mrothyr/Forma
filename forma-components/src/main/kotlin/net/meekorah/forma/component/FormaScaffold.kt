@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import net.meekorah.forma.FormaDesign
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -19,6 +20,11 @@ import androidx.compose.ui.Modifier
  *
  * Uses [FormaDesign.colorScheme.surface] as default container color,
  * matching the Forma visual language for screen backgrounds.
+ *
+ * @param snackbarHostState Material host state; shown with the default Material snackbar host.
+ *   Prefer [snackbarHost] with a [FormaSnackbarHost].
+ * @param contentWindowInsets Insets handed to the content; the Material default when `null`.
+ * @param snackbarHost Snackbar slot, typically `{ FormaSnackbarHost(state) }`. Takes precedence over [snackbarHostState].
  */
 @Composable
 fun FormaScaffold(
@@ -29,34 +35,20 @@ fun FormaScaffold(
     floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
     contentWindowInsets: WindowInsets? = null,
+    snackbarHost: (@Composable () -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit
 ) {
-    val scaffoldArgs: @Composable () -> Unit = {
-        // Composed inside to access theme
-    }
-
-    if (contentWindowInsets != null) {
-        Scaffold(
-            modifier = modifier,
-            topBar = topBar,
-            bottomBar = bottomBar,
-            snackbarHost = snackbarHostState?.let { { SnackbarHost(it) } } ?: {},
-            floatingActionButton = floatingActionButton,
-            floatingActionButtonPosition = floatingActionButtonPosition,
-            containerColor = FormaDesign.colorScheme.surface,
-            contentWindowInsets = contentWindowInsets,
-            content = content
-        )
-    } else {
-        Scaffold(
-            modifier = modifier,
-            topBar = topBar,
-            bottomBar = bottomBar,
-            snackbarHost = snackbarHostState?.let { { SnackbarHost(it) } } ?: {},
-            floatingActionButton = floatingActionButton,
-            floatingActionButtonPosition = floatingActionButtonPosition,
-            containerColor = FormaDesign.colorScheme.surface,
-            content = content
-        )
-    }
+    Scaffold(
+        modifier = modifier,
+        topBar = topBar,
+        bottomBar = bottomBar,
+        snackbarHost = snackbarHost ?: {
+            if (snackbarHostState != null) SnackbarHost(snackbarHostState)
+        },
+        floatingActionButton = floatingActionButton,
+        floatingActionButtonPosition = floatingActionButtonPosition,
+        containerColor = FormaDesign.colorScheme.surface,
+        contentWindowInsets = contentWindowInsets ?: ScaffoldDefaults.contentWindowInsets,
+        content = content
+    )
 }

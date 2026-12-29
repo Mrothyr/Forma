@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,7 +51,11 @@ import net.meekorah.forma.component.FormaNavigationBar
 import net.meekorah.forma.component.FormaNavigationBarItem
 import net.meekorah.forma.component.FormaNumberPickerDialog
 import net.meekorah.forma.component.FormaSelectionDialog
+import net.meekorah.forma.component.FormaSnackbarHost
+import net.meekorah.forma.component.FormaSnackbarResult
 import net.meekorah.forma.component.FormaText
+import net.meekorah.forma.component.rememberFormaSnackbarHostState
+import kotlinx.coroutines.launch
 import net.meekorah.forma.component.FormaTonalIconButton
 
 private const val InitialDate = "2026-12-29"
@@ -259,3 +264,43 @@ internal fun OverlaySection() {
         }
     }
 }
+
+@Composable
+internal fun SnackbarSection() {
+    val hostState = rememberFormaSnackbarHostState()
+    val scope = rememberCoroutineScope()
+    var result by remember { mutableStateOf<FormaSnackbarResult?>(null) }
+    val message = stringResource(R.string.snackbar_message)
+    val action = stringResource(R.string.snackbar_action)
+
+    FormaExpressiveGroup {
+        item {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(SnackbarDemoHeight)
+            ) {
+                GroupRow {
+                    FormaActionButton(
+                        onClick = { scope.launch { result = hostState.showSnackbar(message, actionLabel = action) } },
+                        text = stringResource(R.string.snackbar_show),
+                        style = FormaActionButtonStyle.Tonal
+                    )
+                    result?.let { ended ->
+                        FormaText(
+                            text = stringResource(
+                                if (ended == FormaSnackbarResult.ActionPerformed) R.string.snackbar_result_action
+                                else R.string.snackbar_result_dismissed
+                            ),
+                            style = FormaDesign.typography.bodySmall,
+                            modifier = Modifier.align(Alignment.CenterVertically)
+                        )
+                    }
+                }
+                FormaSnackbarHost(hostState = hostState, modifier = Modifier.align(Alignment.BottomCenter))
+            }
+        }
+    }
+}
+
+private val SnackbarDemoHeight = 160.dp

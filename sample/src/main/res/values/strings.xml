@@ -192,4 +192,10 @@
     <string name="toggle_favorite">Favorite</string>
     <string name="toggle_star">Star</string>
     <string name="cat_refresh">Pull to refresh</string>
+    <string name="cat_snackbar">Snackbar</string>
+    <string name="snackbar_show">Show snackbar</string>
+    <string name="snackbar_message">Message sent</string>
+    <string name="snackbar_action">Undo</string>
+    <string name="snackbar_result_action">Undo pressed</string>
+    <string name="snackbar_result_dismissed">Dismissed</string>
 </resources>
