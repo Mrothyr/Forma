@@ -29,6 +29,11 @@ import net.meekorah.forma.component.FormaScrollToTopButton
  *
  * Encapsulates the Scaffold + TopBar + Content + FAB pattern
  * used by every list screen. Spacing is driven by [FormaSpacing].
+ *
+ * @param title Title of the top app bar. It is only shown together with [onNavigateBack]:
+ *   without a back callback no app bar is rendered (e.g. for top-level screens that draw
+ *   their own bar), and [title] and [topBarActions] have no effect.
+ * @param onNavigateBack Back callback; enables the top app bar with [title] and [topBarActions].
  */
 @Composable
 fun FormaListScreen(
