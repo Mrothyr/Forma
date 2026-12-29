@@ -47,7 +47,7 @@ backbone every app needs.
 | **Typography** | 32 Material 3 text styles (16 base + 16 emphasized), 14 font families, global font scale |
 | **Shape** | Corner radius scaling (5–48 dp), 36 expressive avatar shapes (Material Shapes), morph animation between any two shapes |
 | **Motion** | 16 duration tokens, 7 easing curves, composable + static animation specs for spatial/effects/screen transitions |
-| **Theme** | `FormaTheme` composable wrapping `MaterialExpressiveTheme`, 9 composition locals for injecting design tokens |
+| **Theme** | `FormaTheme` composable wrapping `MaterialExpressiveTheme`, 10 composition locals for injecting design tokens |
 
 ### Phase 2 — Semantic Layout (complete)
 
@@ -60,7 +60,7 @@ rather than hardcoded values.
 | **Density** | `Compact` / `Standard` / `Comfortable` — drives all padding, gaps, min-heights via `FormaSpacing` |
 | **Elevation** | `Flat` / `Subtle` / `Raised` — global shadow strategy |
 | **Input style** | `Filled` / `Outlined` — text field appearance |
-| **Components** | 20 composable files: avatar, dialogs, list items, switches, chips, sliders, buttons, navigation bar, overlay, swipe actions, reorderable grids, top bars, FABs, loading states, empty states |
+| **Components** | 31 source files: avatar, dialogs, list items, switches, chips, sliders, buttons, navigation bar, overlay, swipe actions, reorderable lists, top bars, FABs, loading states, empty states |
 | **Screen templates** | `FormaListScreen`, `FormaDetailScreen` — Scaffold + TopBar + Content patterns with spacing driven by density |
 
 ### Phase 3 — Publish-Ready Framework (complete)
@@ -73,9 +73,9 @@ Make Forma consumable as a standalone Maven artifact, independent of Kallisto.
 | **Maven Publish** | done | `maven-publish` plugin in each module, publish to GitHub Packages or Maven Central as `net.meekorah.forma:forma-core`, `forma-theme`, etc. |
 | **Sample app** | done | Standalone sample app demonstrating all components with live config switching |
 | **API documentation** | done | KDoc on all public APIs, Dokka 2.0 plugin configured (`./gradlew dokkaGenerate`) |
-| **Version contract** | done | Semver for Forma modules, independent of Kallisto app version |
+| **Version contract** | done | Semver for Forma modules, independent of Kallisto app version. The version is maintained in one place only (`formaVersion` in `gradle.properties`); `FormaVersion`, the Maven publications and the sample app derive from it |
 | **Theme presets** | done | Built-in named presets (e.g. "Corporate", "Playful", "Minimal") that set multiple config values at once — backed by `FormaConfigSnapshot` JSON files |
-| **Snapshot testing** | done | Roborazzi screenshot tests for components across frame styles × densities × color modes (`./gradlew :forma-components:verifyRoborazziDebug`) |
+| **Snapshot testing** | done | Roborazzi screenshot tests for components across frame styles × densities × color modes (`./gradlew :forma-components:verifyRoborazziDebug`, 267 tests) plus JUnit logic tests for config, color math and avatar helpers (`:forma-core`, `:forma-theme`, `:forma-components` `testDebugUnitTest`) |
 
 ### Phase 4 — Adaptive & Multi-Platform (future)
 
@@ -83,7 +83,7 @@ Make Forma consumable as a standalone Maven artifact, independent of Kallisto.
 |------|-------------|
 | **Window size classes** | Responsive layouts (compact/medium/expanded) derived from `FormaConfig` |
 | **Tablet/foldable** | Two-pane list-detail, navigation rail variants |
-| **Compose Multiplatform** | Extract platform-agnostic code (forma-core already pure Kotlin), investigate Desktop/iOS targets |
+| **Compose Multiplatform** | Extract platform-agnostic code (forma-core is already free of UI code), investigate Desktop/iOS targets |
 | **Accessibility audit** | Formal WCAG compliance pass across all components |
 
 ### Phase 5 — Shared Theme Provider (complete)
@@ -133,6 +133,16 @@ Dependency chain:  core ← theme ← components ← screens
 Apps depend on the highest module they need. Transitive `api` deps
 expose everything below.
 
+## Localization and versioning
+
+- **Strings:** default texts of components (back, close, confirm, cancel, OK, selected, select option,
+  select number, scroll to top) come from `forma-components/src/main/res/values/strings.xml`, with a
+  German translation in `values-de`. The component signatures keep `String` parameters, so apps can still
+  pass their own text.
+- **Version:** `formaVersion` in `gradle.properties` is the single source. `FormaVersion.MAJOR/MINOR/PATCH`
+  are generated from it into `BuildConfig` of `forma-core`.
+- **Changes:** user-relevant changes are recorded in [CHANGELOG.md](CHANGELOG.md) under `[Unreleased]`.
+
 ## Configuration
 
 Apps use `rememberSharedFormaConfig()` to receive the shared theme from the
@@ -160,7 +170,10 @@ FormaTheme(config = config) { /* ... */ }
 | Export | Type | Purpose |
 |--------|------|---------|
 | `FormaConfig` | Interface | Full design-system configuration contract |
+| `FormaConfigSnapshot` | Data class | Immutable, serializable `FormaConfig`; `toJson()` / `fromJson()` (ignores unknown keys, unknown enum values fall back to defaults) |
 | `FormaDefaults` | Object | Canonical default values |
+| `FormaPresets` | Object | Built-in presets (Corporate, Playful, Minimal) |
+| `FormaVersion` | Object | Library version, derived from `formaVersion` in `gradle.properties` |
 | `FormaPaletteStyle` | Enum | 13 palette variants (TonalSpot, Expressive, Neutral, Vibrant, FruitSalad, Rainbow, Content, Fidelity, Monochrome, BigClock, Candy, DeepOcean, SunsetGlow) |
 | `FormaColorMode` | Enum | SYSTEM, LIGHT, DARK |
 | `FormaFrameStyle` | Enum | Card, Outlined, Divider, None |
@@ -173,12 +186,13 @@ FormaTheme(config = config) { /* ... */ }
 
 | Export | Type | Purpose |
 |--------|------|---------|
-| `FormaTheme` | @Composable | Master theme composable |
+| `FormaTheme` | @Composable | Master theme composable. A `customSeedColor` takes precedence over dynamic color and is combined with `paletteStyle` |
+| `FormaDesign` | Object | `colorScheme`, `typography`, `shapes` accessors (bridge to Material) |
 | `FormaAvatarStyle` | Data class | Avatar appearance rules |
 | `FormaSurfaceStyle` | Data class | Legacy surface style (deprecated) |
 | `FormaSpacing` | Object | Density-driven spacing values |
 | `formaColorSchemeFromSeed()` | Function | CIELab/LCH palette generation |
-| `FormaCallColors` | Data class | Answer/decline/hold semantic colors |
+| `FormaCallColors` | Data class | Answer/decline/hold semantic colors (answer colors harmonized with the primary hue in light and dark) |
 | `formaShapes()` | Function | Roundness-scaled Material shapes |
 | `FormaMaterialShapes` | Object | 36 expressive avatar polygons |
 | `formaAvatarShape()` | @Composable | Shape lookup by index (0–35) |
@@ -186,56 +200,83 @@ FormaTheme(config = config) { /* ... */ }
 | `formaTypography()` | Function | Scaled Material typography |
 | `FormaMotion` | Object | Composable animation specs |
 | `FormaStaticMotion` | Object | Non-composable animation specs |
-| 10 CompositionLocals | — | Theme value injection (incl. `LocalFormaOverlayMode`) |
+| 10 CompositionLocals | — | Theme value injection (`LocalFormaOverlayMode`, `LocalFormaFrameStyle`, …) |
 
 ### forma-components
 
+**Primitives and surfaces**
+
 | Component | Purpose |
 |-----------|---------|
-| `FormaAvatar` | Contact avatar with photo, initials, colorful tinting, gradient, morph-on-press |
-| `FormaListItem` | Rich list item with headline, supporting text, avatar/icon, trailing content |
-| `FormaSectionHeader` | Section header with optional icon |
-| `FormaSwitchListItem` | List item with trailing switch |
-| `FormaSelectListItem` | List item that opens selection dialog |
-| `FormaSliderListItem` | List item with inline slider |
-| `FormaExpressiveGroup` | Grouped container respecting frame style |
-| `FormaFrame` | Semantic surface wrapper (card/outlined/divider/none) |
-| `FormaDialog` | Modal dialog with animated entry/exit and blur backdrop |
-| `FormaConfirmationDialog` | Confirmation template |
-| `FormaSelectionDialog` | Selection list template |
-| `FormaBottomSheet` | Modal bottom sheet |
-| `FormaDropdownMenu` | Dropdown menu |
-| `FormaSwitch` | Material switch with checkmark |
-| `FormaFilterChip` | Filter chip with morph animation (string-label and composable-label overloads) |
-| `FormaToggleButton` | Toggle with shape animation |
-| `FormaSegmentedOptionRow` | Segmented button row |
-| `FormaExpressiveButton` | Rounded button with press morph |
-| `FormaColorSwatchRow` | Horizontal color swatch selector |
-| `FormaPreviewTile` | Preview tile for settings |
-| `FormaTextField` | Text field respecting input style (filled/outlined) with Forma-scaled corners |
-| `FormaTextFieldListItem` | List item with inline text field |
-| `FormaActionButton` | Action button with four emphasis styles (Filled/Tonal/Outlined/Text), destructive variant, overlay-aware |
-| `FormaTonalIconButton` | Tonal icon button with Forma-scaled corners, overlay-aware styling |
+| `FormaText`, `FormaIcon` | Bridge primitives over Material `Text` / `Icon` |
+| `FormaSurface` | Surface with roundness-scaled corners, overlay-aware colors (plain and clickable) |
+| `FormaScaffold` | Scaffold with themed container color |
+| `FormaCircleBadge` | Circular badge surface |
 | `FormaImmersiveOverlay` | Full-screen overlay container — sets `LocalFormaOverlayMode`, nested components auto-adapt |
-| `FormaDivider` | Horizontal divider with frame-style-aware visibility |
-| `FormaNavigationBar` | Bottom navigation bar with semantic M3 colors |
-| `FormaNavigationBarItem` | Navigation bar item with pre-configured indicator colors |
-| `FormaMenuTopAppBar` | Top app bar with back button |
-| `FormaFloatingActionButton` | FAB with optional blur |
-| `FormaScrollToTopButton` | Animated scroll-to-top |
+| `FormaFrame` | Semantic surface wrapper (card/outlined/divider/none) |
+
+**Grouping and lists**
+
+| Component | Purpose |
+|-----------|---------|
+| `FormaExpressiveGroup` | Grouped container respecting frame style; entries are added with `item { }` (composables called directly in the lambda are not framed) |
+| `FormaExpressiveCard`, `FormaGroupedItem`, `FormaGroupedCardContainer` | Card and grouped-item containers |
+| `FormaSectionHeader` | Section header with optional icon, marked as heading |
+| `FormaDivider` | Divider, visible only for frame style `Divider` |
+| `FormaListItem` | Rich list item: headline, supporting text, avatar/badge or icon, trailing content; dims and reports disabled state |
+| `FormaSwitchListItem`, `FormaSelectListItem`, `FormaSliderListItem`, `FormaTextFieldListItem` | List items with switch, selection (default dialog over `options`), slider or text field |
+| `FormaAvatar` | Contact avatar: photo (falls back to icon/initials on load failure), initials, colorful tinting, gradient, morph-on-press |
+| `FormaEmptyState` | Empty/error placeholder |
 | `FormaSwipeToActionBox` | Swipe-to-action container |
 | `FormaAlphabetSideBar` | A–Z fast scroll sidebar |
-| `FormaReorderableGrid` | Drag-to-reorder grid/list |
-| `FormaWavySlider` | Canvas-based wavy slider |
-| `FormaEmptyState` | Empty/error placeholder |
-| `FormaLoadingIndicator` | Loading spinners and pull-to-refresh |
+| `rememberGridDragDropState`, `rememberRowDragDropState`, `rememberColumnDragDropState` | Drag-to-reorder state for lazy grids, rows and columns |
+
+**Input and buttons**
+
+| Component | Purpose |
+|-----------|---------|
+| `FormaTextField` | Text field respecting input style (filled/outlined), `embedded` variant |
+| `FormaActionButton` | Four emphasis styles (Filled/Tonal/Outlined/Text), destructive and loading variants, overlay-aware |
+| `FormaTonalIconButton`, `FormaIconButton`, `FormaTopBarIconButton` | Icon buttons |
+| `FormaExpressiveButton`, `FormaResetButton` | Rounded icon-tile button with press morph; reset button |
+| `FormaCheckbox`, `FormaSwitch` | Checkbox and switch |
+| `FormaFilterChip`, `FormaToggleButton`, `FormaSegmentedOptionRow`, `FormaOptionRow` | Option controls |
+| `FormaWavySlider` | Canvas-based wavy slider (animates only while visible) |
+
+**Dialogs and navigation**
+
+| Component | Purpose |
+|-----------|---------|
+| `FormaDialog`, `FormaConfirmationDialog`, `FormaSelectionDialog` | Modal dialogs with animated entry/exit; `onDismissRequest` is called once |
+| `FormaBottomSheet` | Modal bottom sheet; actions with `dismissOnClick` hide it |
+| `FormaDatePickerDialog`, `FormaNumberPickerDialog` | Date picker (string API) and phone-number picker |
+| `FormaDropdownMenu`, `FormaDropdownMenuItem` | Dropdown menu |
+| `FormaNavigationBar`, `FormaNavigationBarItem` | Bottom navigation bar |
+| `FormaTopAppBar`, `FormaMenuTopAppBar` | Top app bar with custom title; variant with back button and title text |
+| `FormaFloatingActionButton` | FAB; `blurEnabled` is a translucent container, not a backdrop blur |
+| `FormaScrollToTopButton` | Animated scroll-to-top |
+| `FormaFullScreenLoadingIndicator`, `FormaLoadingIndicatorView`, `FormaContainedLoadingIndicatorView`, `FormaPullToRefreshIndicator`, `FormaLinearProgressIndicator` | Loading states |
+
+**Settings widgets** (`FormaSettingsWidgets.kt`, `FormaFloatingBar.kt`; planned to move to `forma-settings`)
+
+`FormaPreviewTile`, `FormaPreviewTileRow`, `FormaAvatarShapeSelectorRow`, `FormaVisualOptionSelectorRow`,
+`FormaInteractiveRoundnessSlider`, `FormaInteractiveFloatingBarSlider`, `FormaColorSwatchRow`.
+
+### forma-provider
+
+| Export | Purpose |
+|--------|---------|
+| `FormaThemeProvider` | `ContentProvider` serving the shared config; validates incoming JSON and ranges (`cardRoundness` 5–32, `fontScale` 0.5–2.0) |
+| `FormaThemeClient` | Query / update / observe helpers; degrade gracefully without a provider |
+| `FormaThemeContract` | Authority, URIs, columns, protocol version |
+| `rememberSharedFormaConfig()` | Compose integration; queries run sequentially, provider changes arrive via `ContentObserver` and `ON_RESUME` |
 
 ### forma-screens
 
 | Template | Purpose |
 |----------|---------|
-| `FormaListScreen` | Scaffold + TopBar + LazyColumn + FAB + scroll-to-top |
-| `FormaDetailScreen` | Scaffold + TopBar + sectioned LazyColumn |
+| `FormaListScreen` | Scaffold + TopBar + LazyColumn + FAB + scroll-to-top. The default top bar needs `onNavigateBack`; a custom bar can be passed via `topBar` |
+| `FormaDetailScreen` | Scaffold + TopBar + sectioned LazyColumn; custom bar via `topBar` |
 
 ## Design Principles
 
@@ -243,5 +284,40 @@ FormaTheme(config = config) { /* ... */ }
 2. **Animation-native** — shape morphing, color transitions, motion specs integrated throughout
 3. **Color harmony** — CIELab/LCH ensures vibrant, coherent palettes from any seed color
 4. **Customization at scale** — 13 palettes × 36 shapes × 4 frames × 3 densities = thousands of permutations from one config
-5. **Pure-Kotlin core** — forma-core has zero Compose dependency; usable in non-UI contexts
+5. **UI-free core** — forma-core has zero Compose dependency; usable in non-UI contexts
 6. **Backward compatible** — deprecated typealiases bridge import path changes across versions
+
+## Open Topics
+
+Status of 2026-12-29. Known problems and planned work that are **not** done yet. User-visible changes
+that are done are listed in [CHANGELOG.md](CHANGELOG.md).
+
+### API cleanup for 2.0.0 (breaking, planned as one step)
+
+Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSISTENZ.md). Decisions taken:
+
+- Contact/call building blocks move to a new module `forma-contacts`; settings widgets to `forma-settings`.
+- No Material types in public signatures (own Forma types for sheet state, scroll behavior, colors, elevation).
+- `FormaConfig` becomes a plain data class; the interface and `FormaConfigSnapshot` as separate type go away.
+- `forma-core` stays an Android library (rule in `AGENTS.md`: no UI imports).
+- Further items: one screen scaffold with an always-present top bar, one group container, one corner/elevation/color
+  API, removal of dead config fields (`navBarStyle`, `iconOnlyNav`, `flipBottomNav`, `uiBlur`, …) and of the
+  deprecated surface-style family, one reorder state, a real backdrop blur for the FAB (or removal of `blurEnabled`).
+
+### Known gaps without API impact
+
+- **Performance:** review findings (animated state read during composition in `FormaSelectionRow`, shapes
+  allocated per frame in `FormaExpressiveButton`/`FormaPreviewTile`, missing `key`s in lazy rows) are not
+  measured and not fixed.
+- **`samsungOneFontFamily`:** the check against `Typeface.DEFAULT` compares by reference; whether it works
+  on real devices is unverified.
+- **Accessibility:** a formal audit is still open (Phase 4). Known spots: fixed button heights clip text at large
+  font scales, icon-only buttons without `contentDescription` give no warning, some touch targets below 48 dp.
+- **Tests:** no tests yet for `FormaThemeProvider`/`FormaThemeClient`, the drag-and-drop states and the dialogs'
+  dismiss behavior; no screenshot tests for call colors, `FormaSwipeToActionBox`, `FormaWavySlider` and the
+  settings widgets.
+- **CI:** the screenshot comparison step runs with `continue-on-error`, regressions do not fail the build.
+- **Sample app:** all texts are hard-coded and use Material `Text`/`MaterialTheme` instead of the Forma primitives.
+- **Not verified on a device:** blur-behind restore (`FormaApplyDialogBlurBehind`), TalkBack behavior of the
+  changed semantics, and the harmonized light call colors.
+- **Dependencies:** Material 3 is pinned to an alpha (`1.5.0-alpha18`).
