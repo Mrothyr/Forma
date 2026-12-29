@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- `FormaColors`, `FormaTextStyles` und `FormaShapeSet` sowie `FormaDesign.colors`, `.textStyles` und `.shapeSet`: Farb-, Schrift- und Formrollen des Themes als Forma-Typen ohne Material-Typen. `FormaDesign.colorScheme`/`.typography`/`.shapes` bleiben bis zur 2.0-Bereinigung.
 - `FormaSwipeToDismissBox` (mit `FormaSwipeDirection`): Einträge aus einer Liste wegwischen; der Eintrag bleibt entfernt, im Gegensatz zu `FormaSwipeToActionBox`, das zurückschnappt.
 - `FormaNavigationRail` und `FormaNavigationRailItem`: vertikale Navigation für breite Layouts, gleiche Farbsemantik wie `FormaNavigationBar`.
 - `FormaTooltip`: Textlabel bei langem Drücken oder Hover für Icon-only-Elemente.

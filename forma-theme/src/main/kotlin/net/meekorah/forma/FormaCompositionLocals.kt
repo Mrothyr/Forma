@@ -8,9 +8,29 @@ import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import net.meekorah.forma.color.FormaCallColors
+import net.meekorah.forma.color.FormaColors
+import net.meekorah.forma.color.toFormaColors
 import net.meekorah.forma.color.formaCallColors
 import net.meekorah.forma.color.FormaLightColorScheme
 import net.meekorah.forma.shape.FormaShapeDefaults
+import net.meekorah.forma.shape.FormaShapeSet
+import net.meekorah.forma.shape.formaShapes
+import net.meekorah.forma.shape.toFormaShapeSet
+import net.meekorah.forma.typography.FormaTextStyles
+import net.meekorah.forma.typography.FormaTypography
+import net.meekorah.forma.typography.toFormaTextStyles
+
+/** Color roles of the current theme; read via `FormaDesign.colors`. Defaults to the light fallback scheme. */
+val LocalFormaColors: ProvidableCompositionLocal<FormaColors> =
+    staticCompositionLocalOf { FormaLightColorScheme.toFormaColors() }
+
+/** Text styles of the current theme; read via `FormaDesign.textStyles`. */
+val LocalFormaTextStyles: ProvidableCompositionLocal<FormaTextStyles> =
+    staticCompositionLocalOf { FormaTypography.toFormaTextStyles() }
+
+/** Shape scale of the current theme; read via `FormaDesign.shapeSet`. */
+val LocalFormaShapeSet: ProvidableCompositionLocal<FormaShapeSet> =
+    staticCompositionLocalOf { formaShapes().toFormaShapeSet() }
 
 /** Card corner radius in dp. Default: [FormaShapeDefaults.DefaultRoundness]. */
 val LocalCardRoundness: ProvidableCompositionLocal<Int> =

@@ -19,10 +19,13 @@ import net.meekorah.forma.color.FormaLightColorScheme
 import net.meekorah.forma.color.formaCallColors
 import net.meekorah.forma.color.formaColorSchemeFromSeed
 import net.meekorah.forma.color.toAmoledColorScheme
+import net.meekorah.forma.color.toFormaColors
 import net.meekorah.forma.shape.formaAvatarShape
 import net.meekorah.forma.shape.formaShapes
+import net.meekorah.forma.shape.toFormaShapeSet
 import net.meekorah.forma.typography.formaFontFamilyFromId
 import net.meekorah.forma.typography.formaTypography
+import net.meekorah.forma.typography.toFormaTextStyles
 
 /**
  * Sentinel value indicating no custom primary seed color has been set.
@@ -116,7 +119,14 @@ fun FormaTheme(
         FormaSurfaceStyle(showCards = config.showCards, showDividers = config.showDividers)
     }
 
+    val formaColors = remember(colorScheme) { colorScheme.toFormaColors() }
+    val formaTextStyles = remember(typography) { typography.toFormaTextStyles() }
+    val formaShapeSet = remember(shapes) { shapes.toFormaShapeSet() }
+
     CompositionLocalProvider(
+        LocalFormaColors provides formaColors,
+        LocalFormaTextStyles provides formaTextStyles,
+        LocalFormaShapeSet provides formaShapeSet,
         LocalCallColors provides callColors,
         LocalCardRoundness provides cardRoundness,
         LocalNavBarStyle provides config.navBarStyle,

@@ -10,6 +10,9 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import net.meekorah.forma.color.FormaColors
+import net.meekorah.forma.shape.FormaShapeSet
+import net.meekorah.forma.typography.FormaTextStyles
 
 /**
  * Forma design-system accessors, mirroring [MaterialTheme]'s API.
@@ -35,4 +38,22 @@ object FormaDesign {
         @Composable
         @ReadOnlyComposable
         get() = MaterialTheme.shapes
+
+    /** Color roles of the current theme as Forma type (no Material types). */
+    val colors: FormaColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalFormaColors.current
+
+    /** Text styles of the current theme as Forma type (no Material types). */
+    val textStyles: FormaTextStyles
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalFormaTextStyles.current
+
+    /** Shape scale of the current theme as Forma type (no Material types). */
+    val shapeSet: FormaShapeSet
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalFormaShapeSet.current
 }

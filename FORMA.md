@@ -187,7 +187,8 @@ FormaTheme(config = config) { /* ... */ }
 | Export | Type | Purpose |
 |--------|------|---------|
 | `FormaTheme` | @Composable | Master theme composable. A `customSeedColor` takes precedence over dynamic color and is combined with `paletteStyle` |
-| `FormaDesign` | Object | `colorScheme`, `typography`, `shapes` accessors (bridge to Material) |
+| `FormaDesign` | Object | `colorScheme`, `typography`, `shapes` (Material types, kept until 2.0) and the Material-free `colors`, `textStyles`, `shapeSet` |
+| `FormaColors`, `FormaTextStyles`, `FormaShapeSet` | Data classes | Color roles, text styles and shape scale of the current theme as Forma types |
 | `FormaAvatarStyle` | Data class | Avatar appearance rules |
 | `FormaSurfaceStyle` | Data class | Legacy surface style (deprecated) |
 | `FormaSpacing` | Object | Density-driven spacing values |
