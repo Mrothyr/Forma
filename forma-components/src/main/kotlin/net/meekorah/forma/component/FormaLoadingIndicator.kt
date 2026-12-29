@@ -61,6 +61,16 @@ fun FormaContainedLoadingIndicatorView(modifier: Modifier = Modifier) {
     }
 }
 
+/** Overload of [FormaPullToRefreshIndicator] taking the Forma state instead of the Material one. */
+@Composable
+fun FormaPullToRefreshIndicator(
+    state: FormaPullToRefreshState,
+    isRefreshing: Boolean,
+    modifier: Modifier = Modifier
+) {
+    FormaPullToRefreshIndicator(state = state.state, isRefreshing = isRefreshing, modifier = modifier)
+}
+
 /** Pull-to-refresh loading indicator positioned at the top of a scrollable container. */
 @Composable
 fun FormaPullToRefreshIndicator(

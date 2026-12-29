@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- `FormaPullToRefreshIndicator` gibt es zusätzlich mit `FormaPullToRefreshState` statt des Material-Typs (die Material-Variante entfällt in 2.0).
 - `FormaFabPosition` und der Parameter `fabPosition` an `FormaScaffold`: FAB-Position ohne Material-Typ (hat Vorrang vor `floatingActionButtonPosition`, der in 2.0 entfällt).
 - `FormaFabElevation` und der Parameter `fabElevation` an `FormaFloatingActionButton`: Elevation ohne Material-Typ (hat Vorrang vor `elevation`, der in 2.0 entfällt).
 - `FormaCheckboxColors` und der Parameter `colorSet` an `FormaCheckbox`: Checkbox-Farben ohne Material-Typ (hat Vorrang vor `colors`, der in 2.0 entfällt).
