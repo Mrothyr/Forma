@@ -21,14 +21,32 @@ class SampleActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
+        // Benchmarks start a single screen directly, see :macrobenchmark.
+        val benchmarkTarget = intent.getStringExtra(ExtraBenchmarkTarget)
+
         setContent {
             val config by viewModel.config.collectAsState()
             FormaTheme(config = config) {
-                SampleApp(
-                    state = config,
-                    onEvent = viewModel::onEvent
-                )
+                when (benchmarkTarget) {
+                    BenchmarkContacts -> DemoScreenHost(screen = DemoScreen.Contacts, onClose = ::finish)
+                    BenchmarkCatalog -> CatalogTab()
+                    else -> SampleApp(
+                        state = config,
+                        onEvent = viewModel::onEvent
+                    )
+                }
             }
         }
+    }
+
+    internal companion object {
+        /** Intent extra that selects a screen for benchmarks instead of the app. */
+        const val ExtraBenchmarkTarget = "forma.benchmark.target"
+
+        /** Value of [ExtraBenchmarkTarget]: the long contact list. */
+        const val BenchmarkContacts = "contacts"
+
+        /** Value of [ExtraBenchmarkTarget]: the component catalog. */
+        const val BenchmarkCatalog = "catalog"
     }
 }

@@ -45,9 +45,14 @@ import net.meekorah.forma.screen.FormaDetailScreen
 import net.meekorah.forma.screen.FormaListScreen
 
 /** Full-screen examples of the Forma screen templates, opened from the catalog. */
-internal enum class DemoScreen { List, ListCustomBar, Detail, Scaffold, Loading }
+internal enum class DemoScreen { List, ListCustomBar, Detail, Scaffold, Loading, Contacts }
 
 private const val ListItemCount = 40
+
+/** Size of the contact list used by the scroll benchmark. */
+internal const val ContactCount = 1000
+private val ContactFirstNames = listOf("Alice", "Bob", "Charlie", "Diana", "Eve", "Frank", "Grace", "Hugo", "Iris", "Jonas")
+private val ContactLastNames = listOf("Johnson", "Smith", "Brown", "Prince", "Adams", "Miller", "Lee", "Weber", "Rossi", "Novak")
 
 @Composable
 internal fun ScreensSection(onOpen: (DemoScreen) -> Unit) {
@@ -65,6 +70,7 @@ internal fun ScreensSection(onOpen: (DemoScreen) -> Unit) {
         }
         item {
             GroupRow {
+                FormaActionButton(onClick = { onOpen(DemoScreen.Contacts) }, text = stringResource(R.string.screen_contacts), style = FormaActionButtonStyle.Tonal)
                 FormaActionButton(onClick = { onOpen(DemoScreen.Scaffold) }, text = stringResource(R.string.screen_scaffold), style = FormaActionButtonStyle.Tonal)
                 FormaActionButton(onClick = { onOpen(DemoScreen.Loading) }, text = stringResource(R.string.screen_loading), style = FormaActionButtonStyle.Tonal)
             }
@@ -124,6 +130,22 @@ internal fun DemoScreenHost(screen: DemoScreen, onClose: () -> Unit) {
         }
 
         DemoScreen.Scaffold -> ScaffoldDemo(onClose)
+
+        DemoScreen.Contacts -> FormaListScreen(
+            title = stringResource(R.string.screen_contacts),
+            onNavigateBack = onClose
+        ) {
+            // A long list with avatars: the scenario of the scroll benchmark.
+            items(ContactCount) { index ->
+                val name = ContactFirstNames[index % ContactFirstNames.size] + " " + ContactLastNames[(index / ContactFirstNames.size) % ContactLastNames.size]
+                FormaListItem(
+                    headline = name,
+                    supporting = stringResource(R.string.screen_contacts_number, index + 1),
+                    avatarName = name,
+                    onClick = {}
+                )
+            }
+        }
 
         DemoScreen.Loading -> FormaScaffold(
             topBar = {

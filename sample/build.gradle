@@ -21,6 +21,13 @@ android {
         release {
             minifyEnabled false
         }
+        // Release-like build for :macrobenchmark; signed with the debug key so that it can be installed.
+        benchmark {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+            debuggable false
+        }
     }
 
     compileOptions {

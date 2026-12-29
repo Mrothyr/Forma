@@ -13,6 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FormaSample">
 
+        <!-- Lets :macrobenchmark profile the release-like build. -->
+        <profileable android:shell="true" />
+
         <activity
             android:name=".SampleActivity"
             android:exported="true"

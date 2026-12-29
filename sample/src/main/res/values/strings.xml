@@ -175,6 +175,8 @@
     <string name="screen_list_item">Entry</string>
     <string name="screen_scaffold">Scaffold with FAB and snackbar</string>
     <string name="screen_loading">Full-screen loading</string>
+    <string name="screen_contacts">Contact list (1000)</string>
+    <string name="screen_contacts_number">Number %1$d</string>
     <string name="scaffold_fab_position">FAB position</string>
     <string name="scaffold_fab_start">Start</string>
     <string name="scaffold_fab_center">Center</string>

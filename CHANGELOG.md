@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- Modul `:macrobenchmark` (Startzeit, Scroll-Ruckeln von Kontaktliste und Katalog) mit neuem Build-Typ `benchmark` und `profileable` in der Sample-App; neue Abhängigkeiten `benchmark-macro-junit4`, `androidx.test.ext:junit` und `uiautomator` (nur für dieses Modul). Die Sample-App zeigt außerdem eine Kontaktliste mit 1000 Einträgen als Demo-Screen.
 - `FormaPullToRefreshIndicator` gibt es zusätzlich mit `FormaPullToRefreshState` statt des Material-Typs (die Material-Variante entfällt in 2.0).
 - `FormaFabPosition` und der Parameter `fabPosition` an `FormaScaffold`: FAB-Position ohne Material-Typ (hat Vorrang vor `floatingActionButtonPosition`, der in 2.0 entfällt).
 - `FormaFabElevation` und der Parameter `fabElevation` an `FormaFloatingActionButton`: Elevation ohne Material-Typ (hat Vorrang vor `elevation`, der in 2.0 entfällt).

@@ -41,6 +41,7 @@ Expressive): Eine geteilte `FormaConfig` steuert das Aussehen aller Forma-Apps.
 ./gradlew :forma-components:verifyRoborazziDebug        # Screenshot- und Logik-Tests prüfen
 ./gradlew :forma-components:compareRoborazziDebug       # Vergleichsreport (wie CI)
 ./gradlew :forma-components:recordRoborazziDebug        # Referenz-Screenshots neu aufnehmen
+./gradlew :macrobenchmark:connectedBenchmarkAndroidTest # Macrobenchmark (Startzeit, Scroll-Ruckeln); braucht ein echtes Gerät
 ./gradlew dokkaGenerate                                 # API-Doku
 bash scripts/check-app-material-imports.sh              # App-Module ohne direkte Material-Importe (läuft auch in der CI)
 ```
@@ -53,6 +54,7 @@ Voraussetzung: JDK 17 (wie CI, siehe `.github/workflows/build.yaml`).
 forma-core → forma-theme → forma-components → forma-screens
 forma-core → forma-provider
 sample  (Forma Settings: Demo-App + Host des FormaThemeProvider)
+macrobenchmark  (misst die Sample-App im Build-Typ `benchmark`; kein Teil der Bibliothek)
 ```
 
 Paket-Root: `net.meekorah.forma`. Quellcode unter `<modul>/src/main/kotlin`.
