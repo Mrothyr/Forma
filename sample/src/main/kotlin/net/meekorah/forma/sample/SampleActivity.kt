@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2025-present Meekorah Contributors
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
 package net.meekorah.forma.sample
 
 import android.os.Bundle
