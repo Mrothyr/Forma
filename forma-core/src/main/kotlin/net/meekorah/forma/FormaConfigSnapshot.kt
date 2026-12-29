@@ -82,6 +82,9 @@ fun FormaConfig.toSnapshot(): FormaConfigSnapshot =
 private val formaJson = Json {
     prettyPrint = true
     encodeDefaults = false
+    // Configs travel between apps built against different Forma versions.
+    ignoreUnknownKeys = true
+    coerceInputValues = true
 }
 
 /** Serialize this snapshot to a JSON string. */

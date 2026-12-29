@@ -13,6 +13,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- Konfigurations-JSON mit unbekannten Feldern oder Enum-Werten (neuere Forma-Version) wird nicht mehr abgelehnt; unbekannte Werte fallen auf den Default zurück.
 - Die gewählte Palette (`paletteStyle`) wird jetzt auch mit eigener Seed-Farbe angewendet.
 - Reines Weiß (`0xFFFFFFFF`) als eigene Seed-Farbe wird nicht mehr als „nicht gesetzt“ behandelt.
 
