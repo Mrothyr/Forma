@@ -24,7 +24,6 @@ android {
 
 dependencies {
     api project(':forma-core')
-    implementation project(':forma-theme')
     implementation platform(libs.compose.bom)
     implementation libs.compose.ui
     implementation libs.compose.foundation

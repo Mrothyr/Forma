@@ -45,7 +45,7 @@ Voraussetzung: JDK 17 (wie CI, siehe `.github/workflows/build.yaml`).
 
 ```
 forma-core → forma-theme → forma-components → forma-screens
-forma-core + forma-theme → forma-provider
+forma-core → forma-provider
 sample  (Forma Settings: Demo-App + Host des FormaThemeProvider)
 ```
 
