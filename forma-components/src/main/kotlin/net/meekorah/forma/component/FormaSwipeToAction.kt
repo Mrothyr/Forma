@@ -24,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,6 +41,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import net.meekorah.forma.LocalCardRoundness
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -91,6 +93,24 @@ fun FormaSwipeToActionBox(
 
     var offsetX by remember { mutableFloatStateOf(0f) }
     var hasTriggeredHaptic by remember { mutableStateOf(false) }
+    val currentOnSwipeRight by rememberUpdatedState(onSwipeRight)
+    val currentOnSwipeLeft by rememberUpdatedState(onSwipeLeft)
+    var snapBackJob by remember { mutableStateOf<Job?>(null) }
+
+    fun snapBackFrom(startOffset: Float) {
+        snapBackJob?.cancel()
+        snapBackJob = scope.launch {
+            Animatable(startOffset).animateTo(
+                targetValue = 0f,
+                animationSpec = spring(
+                    stiffness = Spring.StiffnessMedium,
+                    dampingRatio = Spring.DampingRatioLowBouncy
+                )
+            ) {
+                offsetX = value
+            }
+        }
+    }
 
     val outerShape = RoundedCornerShape(cardRoundness.dp)
     val slidingShape = RoundedCornerShape(16.dp)
@@ -216,42 +236,23 @@ fun FormaSwipeToActionBox(
                     if (!enabled) return@pointerInput
                     detectHorizontalDragGestures(
                         onDragStart = {
+                            // A running snap-back would keep writing offsetX against the new drag.
+                            snapBackJob?.cancel()
                             hasTriggeredHaptic = false
                         },
                         onDragEnd = {
                             val finalOffset = offsetX
                             if (finalOffset >= thresholdPx && hasRight) {
-                                onSwipeRight()
+                                currentOnSwipeRight()
                             } else if (finalOffset <= -thresholdPx && hasLeft) {
-                                onSwipeLeft()
+                                currentOnSwipeLeft()
                             }
                             hasTriggeredHaptic = false
-                            scope.launch {
-                                Animatable(finalOffset).animateTo(
-                                    targetValue = 0f,
-                                    animationSpec = spring(
-                                        stiffness = Spring.StiffnessMedium,
-                                        dampingRatio = Spring.DampingRatioLowBouncy
-                                    )
-                                ) {
-                                    offsetX = value
-                                }
-                            }
+                            snapBackFrom(finalOffset)
                         },
                         onDragCancel = {
                             hasTriggeredHaptic = false
-                            val current = offsetX
-                            scope.launch {
-                                Animatable(current).animateTo(
-                                    targetValue = 0f,
-                                    animationSpec = spring(
-                                        stiffness = Spring.StiffnessMedium,
-                                        dampingRatio = Spring.DampingRatioLowBouncy
-                                    )
-                                ) {
-                                    offsetX = value
-                                }
-                            }
+                            snapBackFrom(offsetX)
                         },
                         onHorizontalDrag = { change, dragAmount ->
                             change.consume()

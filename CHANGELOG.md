@@ -20,6 +20,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `FormaSwipeToActionBox` ruft stets die aktuellen `onSwipeLeft`/`onSwipeRight` auf, und ein laufendes Zurückschnappen kollidiert nicht mehr mit einer neuen Wischgeste.
 - `FormaWavySlider` animiert die Welle nur noch, solange sie sichtbar ist (kein Dauer-Redraw im Leerlauf), und ruft stets den aktuellen `onValueChange` auf.
 - `FormaAlphabetSideBar` stürzt bei leerem `alphabet` nicht mehr ab und ruft stets die aktuellen Callbacks auf.
 - Forma Settings: Gruppen im Katalog und im Theme-Tab nutzen `item { }` und werden dadurch mit Karte, Rahmen bzw. Divider gerendert.
