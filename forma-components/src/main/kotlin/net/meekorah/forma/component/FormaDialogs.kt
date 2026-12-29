@@ -840,7 +840,12 @@ fun FormaSelectionRow(
     }
 }
 
-/** Modal bottom sheet with Forma theming: rounded top corners, optional header, blur, and action row. */
+/**
+ * Modal bottom sheet with Forma theming: rounded top corners, optional header, blur, and action row.
+ *
+ * Like [FormaDialog], an action with [FormaDialogAction.dismissOnClick] hides the sheet after its
+ * `onClick` ran and then calls [onDismissRequest] — `onClick` must not call it again.
+ */
 @Composable
 fun FormaBottomSheet(
     onDismissRequest: () -> Unit,
@@ -857,6 +862,14 @@ fun FormaBottomSheet(
     val roundness = LocalCardRoundness.current
     val topCorner = formaCornerDp(FormaShapeDefaults.BaseExtraLarge, roundness)
     val destructive = confirmAction?.destructive == true
+    val scope = rememberCoroutineScope()
+    val hideThenDismiss: (() -> Unit) -> Unit = { action ->
+        scope.launch {
+            sheetState.hide()
+            action()
+            onDismissRequest()
+        }
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
@@ -945,6 +958,7 @@ fun FormaBottomSheet(
                     FormaDialogActionButton(
                         action = dismissAction,
                         prominent = false,
+                        onTrigger = hideThenDismiss,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -952,6 +966,7 @@ fun FormaBottomSheet(
                     FormaDialogActionButton(
                         action = confirmAction,
                         prominent = true,
+                        onTrigger = hideThenDismiss,
                         modifier = Modifier.weight(1f)
                     )
                 }
