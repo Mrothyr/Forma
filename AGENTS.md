@@ -37,6 +37,7 @@ Expressive): Eine geteilte `FormaConfig` steuert das Aussehen aller Forma-Apps.
 ./gradlew assembleDebug                                 # Build aller Module
 ./gradlew :sample:assembleDebug                         # Sample-App (Forma Settings)
 ./gradlew :forma-core:testDebugUnitTest :forma-theme:testDebugUnitTest   # Logik-Tests
+./gradlew :sample:testDebugUnitTest                     # Smoke-Test: alle Tabs der Sample-App komponieren
 ./gradlew :forma-components:verifyRoborazziDebug        # Screenshot- und Logik-Tests prüfen
 ./gradlew :forma-components:compareRoborazziDebug       # Vergleichsreport (wie CI)
 ./gradlew :forma-components:recordRoborazziDebug        # Referenz-Screenshots neu aufnehmen
