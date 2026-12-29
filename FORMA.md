@@ -255,7 +255,7 @@ FormaTheme(config = config) { /* ... */ }
 | `FormaTopAppBar`, `FormaMenuTopAppBar` | Top app bar with custom title; variant with back button and title text |
 | `FormaFloatingActionButton` | FAB; `blurEnabled` is a translucent container, not a backdrop blur |
 | `FormaScrollToTopButton` | Animated scroll-to-top |
-| `FormaFullScreenLoadingIndicator`, `FormaLoadingIndicatorView`, `FormaContainedLoadingIndicatorView`, `FormaPullToRefreshIndicator`, `FormaLinearProgressIndicator`, `FormaCircularProgressIndicator` | Loading states |
+| `FormaFullScreenLoadingIndicator`, `FormaLoadingIndicatorView`, `FormaContainedLoadingIndicatorView`, `FormaPullToRefreshBox`, `FormaPullToRefreshIndicator`, `FormaLinearProgressIndicator`, `FormaCircularProgressIndicator` | Loading states |
 
 **Settings widgets** (`FormaSettingsWidgets.kt`, `FormaFloatingBar.kt`; planned to move to `forma-settings`)
 

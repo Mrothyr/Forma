@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- `FormaPullToRefreshBox` mit `FormaPullToRefreshState`/`rememberFormaPullToRefreshState()`: Pull-to-Refresh mit Forma-Indikator, ohne Material-Typen in der Signatur.
 - `FormaCircularProgressIndicator` (unbestimmt und mit Fortschritt) als Forma-Spinner; `FormaActionButton` nutzt ihn für den Ladezustand.
 - Forma Settings: Der Katalog zeigt jetzt rund 50 Komponenten in 23 Abschnitten (u. a. Buttons, Textfelder, Wavy Slider, Swipe, Umsortieren, Alphabet-Leiste, Dialoge, Bottom Sheet, Picker, Menü, Navigationsleiste, FABs, Overlay) und öffnet die Screen-Vorlagen als Beispiele, auch mit eigener Top-Bar (`topBar`-Slot). Texte auf Englisch und Deutsch.
 - Deutsche Übersetzung der Standardtexte (`values-de`).

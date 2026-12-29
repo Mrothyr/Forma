@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
@@ -41,6 +42,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import net.meekorah.forma.FormaAvatarStyle
 import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.component.FormaAlphabetSideBar
@@ -54,6 +56,7 @@ import net.meekorah.forma.component.FormaExpressiveGroup
 import net.meekorah.forma.component.FormaLinearProgressIndicator
 import net.meekorah.forma.component.FormaListItem
 import net.meekorah.forma.component.FormaLoadingIndicatorView
+import net.meekorah.forma.component.FormaPullToRefreshBox
 import net.meekorah.forma.component.FormaSelectListItem
 import net.meekorah.forma.component.FormaSwipeAction
 import net.meekorah.forma.component.FormaSwipeToActionBox
@@ -371,3 +374,30 @@ internal fun LoadingSection() {
 }
 
 private const val LoadingProgress = 0.6f
+
+@Composable
+internal fun RefreshSection() {
+    var refreshing by remember { mutableStateOf(false) }
+    LaunchedEffect(refreshing) {
+        if (refreshing) {
+            delay(RefreshDemoMillis)
+            refreshing = false
+        }
+    }
+    FormaExpressiveGroup {
+        item {
+            FormaPullToRefreshBox(
+                isRefreshing = refreshing,
+                onRefresh = { refreshing = true },
+                modifier = Modifier.height(RefreshHeight)
+            ) {
+                LazyColumn {
+                    items(DemoNames) { name -> FormaListItem(headline = name, avatarName = name) }
+                }
+            }
+        }
+    }
+}
+
+private const val RefreshDemoMillis = 1500L
+private val RefreshHeight = 240.dp
