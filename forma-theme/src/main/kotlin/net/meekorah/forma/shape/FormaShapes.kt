@@ -45,16 +45,13 @@ fun formaRoundnessScale(roundness: Int): Float =
 fun formaCornerDp(baseDp: Int, roundness: Int): Dp =
     (baseDp * formaRoundnessScale(roundness)).coerceAtLeast(1f).dp
 
+/** Scales a base corner radius by the user's [roundness] setting and returns a rounded shape. */
 fun formaCornerShape(baseDp: Int, roundness: Int): CornerBasedShape =
     RoundedCornerShape(formaCornerDp(baseDp, roundness))
 
 /** Builds a complete Material 3 [Shapes] set scaled to the user's [roundness] setting. */
 fun formaShapes(roundness: Int = FormaShapeDefaults.DefaultRoundness): Shapes {
-    val scale = formaRoundnessScale(roundness)
-    fun corner(baseDp: Int): CornerBasedShape {
-        val cornerDp = (baseDp * scale).coerceAtLeast(1f).dp
-        return RoundedCornerShape(cornerDp)
-    }
+    fun corner(baseDp: Int): CornerBasedShape = formaCornerShape(baseDp, roundness)
     return Shapes(
         extraSmall = corner(FormaShapeDefaults.BaseExtraSmall),
         small = corner(FormaShapeDefaults.BaseSmall),
