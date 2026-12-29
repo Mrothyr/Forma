@@ -10,6 +10,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -134,81 +135,9 @@ fun FormaSwipeToActionBox(
             .clip(outerShape)
     ) {
         if (isSwipingRight && swipeRightAction != null) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .background(swipeRightAction.containerColor),
-                contentAlignment = Alignment.CenterStart
-            ) {
-                Box(
-                    modifier = Modifier
-                        .padding(start = 24.dp)
-                        .graphicsLayer {
-                            val current = abs(offsetX)
-                            val progress = (current / thresholdPx).coerceIn(0f, 1f)
-                            val armed = current >= thresholdPx
-                            val scale = if (armed) 1.12f else (0.8f + (progress * 0.2f))
-                            scaleX = scale
-                            scaleY = scale
-                            alpha = if (armed) 1f else 0.70f + (progress * 0.30f)
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    val armed = isArmed
-                    Surface(
-                        shape = CircleShape,
-                        color = swipeRightAction.contentColor.copy(alpha = if (armed) 0.30f else 0.18f),
-                        modifier = Modifier.size(42.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            FormaIcon(
-                                imageVector = swipeRightAction.icon,
-                                contentDescription = swipeRightAction.contentDescription,
-                                tint = swipeRightAction.contentColor,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    }
-                }
-            }
+            SwipeActionBackground(swipeRightAction, Alignment.CenterStart, isArmed, { offsetX }, thresholdPx)
         } else if (isSwipingLeft && swipeLeftAction != null) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .background(swipeLeftAction.containerColor),
-                contentAlignment = Alignment.CenterEnd
-            ) {
-                Box(
-                    modifier = Modifier
-                        .padding(end = 24.dp)
-                        .graphicsLayer {
-                            val current = abs(offsetX)
-                            val progress = (current / thresholdPx).coerceIn(0f, 1f)
-                            val armed = current >= thresholdPx
-                            val scale = if (armed) 1.12f else (0.8f + (progress * 0.2f))
-                            scaleX = scale
-                            scaleY = scale
-                            alpha = if (armed) 1f else 0.70f + (progress * 0.30f)
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    val armed = isArmed
-                    Surface(
-                        shape = CircleShape,
-                        color = swipeLeftAction.contentColor.copy(alpha = if (armed) 0.30f else 0.18f),
-                        modifier = Modifier.size(42.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            FormaIcon(
-                                imageVector = swipeLeftAction.icon,
-                                contentDescription = swipeLeftAction.contentDescription,
-                                tint = swipeLeftAction.contentColor,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    }
-                }
-            }
+            SwipeActionBackground(swipeLeftAction, Alignment.CenterEnd, isArmed, { offsetX }, thresholdPx)
         }
 
         Box(
@@ -288,6 +217,53 @@ fun FormaSwipeToActionBox(
                 }
         ) {
             content()
+        }
+    }
+}
+
+/** Colored background with the action icon revealed behind the sliding content, on the [alignment] edge. */
+@Composable
+private fun BoxScope.SwipeActionBackground(
+    action: FormaSwipeAction,
+    alignment: Alignment,
+    isArmed: Boolean,
+    swipeDistance: () -> Float,
+    thresholdPx: Float
+) {
+    Box(
+        modifier = Modifier
+            .matchParentSize()
+            .background(action.containerColor),
+        contentAlignment = alignment
+    ) {
+        Box(
+            modifier = Modifier
+                .padding(horizontal = 24.dp)
+                .graphicsLayer {
+                    val current = abs(swipeDistance())
+                    val progress = (current / thresholdPx).coerceIn(0f, 1f)
+                    val armed = current >= thresholdPx
+                    val scale = if (armed) 1.12f else (0.8f + (progress * 0.2f))
+                    scaleX = scale
+                    scaleY = scale
+                    alpha = if (armed) 1f else 0.70f + (progress * 0.30f)
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = action.contentColor.copy(alpha = if (isArmed) 0.30f else 0.18f),
+                modifier = Modifier.size(42.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    FormaIcon(
+                        imageVector = action.icon,
+                        contentDescription = action.contentDescription,
+                        tint = action.contentColor,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+            }
         }
     }
 }
