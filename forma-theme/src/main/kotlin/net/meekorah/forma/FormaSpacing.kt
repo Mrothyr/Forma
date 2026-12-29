@@ -49,6 +49,46 @@ object FormaSpacing {
         FormaDensity.Comfortable -> 16.dp
     }
 
+    /** Gap between the leading element (avatar, icon) and the text of a list item. */
+    @Composable
+    fun itemSpacing(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 12.dp
+        FormaDensity.Standard -> 16.dp
+        FormaDensity.Comfortable -> 20.dp
+    }
+
+    /** Minimum height of a list item. */
+    @Composable
+    fun itemMinHeight(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 48.dp
+        FormaDensity.Standard -> 56.dp
+        FormaDensity.Comfortable -> 64.dp
+    }
+
+    /** Size of the leading avatar or selection tile of a list item. */
+    @Composable
+    fun itemAvatarSize(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 44.dp
+        FormaDensity.Standard -> 48.dp
+        FormaDensity.Comfortable -> 52.dp
+    }
+
+    /** Space above the title of a group or card. */
+    @Composable
+    fun groupHeaderTopPadding(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 8.dp
+        FormaDensity.Standard -> 16.dp
+        FormaDensity.Comfortable -> 24.dp
+    }
+
+    /** Padding around the content of an empty-state placeholder. */
+    @Composable
+    fun emptyStatePadding(): PaddingValues = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> PaddingValues(horizontal = 24.dp, vertical = 32.dp)
+        FormaDensity.Standard -> PaddingValues(horizontal = 32.dp, vertical = 48.dp)
+        FormaDensity.Comfortable -> PaddingValues(horizontal = 40.dp, vertical = 64.dp)
+    }
+
     /** Standard list content padding. */
     @Composable
     fun listContentPadding(): PaddingValues = PaddingValues(

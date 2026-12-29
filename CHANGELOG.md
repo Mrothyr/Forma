@@ -30,6 +30,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Changed
 
+- Die Dichte (`FormaDensity`) wirkt jetzt auf Listeneinträge (Innenabstand, Abstand zum Avatar, Mindesthöhe, Avatar-Größe), Gruppen-/Karten-Überschriften und Leerzustände sowie auf die Einstellungs-Zeilen (Option-, Slider-, Text-Zeilen). `Standard` entspricht den bisherigen Werten; `Compact` und `Comfortable` sehen anders aus. Schaltflächen, Dialoge, Textfelder und Navigation folgen der Dichte noch nicht.
 - `FormaScaffold` vereint seine zwei Scaffold-Aufrufe zu einem; Verhalten unverändert.
 - Forma Settings: Der Theme-Tab nutzt Forma-Komponenten statt Material-Bausteinen, alle Texte kommen aus String-Ressourcen (Englisch und Deutsch), Paletten, Modi und Stile werden übersetzt angezeigt, und die aktuell gewählte Palette ist im Auswahldialog markiert. App-Name und Tabs sind lokalisiert („Forma Einstellungen“).
 - `forma-provider` hängt nicht mehr von `forma-theme` ab (die Abhängigkeit war ungenutzt); das Modul benötigt nur `forma-core`.

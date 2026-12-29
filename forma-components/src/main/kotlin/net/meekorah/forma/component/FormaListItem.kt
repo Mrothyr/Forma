@@ -48,12 +48,18 @@ import net.meekorah.forma.shape.formaCornerDp
 import net.meekorah.forma.LocalFormaFrameStyle
 import net.meekorah.forma.LocalFormaElevationStyle
 import net.meekorah.forma.FormaFrameStyle
+import net.meekorah.forma.FormaSpacing
 
 // ---------------------------------------------------------------------------
 // FormaListItemDefaults
 // ---------------------------------------------------------------------------
 
-/** Default dimension and typography constants for Forma list item components. */
+/**
+ * Default dimension and typography constants for Forma list item components.
+ *
+ * The padding, spacing, avatar and height constants describe the `Standard` density and the fixed`compact` variant;
+ * regular items take their values from [net.meekorah.forma.FormaSpacing] and follow the density setting.
+ */
 object FormaListItemDefaults {
     /** Minimum height of a list item. */
     val MinHeight: Dp = 56.dp
@@ -195,26 +201,28 @@ fun FormaListItem(
     supportingContent: (@Composable ColumnScope.() -> Unit)? = null,
     trailingContent: (@Composable RowScope.() -> Unit)? = null
 ) {
+    // Regular items follow the density setting; compact items keep their fixed tight values.
     val verticalPadding = if (isCompact) {
         FormaListItemDefaults.CompactVerticalPadding
     } else {
-        FormaListItemDefaults.VerticalPadding
+        FormaSpacing.itemVerticalPadding()
     }
     val horizontalPadding = if (isCompact) {
         FormaListItemDefaults.CompactHorizontalPadding
     } else {
-        FormaListItemDefaults.HorizontalPadding
+        FormaSpacing.horizontalPadding()
     }
     val avatarSize = if (isCompact) {
         FormaListItemDefaults.CompactAvatarSize
     } else {
-        FormaListItemDefaults.AvatarSize
+        FormaSpacing.itemAvatarSize()
     }
     val spacing = if (isCompact) {
         FormaListItemDefaults.CompactSpacing
     } else {
-        FormaListItemDefaults.Spacing
+        FormaSpacing.itemSpacing()
     }
+    val minHeight = if (isCompact) FormaListItemDefaults.MinHeight else FormaSpacing.itemMinHeight()
 
     val frameStyle = LocalFormaFrameStyle.current
     val elevationStyle = LocalFormaElevationStyle.current
@@ -316,7 +324,7 @@ fun FormaListItem(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = FormaListItemDefaults.MinHeight)
+                .heightIn(min = minHeight)
                 .padding(horizontal = horizontalPadding, vertical = verticalPadding),
             verticalAlignment = Alignment.CenterVertically
         ) {

@@ -175,7 +175,7 @@ fun FormaExpressiveGroup(
     modifier: Modifier = Modifier,
     title: String? = null,
     icon: ImageVector? = null,
-    headerPadding: PaddingValues = PaddingValues(top = 16.dp, bottom = 4.dp),
+    headerPadding: PaddingValues = PaddingValues(top = FormaSpacing.groupHeaderTopPadding(), bottom = 4.dp),
     containerColor: Color = FormaDesign.colorScheme.surfaceContainerLow,
     content: @Composable FormaGroupScope.() -> Unit
 ) {
@@ -250,7 +250,7 @@ fun FormaExpressiveCard(
                 title = title.orEmpty(),
                 icon = icon,
                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp),
-                modifier = Modifier.padding(top = 16.dp, bottom = 4.dp)
+                modifier = Modifier.padding(top = FormaSpacing.groupHeaderTopPadding(), bottom = 4.dp)
             )
         }
         if (cardsEnabled) {

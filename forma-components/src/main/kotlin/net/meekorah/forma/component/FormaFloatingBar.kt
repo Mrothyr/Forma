@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
+import net.meekorah.forma.FormaSpacing
 
 /** Tab descriptor for the floating bar slider preview. */
 data class FormaFloatingBarTab(
@@ -74,14 +75,14 @@ fun FormaInteractiveFloatingBarSlider(
         modifier = modifier
             .fillMaxWidth()
             .padding(
-                horizontal = FormaListItemDefaults.HorizontalPadding,
-                vertical = FormaListItemDefaults.VerticalPadding
+                horizontal = FormaSpacing.horizontalPadding(),
+                vertical = FormaSpacing.itemVerticalPadding()
             ),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             FormaLeadingIconTile(icon = leadingIcon)
-            Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
+            Spacer(modifier = Modifier.width(FormaSpacing.itemSpacing()))
             Column(modifier = Modifier.weight(1f)) {
                 FormaText(
                     text = headline,

@@ -51,6 +51,7 @@ import net.meekorah.forma.shape.rememberFormaMorphShape
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import net.meekorah.forma.FormaSpacing
 
 // ---------------------------------------------------------------------------
 // FormaPreviewTileDefaults & FormaPreviewTile
@@ -220,17 +221,17 @@ fun FormaAvatarShapeSelectorRow(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = FormaListItemDefaults.VerticalPadding),
+            .padding(vertical = FormaSpacing.itemVerticalPadding()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = FormaListItemDefaults.HorizontalPadding),
+                .padding(horizontal = FormaSpacing.horizontalPadding()),
             verticalAlignment = Alignment.CenterVertically
         ) {
             FormaLeadingIconTile(icon = Icons.Outlined.AccountBox)
-            Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
+            Spacer(modifier = Modifier.width(FormaSpacing.itemSpacing()))
             Column(modifier = Modifier.weight(1f)) {
                 FormaText(
                     text = headline,
@@ -266,7 +267,7 @@ fun FormaAvatarShapeSelectorRow(
         }
 
         LazyRow(
-            contentPadding = PaddingValues(horizontal = FormaListItemDefaults.HorizontalPadding),
+            contentPadding = PaddingValues(horizontal = FormaSpacing.horizontalPadding()),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(options) { (label, shapeIndex) ->
@@ -330,18 +331,18 @@ fun FormaVisualOptionSelectorRow(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = FormaListItemDefaults.VerticalPadding),
+            .padding(vertical = FormaSpacing.itemVerticalPadding()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = FormaListItemDefaults.HorizontalPadding),
+                .padding(horizontal = FormaSpacing.horizontalPadding()),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (leadingIcon != null) {
                 FormaLeadingIconTile(icon = leadingIcon)
-                Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
+                Spacer(modifier = Modifier.width(FormaSpacing.itemSpacing()))
             }
             Column(modifier = Modifier.weight(1f)) {
                 FormaText(
@@ -361,7 +362,7 @@ fun FormaVisualOptionSelectorRow(
         }
 
         LazyRow(
-            contentPadding = PaddingValues(horizontal = FormaListItemDefaults.HorizontalPadding),
+            contentPadding = PaddingValues(horizontal = FormaSpacing.horizontalPadding()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(options) { (label, value) ->
@@ -402,14 +403,14 @@ fun FormaInteractiveRoundnessSlider(
         modifier = modifier
             .fillMaxWidth()
             .padding(
-                horizontal = FormaListItemDefaults.HorizontalPadding,
-                vertical = FormaListItemDefaults.VerticalPadding
+                horizontal = FormaSpacing.horizontalPadding(),
+                vertical = FormaSpacing.itemVerticalPadding()
             ),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             FormaLeadingIconTile(icon = Icons.Outlined.RoundedCorner)
-            Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
+            Spacer(modifier = Modifier.width(FormaSpacing.itemSpacing()))
             Column(modifier = Modifier.weight(1f)) {
                 FormaText(
                     text = headline,

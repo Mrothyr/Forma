@@ -22,6 +22,7 @@ import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.LocalCardRoundness
 import net.meekorah.forma.shape.FormaShapeDefaults
 import net.meekorah.forma.shape.formaCornerDp
+import net.meekorah.forma.FormaSpacing
 
 // ---------------------------------------------------------------------------
 // FormaFilterChip
@@ -231,15 +232,15 @@ fun FormaOptionRow(
         modifier = modifier
             .fillMaxWidth()
             .padding(
-                horizontal = FormaListItemDefaults.HorizontalPadding,
-                vertical = FormaListItemDefaults.VerticalPadding
+                horizontal = FormaSpacing.horizontalPadding(),
+                vertical = FormaSpacing.itemVerticalPadding()
             ),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (leadingIcon != null) {
                 FormaLeadingIconTile(icon = leadingIcon)
-                Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
+                Spacer(modifier = Modifier.width(FormaSpacing.itemSpacing()))
             }
             Column(modifier = Modifier.weight(1f)) {
                 FormaText(

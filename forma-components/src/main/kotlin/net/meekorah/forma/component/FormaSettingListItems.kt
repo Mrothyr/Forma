@@ -24,6 +24,7 @@ import java.util.Locale
 import kotlin.math.roundToInt
 import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.components.R
+import net.meekorah.forma.FormaSpacing
 
 // ---------------------------------------------------------------------------
 // FormaSwitch
@@ -194,15 +195,15 @@ fun FormaSliderListItem(
         modifier = modifier
             .fillMaxWidth()
             .padding(
-                horizontal = FormaListItemDefaults.HorizontalPadding,
-                vertical = FormaListItemDefaults.VerticalPadding
+                horizontal = FormaSpacing.horizontalPadding(),
+                vertical = FormaSpacing.itemVerticalPadding()
             ),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (leadingIcon != null) {
                 FormaLeadingIconTile(icon = leadingIcon)
-                Spacer(modifier = Modifier.width(FormaListItemDefaults.Spacing))
+                Spacer(modifier = Modifier.width(FormaSpacing.itemSpacing()))
             }
             Column(modifier = Modifier.weight(1f)) {
                 FormaText(
