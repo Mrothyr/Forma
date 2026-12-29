@@ -171,9 +171,11 @@ fun FormaWavySlider(
                 }
             }
 
+            // Keep the handle fully inside the canvas at both ends instead of clipping its outer half.
+            val handleCenterX = currentX.coerceIn(handleWidthPx / 2f, (width - handleWidthPx / 2f).coerceAtLeast(handleWidthPx / 2f))
             drawRoundRect(
                 color = handleColor,
-                topLeft = Offset(currentX - handleWidthPx / 2f, centerY - handleHeightPx / 2f),
+                topLeft = Offset(handleCenterX - handleWidthPx / 2f, centerY - handleHeightPx / 2f),
                 size = Size(handleWidthPx, handleHeightPx),
                 cornerRadius = CornerRadius(handleWidthPx / 2f, handleWidthPx / 2f)
             )

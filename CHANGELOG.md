@@ -49,6 +49,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `FormaWavySlider`: Der Griff wird an beiden Enden nicht mehr zur Hälfte abgeschnitten.
 - Barrierefreiheit: Die Aktions-Buttons der Dialoge und `FormaResetButton` haben nur noch eine Mindest- statt einer festen Höhe (Text wird bei großer Schrift nicht mehr abgeschnitten). `FormaSwipeToActionBox` und `FormaSwipeToDismissBox` bieten ihre Wisch-Aktionen zusätzlich als TalkBack-Aktionen an. `FormaWavySlider` meldet Wert und Bereich und nimmt Fortschritt von Barrierefreiheitsdiensten an. `FormaTopBarIconButton` und der Zurück-Button der Top-Bar haben ein Touch-Ziel von mindestens 48 dp (die Leiste wird dadurch um etwa 4 dp luftiger).
 - FormaDialog mit Titel konnte mit eingeschalteter Barrierefreiheit (TalkBack) eine IllegalStateException auslösen: Die klickbare Fläche zum Schließen war der Elternknoten des Dialog-Fensters (paneTitle), und Compose kann die Semantik dieser Kombination nicht zusammenführen. Die Schließen-Fläche liegt jetzt als Geschwister hinter dem Dialog.
 - Forma Settings: Im Theme-Tab erschienen leere Zeilen mit Rahmen zwischen den Einstellungen (leere `item { }`-Blöcke); sie sind entfernt.
