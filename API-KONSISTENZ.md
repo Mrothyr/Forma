@@ -60,8 +60,8 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 | `FormaFloatingActionButton` liegt in `FormaFrostedFAB.kt`; der Blur ist nur ein Alpha-Overlay auf einer Farbfläche (kein Backdrop-Blur). | Datei und Name angleichen; Blur-Variante entweder echt implementieren oder `blurEnabled` entfernen. |
 | `FormaLoadingIndicatorView`, `FormaFullScreenLoadingIndicator`, `FormaContainedLoadingIndicatorView`, `FormaLinearProgressIndicator` (Suffix „View“ nur bei zweien). | Ein Namensschema (`FormaLoadingIndicator`, `…Contained`, `…FullScreen`). |
 | `FormaExpressiveUI.kt` (≈1800 Zeilen) bündelt ~25 unabhängige Komponenten. | In thematische Dateien teilen (ListItem, Group, Settings-Rows, Slider, Swatches). Kein API-Bruch, aber Voraussetzung für die API-Übersicht. |
-| `FormaInteractiveFloatingBarSlider`, `FormaInteractiveRoundnessSlider`, `FormaAvatarShapeSelectorRow`, `FormaPreviewTile*`, `FormaColorSwatchRow` sind Einstellungs-UI der Sample-App. | In ein eigenes Modul (`forma-settings`) oder zurück in `sample` verschieben. |
-| Domänenspezifisches in einem generischen Design-System: `FormaCallColors`/`LocalCallColors`, `callScreenAvatarShapeId`, `FormaNumberPickerDialog` (Telefonnummern), `FormaAlphabetSideBar`, Voicemail-Sonderfall in `FormaAvatar` (`"voicemail://icon"` und lokalisierte Namen), `contactInitials`. | Aus `forma-theme`/`-components` in ein Fach-Modul (z. B. `forma-contacts`) ausgliedern oder als Erweiterungspunkt (`avatarContent`-Slot) anbieten. |
+| `FormaInteractiveFloatingBarSlider`, `FormaInteractiveRoundnessSlider`, `FormaAvatarShapeSelectorRow`, `FormaPreviewTile*`, `FormaColorSwatchRow` sind Einstellungs-UI der Sample-App. | **Entschieden:** In ein eigenes optionales Modul `forma-settings` verschieben. |
+| Domänenspezifisches in einem generischen Design-System: `FormaCallColors`/`LocalCallColors`, `callScreenAvatarShapeId`, `FormaNumberPickerDialog` (Telefonnummern), `FormaAlphabetSideBar`, Voicemail-Sonderfall in `FormaAvatar` (`"voicemail://icon"` und lokalisierte Namen), `contactInitials`. | **Entschieden:** Auslagern in ein neues Modul `forma-contacts`. Der Voicemail-Sonderfall im Avatar wird durch einen Erweiterungspunkt (`avatarContent`-Slot o. ä.) ersetzt, die Namensvergleiche entfallen. |
 | `contactInitials(name, useTwo)` wird mit `style.gradient` aufgerufen (Anzahl der Initialen hängt am Gradient-Flag). | Eigener Parameter `initialsCount`. |
 
 ## 7. Parameter-Wildwuchs: `FormaListItem` & Co.
@@ -86,7 +86,7 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 |---|---|
 | **Befund** | Tote Felder: `navBarStyle` (wird nur in einen Local geschrieben, niemand liest ihn), `iconOnlyNav`, `flipBottomNav`, `uiBlur`, `callScreenAvatarShapeId` (kein Konsument außerhalb von `forma-core`). `navBarStyle` und `avatarShapeId`/`callScreenAvatarShapeId` sind rohe `Int`s statt Enum/ID-Typ, `fontFamilyId` ein `String`; zugleich gibt es das Enum `FormaExpressiveAvatarShape` und `FormaFontFamilyIds`. `showCards`/`showDividers` sind `@Deprecated` und werden trotzdem durchgereicht (`FormaSurfaceStyle`, `LocalFormaSurfaceStyle`, `formaSurfaceStyle()`, `rememberFormaSurfaceStyle()`). `FormaConfig` ist ein Interface mit 25 Mitgliedern: jedes neue Feld bricht Implementierer. `FormaConfigSnapshot` hat einen 25-teiligen Konstruktor. Die Version steht an sechs Stellen (`gradle.properties`, `FormaVersion`, `sample/build.gradle`, vier Modul-Fallbacks). Der Provider liefert als Default `FormaPresets.Playful`, `FormaTheme()` ohne Config dagegen `FormaDefaults`. |
 | **Jetzt** | Sentinel `CUSTOM_PRIMARY_COLOR_UNSET` deprecatet (`de50c44`); Wertebereiche im Provider geprüft (`51601bb`); JSON vorwärtskompatibel (`0d8bc0c`). |
-| **Ziel** | Tote Felder entfernen oder implementieren. Typisierte Werte: `FormaAvatarShape` (Enum, serialisierbar mit stabilen IDs), `FormaFontFamily`, `FormaNavBarStyle`. `FormaConfig` als Datenklasse **oder** Interface mit Standardimplementierungen. Deprecated-Felder und `FormaSurfaceStyle`-Familie sowie beide `*Compat.kt`-Dateien entfernen. Version aus `gradle.properties` generieren (`BuildConfig`/Gradle-Task) statt dreifach zu pflegen. Provider-Default und Library-Default angleichen; `PROVIDER_VERSION` auf 2 erhöhen, falls das Schema bricht. |
+| **Ziel** | Tote Felder entfernen oder implementieren. Typisierte Werte: `FormaAvatarShape` (Enum, serialisierbar mit stabilen IDs), `FormaFontFamily`, `FormaNavBarStyle`. **Entschieden:** `FormaConfig` wird eine reine Datenklasse (heutiger Inhalt von `FormaConfigSnapshot`); das Interface und `FormaConfigSnapshot` als zweiter Typ entfallen. `FormaTheme`, `rememberSharedFormaConfig` und der Provider arbeiten nur noch damit; Host-Apps konvertieren ihre Preferences per Konstruktor/`copy`. Neue Felder erhalten Default-Werte im Konstruktor (kein Bruch bei Aufrufern mit benannten Argumenten). Deprecated-Felder und `FormaSurfaceStyle`-Familie sowie beide `*Compat.kt`-Dateien entfernen. Version aus `gradle.properties` generieren (`BuildConfig`/Gradle-Task) statt dreifach zu pflegen. Provider-Default und Library-Default angleichen; `PROVIDER_VERSION` auf 2 erhöhen, falls das Schema bricht. |
 
 ## 10. Primitive und durchsickernde Material-Typen
 
@@ -94,7 +94,7 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 |---|---|
 | **Befund** | Die Primitive-Regel fordert `FormaText`/`FormaIcon`/`FormaDesign`. In der öffentlichen API erscheinen dennoch M3-Typen: `CheckboxColors`, `FloatingActionButtonElevation`, `TopAppBarScrollBehavior`, `SheetState`, `PullToRefreshState`, `FabPosition`, `WindowInsets`. Es gibt `FormaText`/`FormaIcon`, aber keine Primitive für Slider, Progress-Spinner, Switch (nur `FormaSwitch`-Komponente), Button; M3 `Slider`, `CircularProgressIndicator`, `TextButton`, `Surface` werden in Komponenten direkt genutzt. `FormaDialogs.kt` nutzt `MaterialTheme(shapes = …)` direkt. |
 | **Jetzt** | Intern auf Primitive umstellen, wo möglich. |
-| **Ziel** | Öffentliche Signaturen verwenden Forma-Typen (`FormaCheckboxColors`, `FormaScrollBehavior`, …) oder dokumentieren M3-Typen bewusst als Teil der API. Ein vollständiger, kleiner Satz an Bridge-Primitiven. |
+| **Ziel** | **Entschieden:** Alle Material-Typen werden gekapselt. Öffentliche Signaturen verwenden Forma-Typen (`FormaCheckboxColors`, `FormaSheetState`, `FormaScrollBehavior`, `FormaPullToRefreshState`, `FormaFabElevation`, …), die intern auf M3 abgebildet werden. Ein vollständiger, kleiner Satz an Bridge-Primitiven. Das ist der größte Einzelposten der Bereinigung. |
 
 ## 11. Drag & Drop
 
@@ -118,21 +118,23 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 |---|---|
 | **Befund** | `forma-provider` deklariert `implementation project(':forma-theme')`, nutzt es aber nicht. `forma-core` ist `android-library`, obwohl „reines Kotlin“ gefordert wird (Plugin `kotlin-serialization` vorhanden); KDoc in `forma-core` verweist auf Theme-Symbole (`formaAvatarShape`, `FormaTheme`), die dort nicht auflösbar sind. `LocalScrollToTopBottomPadding`/`LocalShowFloatingNavBar` (Nav-Bar-Konzepte) liegen in `FormaScrollToTop.kt`. Die Namespaces der Module (`…forma.core`, `…forma.theme`) entsprechen nicht dem Paket (`net.meekorah.forma`). Mehrere Klassen kommen doppelt vor (`net.meekorah.forma.FormaSurfaceStyle` und Alias `…component.FormaSurfaceStyle`). |
 | **Jetzt** | Ungenutzte Abhängigkeit entfernen. |
-| **Ziel** | `forma-core` als reines Kotlin-JVM-Modul (`kotlin("jvm")`/KMP); Paketstruktur je Modul (`net.meekorah.forma.core`, `.theme`, `.components`, `.screens`, `.provider`) mit sauberer Trennung; alle Aliase entfernen. |
+| **Ziel** | **Entschieden:** `forma-core` bleibt Android-Library; `AGENTS.md` wird präzisiert („keine Compose-/Android-UI-Imports“ statt „reines Kotlin“), KDoc-Verweise auf Theme-Symbole werden entfernt. Paketstruktur je Modul (`net.meekorah.forma.core`, `.theme`, `.components`, `.screens`, `.provider`) mit sauberer Trennung; alle Aliase entfernen. |
 
 ---
 
 ## Umsetzungsreihenfolge für `2.0.0`
 
 1. **Vorarbeit (nicht inkompatibel, jederzeit):** Bugs, tote Parameter implementieren, `strings.xml`, Datei-Splits, Lizenz-Header, Version an einer Stelle (Punkt 9).
-2. **Entscheidungen klären** (siehe unten), bevor Code angefasst wird.
-3. **Ein Bruch-Release:** Punkte 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13 gemeinsam; Punkt 6 und 12 je nach Entscheidung.
+2. **Entscheidungen** (siehe unten) sind getroffen; Umsetzungsdetails vor Beginn festlegen.
+3. **Ein Bruch-Release:** Punkte 1–11 und 13 gemeinsam; Punkt 6 (neue Module `forma-contacts`, `forma-settings`) und Punkt 12 im selben Release.
 4. `CHANGELOG.md` mit Abschnitt „Migration“ je Punkt; `@Deprecated`-Alias nur dort, wo Umbenennung ohne Verhaltensänderung möglich ist (Styleguide §7).
 
-## Offene Entscheidungen
+## Entscheidungen (2026-12-29)
 
-- Bleibt Forma ein Design-System **mit** Fach-Bausteinen (Kontakte, Anrufe), oder werden diese ausgelagert (Punkt 6)?
-- Sollen Einstellungs-Widgets (Settings-UI) Teil der Library sein oder ins Sample wandern (Punkt 6)?
-- Werden M3-Typen bewusst Teil der öffentlichen API (Punkt 10) oder durch Forma-Typen gekapselt?
-- `FormaConfig` als Interface (offen für Host-Implementierungen) oder als reine Datenklasse (Punkt 9)?
-- Bleibt `forma-core` ein Android-Library-Modul oder wird es reines JVM/KMP (Punkt 13)?
+1. **Fach-Bausteine (Kontakte/Anrufe):** ausgelagert in neues Modul `forma-contacts` (Punkt 6).
+2. **Einstellungs-Widgets:** eigenes Modul `forma-settings` (Punkt 6).
+3. **Material-Typen in der öffentlichen API:** alle werden durch Forma-Typen gekapselt (Punkt 10).
+4. **`FormaConfig`:** reine Datenklasse, Interface entfällt (Punkt 9).
+5. **`forma-core`:** bleibt Android-Library, `AGENTS.md` wird präzisiert (Punkt 13).
+
+Offen sind damit nur noch Umsetzungsdetails (Namen der neuen Typen und Module, Reihenfolge innerhalb von `2.0.0`).
