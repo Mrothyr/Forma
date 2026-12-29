@@ -21,6 +21,8 @@ import androidx.compose.material.icons.outlined.Voicemail
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -312,6 +314,9 @@ fun FormaAvatar(
         else -> style.shape
     }
 
+    // A photo that fails to load falls back to icon/initials instead of leaving an empty tile.
+    var photoFailed by remember(photoUri) { mutableStateOf(false) }
+
     val colors = formaAvatarColors(name, style.colorful)
     val gradientBrush = if (style.gradient) {
         remember(name) { gradientAvatarBrush(name) }
@@ -354,7 +359,7 @@ fun FormaAvatar(
 
     BoxWithConstraints(modifier = rootModifier) {
         val effectiveIconSize = iconSize ?: run {
-            if (maxWidth != Dp.Unspecified && maxWidth > 56.dp) {
+            if (maxWidth != Dp.Infinity && maxWidth > 56.dp) {
                 (maxWidth * 0.48f).coerceAtLeast(FormaAvatarDefaults.IconSize)
             } else {
                 FormaAvatarDefaults.IconSize
@@ -368,12 +373,13 @@ fun FormaAvatar(
                 .clip(avatarShape),
             contentAlignment = Alignment.Center
         ) {
-            if (style.showPicture && !photoUri.isNullOrEmpty() && photoUri != "voicemail://icon") {
+            if (style.showPicture && !photoUri.isNullOrEmpty() && photoUri != "voicemail://icon" && !photoFailed) {
                 AsyncImage(
                     model = photoUri,
                     contentDescription = null,
                     modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop
+                    contentScale = ContentScale.Crop,
+                    onError = { photoFailed = true }
                 )
             } else if (icon != null) {
                 FormaIcon(
