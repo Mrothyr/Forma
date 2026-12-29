@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import net.meekorah.forma.FormaDesign
 import androidx.compose.ui.res.stringResource
 import net.meekorah.forma.components.R
+import androidx.compose.material3.minimumInteractiveComponentSize
 
 /**
  * Top app bar with a rounded back button, bold title, and optional trailing actions.
@@ -92,7 +93,9 @@ fun FormaTopAppBar(
                     shape = RoundedCornerShape(14.dp),
                     color = FormaDesign.colorScheme.surfaceContainerHigh,
                     contentColor = FormaDesign.colorScheme.onSurface,
-                    modifier = Modifier.padding(start = 12.dp)
+                    modifier = Modifier
+                        .padding(start = 12.dp)
+                        .minimumInteractiveComponentSize()
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
@@ -136,7 +139,9 @@ fun FormaTopBarIconButton(
         shape = RoundedCornerShape(14.dp),
         color = containerColor,
         contentColor = tint,
-        modifier = modifier.padding(end = 8.dp)
+        modifier = modifier
+            .padding(end = 8.dp)
+            .minimumInteractiveComponentSize()
     ) {
         Box(
             contentAlignment = Alignment.Center,

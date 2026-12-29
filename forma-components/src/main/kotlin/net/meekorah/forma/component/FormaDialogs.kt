@@ -107,6 +107,7 @@ import net.meekorah.forma.components.R
 import net.meekorah.forma.FormaSpacing
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.heightIn
 
 /** Composition local providing an animated-dismiss callback. `null` outside a dialog. */
 val LocalFormaDialogDismiss = compositionLocalOf<((() -> Unit) -> Unit)?> { null }
@@ -585,7 +586,7 @@ private fun FormaDialogActionButton(
         Button(
             onClick = handleClick,
             shape = buttonShape,
-            modifier = modifier.height(FormaSpacing.dialogActionHeight()),
+            modifier = modifier.heightIn(min = FormaSpacing.dialogActionHeight()),
             enabled = action.enabled,
             colors = if (action.destructive) {
                 ButtonDefaults.buttonColors(
@@ -613,7 +614,7 @@ private fun FormaDialogActionButton(
         FilledTonalButton(
             onClick = handleClick,
             shape = buttonShape,
-            modifier = modifier.height(FormaSpacing.dialogActionHeight()),
+            modifier = modifier.heightIn(min = FormaSpacing.dialogActionHeight()),
             enabled = action.enabled,
             colors = ButtonDefaults.filledTonalButtonColors(
                 containerColor = FormaDesign.colorScheme.surfaceContainerHighest,

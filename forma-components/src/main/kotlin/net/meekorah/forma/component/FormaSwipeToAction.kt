@@ -46,6 +46,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 
 /** Describes one side of a swipe-to-action gesture (icon, colors, enabled state). */
 data class FormaSwipeAction(
@@ -134,10 +137,21 @@ fun FormaSwipeToActionBox(
         derivedStateOf { abs(offsetX) >= thresholdPx }
     }
 
+    // Swiping is not possible with TalkBack: offer the same actions as accessibility actions.
+    val accessibilityActions = listOfNotNull(
+        swipeRightAction?.takeIf { hasRight }?.let { action ->
+            CustomAccessibilityAction(action.contentDescription) { currentOnSwipeRight(); true }
+        },
+        swipeLeftAction?.takeIf { hasLeft }?.let { action ->
+            CustomAccessibilityAction(action.contentDescription) { currentOnSwipeLeft(); true }
+        }
+    )
+
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(outerShape)
+            .semantics { customActions = accessibilityActions }
     ) {
         if (isSwipingRight && swipeRightAction != null) {
             SwipeActionBackground(swipeRightAction, Alignment.CenterStart, isArmed, { offsetX }, thresholdPx)

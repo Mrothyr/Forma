@@ -18,6 +18,9 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 
 /** Direction in which an item was swiped away. */
 enum class FormaSwipeDirection {
@@ -63,9 +66,25 @@ fun FormaSwipeToDismissBox(
         }
     )
 
+    // Swiping is not possible with TalkBack: offer the same actions as accessibility actions.
+    val accessibilityActions = listOfNotNull(
+        startToEndAction?.takeIf { enabled }?.let { action ->
+            CustomAccessibilityAction(action.contentDescription) {
+                currentOnDismiss(FormaSwipeDirection.StartToEnd)
+                true
+            }
+        },
+        endToStartAction?.takeIf { enabled }?.let { action ->
+            CustomAccessibilityAction(action.contentDescription) {
+                currentOnDismiss(FormaSwipeDirection.EndToStart)
+                true
+            }
+        }
+    )
+
     SwipeToDismissBox(
         state = state,
-        modifier = modifier,
+        modifier = modifier.semantics { customActions = accessibilityActions },
         enableDismissFromStartToEnd = enabled && startToEndAction != null,
         enableDismissFromEndToStart = enabled && endToStartAction != null,
         backgroundContent = {

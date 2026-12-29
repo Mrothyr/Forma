@@ -31,6 +31,7 @@ import net.meekorah.forma.LocalCardRoundness
 import net.meekorah.forma.motion.FormaMotion
 import net.meekorah.forma.shape.formaCornerDp
 import net.meekorah.forma.FormaSpacing
+import androidx.compose.foundation.layout.heightIn
 
 // ---------------------------------------------------------------------------
 // FormaResetButton
@@ -53,7 +54,7 @@ fun FormaResetButton(
         enabled = enabled,
         modifier = modifier
             .fillMaxWidth()
-            .height(52.dp),
+            .heightIn(min = 52.dp),
         shape = shape,
         colors = ButtonDefaults.filledTonalButtonColors(
             containerColor = FormaDesign.colorScheme.surfaceContainerHighest,

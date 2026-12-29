@@ -369,8 +369,7 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
   measured and not fixed.
 - **`samsungOneFontFamily`:** the check against `Typeface.DEFAULT` compares by reference; whether it works
   on real devices is unverified.
-- **Accessibility:** a formal audit is still open (Phase 4). Known spots: fixed button heights clip text at large
-  font scales, icon-only buttons without `contentDescription` give no warning, some touch targets below 48 dp.
+- **Accessibility:** a formal audit is still open (Phase 4). Fixed: minimum instead of fixed heights for dialog and reset buttons, TalkBack actions for swipe, slider semantics, 48 dp targets of the top bar buttons. Known spots: icon-only buttons without `contentDescription` give no warning, the alphabet sidebar (18 dp rows) and the dialog close button (34 dp) stay below 48 dp, `FormaExpressiveButton` tiles keep a fixed height.
 - **Tests:** no tests yet for `FormaThemeProvider`/`FormaThemeClient`, the drag-and-drop states and the dialogs'
   dismiss behavior; no screenshot tests for call colors, `FormaSwipeToActionBox`, `FormaWavySlider` and the
   settings widgets.
