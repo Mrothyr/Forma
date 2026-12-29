@@ -115,6 +115,23 @@ design system to app framework at this boundary.
 | **Flow customization** | Slot-based API: host app injects custom sections into pre-built flows without forking |
 | **UI definition layer** | Describe a UI once as a structure (app → screen → row → column → field) and drive it at runtime with state and events only; see the draft below |
 
+#### Principle: structure and logic do not mix
+
+The UI of an app is a predefined **structure**; the app's **logic** talks to it only through separate, typed
+data (outputs it provides, inputs it receives). Logic never creates or arranges UI elements, and the structure
+never fetches data or decides what currently applies. Example of the forbidden mixed form: "add a Forma text
+output here because I need it right now and print the fitting text".
+
+- **Outputs are semantic values, not display strings** (`Error.Network`, `count = 3`, `Status.Loaded`). The
+  structure decides how a value is shown (text, icon, color, plural, language).
+- **Enforced technically, not by convention:** the app side sees the definition and the input/output types, not
+  the individual building blocks (an app cannot import what is not visible; compare
+  `scripts/check-app-material-imports.sh` one level higher); the set of elements is closed, new requirements
+  extend the definition and are not inlined in logic.
+- **Status:** in the current code (1.x) apps may still compose the components directly; that is allowed and not
+  checked. **For 2.0 the rule is hard and without exceptions:** no escape hatch to plain Compose in the UI layer.
+  A special case needs a new element in the definition.
+
 #### Draft: UI definition layer (`forma-ui`)
 
 Today the structure of a screen lives in the app's Compose code, mixed with its data. Forma provides the
@@ -131,8 +148,8 @@ Data flows one way (`UI = f(state)`, events go up); the sample app's `ThemeEvent
 (`FormaField<String>`, `FormaList<Contact>`); one-time effects (navigation, dialogs) use a separate channel.
 
 Open design points: what stays local (cursor, scroll position, swipe) versus what becomes an event; list
-changes as diffs with stable keys; validation and errors belong to the state; escape hatches to plain Compose
-for special cases (swipe, reorder, custom layouts). The first form is a typed Kotlin builder; a serialized
+changes as diffs with stable keys; validation and errors belong to the state. Special cases (swipe, reorder,
+custom layouts) get their own element in the definition; there is deliberately no escape hatch (see principle). The first form is a typed Kotlin builder; a serialized
 description (JSON, shareable between apps and via the provider) stays possible.
 
 **Compatibility:** a new module on top of the existing components changes no existing signature, so it is a
