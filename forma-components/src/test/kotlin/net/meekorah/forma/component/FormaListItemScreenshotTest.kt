@@ -7,7 +7,6 @@ package net.meekorah.forma.component
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material3.Switch
 import net.meekorah.forma.FormaDensity
 import net.meekorah.forma.FormaFrameStyle
 import org.junit.Test

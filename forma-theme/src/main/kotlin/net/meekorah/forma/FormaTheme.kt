@@ -19,7 +19,6 @@ import net.meekorah.forma.color.FormaLightColorScheme
 import net.meekorah.forma.color.formaCallColors
 import net.meekorah.forma.color.formaColorSchemeFromSeed
 import net.meekorah.forma.color.toAmoledColorScheme
-import net.meekorah.forma.shape.FormaShapeDefaults
 import net.meekorah.forma.shape.formaAvatarShape
 import net.meekorah.forma.shape.formaShapes
 import net.meekorah.forma.typography.formaFontFamilyFromId

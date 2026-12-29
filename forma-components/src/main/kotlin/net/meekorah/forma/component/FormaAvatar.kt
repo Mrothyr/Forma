@@ -43,7 +43,6 @@ import androidx.graphics.shapes.RoundedPolygon
 import coil.compose.AsyncImage
 import net.meekorah.forma.FormaAvatarStyle
 import net.meekorah.forma.FormaDesign
-import net.meekorah.forma.FormaSurfaceStyle
 import net.meekorah.forma.LocalFormaAvatarStyle
 import net.meekorah.forma.motion.FormaMotion
 import net.meekorah.forma.shape.FormaMaterialShapes

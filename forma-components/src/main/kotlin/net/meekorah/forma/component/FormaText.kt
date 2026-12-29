@@ -4,7 +4,6 @@
  */
 package net.meekorah.forma.component
 
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
