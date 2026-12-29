@@ -209,6 +209,12 @@ fun FormaGroupedCardContainer(
 class FormaGroupScope {
     internal val items = mutableListOf<Pair<Any?, @Composable () -> Unit>>()
 
+    /**
+     * Adds one entry to the group. Each entry gets its own frame, position-aware corners and divider.
+     *
+     * @param key Optional stable key for the entry; defaults to its index.
+     * @param content Composable content of the entry.
+     */
     fun item(key: Any? = null, content: @Composable () -> Unit) {
         items.add(key to content)
     }
@@ -221,6 +227,15 @@ class FormaGroupScope {
 /**
  * Grouped container that wraps items in a [FormaFrame]-based visual treatment
  * (card, outlined, divider, or none). Items are collected via [FormaGroupScope.item].
+ *
+ * Only content added with [FormaGroupScope.item] is framed. Composables called directly in
+ * [content] are emitted unframed into the caller:
+ * ```
+ * FormaExpressiveGroup {
+ *     item { FormaListItem(headline = "A") }
+ *     item { FormaListItem(headline = "B") }
+ * }
+ * ```
  */
 @Composable
 fun FormaExpressiveGroup(
