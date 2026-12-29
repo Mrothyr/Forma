@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- `FormaTooltip`: Textlabel bei langem Drücken oder Hover für Icon-only-Elemente.
 - `FormaTimePickerDialog`: Uhrzeit-Auswahl mit String-API (`HH:mm`), Gegenstück zu `FormaDatePickerDialog`.
 - `FormaTabRow` und `FormaTab`: Tab-Leiste in Forma-Farben; Forma Settings nutzt sie.
 - `FormaSnackbarHost`, `FormaSnackbarHostState` und `rememberFormaSnackbarHostState()` (mit `FormaSnackbarDuration`/`FormaSnackbarResult`); `FormaScaffold` hat einen `snackbarHost`-Slot.

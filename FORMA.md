@@ -239,6 +239,7 @@ FormaTheme(config = config) { /* ... */ }
 | `FormaTextField` | Text field respecting input style (filled/outlined), `embedded` variant |
 | `FormaActionButton` | Four emphasis styles (Filled/Tonal/Outlined/Text), destructive and loading variants, overlay-aware |
 | `FormaTonalIconButton`, `FormaIconButton`, `FormaTopBarIconButton` | Icon buttons |
+| `FormaTooltip` | Text label on long press / hover for icon-only controls |
 | `FormaExpressiveButton`, `FormaResetButton` | Rounded icon-tile button with press morph; reset button |
 | `FormaCheckbox`, `FormaSwitch` | Checkbox and switch |
 | `FormaFilterChip`, `FormaToggleButton`, `FormaSegmentedOptionRow`, `FormaOptionRow` | Option controls |

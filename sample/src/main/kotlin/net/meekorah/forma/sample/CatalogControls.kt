@@ -49,6 +49,7 @@ import net.meekorah.forma.component.FormaTextField
 import net.meekorah.forma.component.FormaTextFieldListItem
 import net.meekorah.forma.component.FormaToggleButton
 import net.meekorah.forma.component.FormaTonalIconButton
+import net.meekorah.forma.component.FormaTooltip
 import net.meekorah.forma.component.FormaWavySlider
 
 private const val LoadingDemoMillis = 1500L
@@ -122,7 +123,9 @@ internal fun IconButtonsSection() {
     FormaExpressiveGroup {
         item {
             GroupRow {
-                FormaIconButton(onClick = {}, icon = Icons.Outlined.Settings, contentDescription = stringResource(R.string.cd_settings))
+                FormaTooltip(text = stringResource(R.string.tooltip_settings)) {
+                    FormaIconButton(onClick = {}, icon = Icons.Outlined.Settings, contentDescription = stringResource(R.string.cd_settings))
+                }
                 FormaIconButton(onClick = {}, icon = Icons.Outlined.Notifications, contentDescription = stringResource(R.string.cd_notifications))
                 FormaTonalIconButton(onClick = {}, icon = Icons.Outlined.Favorite, contentDescription = stringResource(R.string.cd_favorite))
                 FormaTonalIconButton(onClick = {}, icon = Icons.Outlined.Share, contentDescription = stringResource(R.string.btn_share), enabled = false)

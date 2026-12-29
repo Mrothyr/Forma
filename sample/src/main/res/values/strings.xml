@@ -199,4 +199,5 @@
     <string name="snackbar_result_action">Undo pressed</string>
     <string name="snackbar_result_dismissed">Dismissed</string>
     <string name="picker_time">Pick time</string>
+    <string name="tooltip_settings">Long-press shows this tooltip</string>
 </resources>
