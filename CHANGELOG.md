@@ -20,6 +20,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `FormaListItem` verwendet `onSurface` als Textfarbe, wenn keine umgebende Surface eine Inhaltsfarbe setzt; im Dark-Modus war der Text zuvor schwarz auf dunkler Karte.
 - Drag-and-Drop-Zustände (`rememberGridDragDropState`, `rememberRowDragDropState`, `rememberColumnDragDropState`) verwenden stets den aktuellen `onMove`; Treffertests am Elementrand sind nicht mehr doppelt belegt.
 - `FormaSwipeToActionBox` ruft stets die aktuellen `onSwipeLeft`/`onSwipeRight` auf, und ein laufendes Zurückschnappen kollidiert nicht mehr mit einer neuen Wischgeste.
 - `FormaWavySlider` animiert die Welle nur noch, solange sie sichtbar ist (kein Dauer-Redraw im Leerlauf), und ruft stets den aktuellen `onValueChange` auf.

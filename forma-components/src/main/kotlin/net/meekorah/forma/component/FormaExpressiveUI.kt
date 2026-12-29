@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.FormaSurfaceStyle
 import net.meekorah.forma.LocalCardRoundness
+import net.meekorah.forma.LocalFormaOverlayMode
 import net.meekorah.forma.LocalFormaSurfaceStyle
 import net.meekorah.forma.motion.FormaMotion
 import net.meekorah.forma.shape.FormaMaterialShapes
@@ -752,10 +753,12 @@ fun FormaListItem(
 
     Surface(
         color = effectiveContainer,
-        contentColor = if (selected) {
-            FormaDesign.colorScheme.onSecondaryContainer
-        } else {
-            LocalContentColor.current
+        contentColor = when {
+            selected -> FormaDesign.colorScheme.onSecondaryContainer
+            // Overlay content color is set by the overlay; elsewhere an ancestor Surface may be missing,
+            // and the Material default (black) would be unreadable on dark containers.
+            LocalFormaOverlayMode.current -> LocalContentColor.current
+            else -> FormaDesign.colorScheme.onSurface
         },
         shape = itemShape,
         shadowElevation = surfaceElevation,
