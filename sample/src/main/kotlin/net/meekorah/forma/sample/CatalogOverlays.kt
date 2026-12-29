@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -49,6 +50,8 @@ import net.meekorah.forma.component.FormaIcon
 import net.meekorah.forma.component.FormaImmersiveOverlay
 import net.meekorah.forma.component.FormaNavigationBar
 import net.meekorah.forma.component.FormaNavigationBarItem
+import net.meekorah.forma.component.FormaNavigationRail
+import net.meekorah.forma.component.FormaNavigationRailItem
 import net.meekorah.forma.component.FormaNumberPickerDialog
 import net.meekorah.forma.component.FormaSelectionDialog
 import net.meekorah.forma.component.FormaSnackbarHost
@@ -59,6 +62,7 @@ import net.meekorah.forma.component.rememberFormaSnackbarHostState
 import kotlinx.coroutines.launch
 import net.meekorah.forma.component.FormaTonalIconButton
 
+private val RailHeight = 220.dp
 private const val InitialDate = "2026-12-29"
 private const val InitialTime = "08:30"
 
@@ -229,6 +233,17 @@ internal fun NavigationSection() {
     FormaNavigationBar {
         items.forEachIndexed { index, (label, icon) ->
             FormaNavigationBarItem(
+                selected = selected == index,
+                onClick = { selected = index },
+                icon = { FormaIcon(imageVector = icon, contentDescription = null) },
+                label = { FormaText(text = label) }
+            )
+        }
+    }
+    Spacer(Modifier.height(8.dp))
+    FormaNavigationRail(modifier = Modifier.height(RailHeight)) {
+        items.forEachIndexed { index, (label, icon) ->
+            FormaNavigationRailItem(
                 selected = selected == index,
                 onClick = { selected = index },
                 icon = { FormaIcon(imageVector = icon, contentDescription = null) },

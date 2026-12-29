@@ -254,6 +254,7 @@ FormaTheme(config = config) { /* ... */ }
 | `FormaDatePickerDialog`, `FormaTimePickerDialog`, `FormaNumberPickerDialog` | Date and time picker (string API) and phone-number picker |
 | `FormaDropdownMenu`, `FormaDropdownMenuItem` | Dropdown menu |
 | `FormaNavigationBar`, `FormaNavigationBarItem` | Bottom navigation bar |
+| `FormaNavigationRail`, `FormaNavigationRailItem` | Vertical navigation for wide layouts |
 | `FormaTabRow`, `FormaTab` | Tab row with primary indicator |
 | `FormaTopAppBar`, `FormaMenuTopAppBar` | Top app bar with custom title; variant with back button and title text |
 | `FormaFloatingActionButton` | FAB; `blurEnabled` is a translucent container, not a backdrop blur |
