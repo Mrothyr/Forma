@@ -7,6 +7,7 @@ package net.meekorah.forma.component
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -31,7 +32,11 @@ fun FormaImmersiveOverlay(
     backgroundColor: Color = Color.Black,
     content: @Composable BoxScope.() -> Unit
 ) {
-    CompositionLocalProvider(LocalFormaOverlayMode provides true) {
+    // Text and icons default to white, as the buttons do in overlay mode; without it they would be dark on dark.
+    CompositionLocalProvider(
+        LocalFormaOverlayMode provides true,
+        LocalContentColor provides Color.White
+    ) {
         Box(
             modifier = modifier.background(backgroundColor),
             content = content

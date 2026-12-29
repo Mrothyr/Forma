@@ -50,6 +50,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `FormaImmersiveOverlay` setzt die Inhaltsfarbe jetzt auf Weiß: Text und Icons ohne eigene Farbe waren auf dem schwarzen Hintergrund kaum lesbar, obwohl die Doku „helle Schrift auf dunklem Grund“ zusagte.
 - Performance (Code-Review, nicht gemessen): `FormaAvatar` nutzt keine `BoxWithConstraints` mehr (kein SubcomposeLayout pro Listenzeile; Optik unverändert), `FormaWavySlider` legt den Wellenpfad nicht mehr pro Frame neu an, `FormaSelectionRow` erzeugt die Morph-Form nicht mehr bei jeder Recomposition, und die Auswahlzeilen `FormaAvatarShapeSelectorRow`/`FormaVisualOptionSelectorRow` setzen `key`s.
 - `FormaWavySlider`: Der Griff wird an beiden Enden nicht mehr zur Hälfte abgeschnitten.
 - Barrierefreiheit: Die Aktions-Buttons der Dialoge und `FormaResetButton` haben nur noch eine Mindest- statt einer festen Höhe (Text wird bei großer Schrift nicht mehr abgeschnitten). `FormaSwipeToActionBox` und `FormaSwipeToDismissBox` bieten ihre Wisch-Aktionen zusätzlich als TalkBack-Aktionen an. `FormaWavySlider` meldet Wert und Bereich und nimmt Fortschritt von Barrierefreiheitsdiensten an. `FormaTopBarIconButton` und der Zurück-Button der Top-Bar haben ein Touch-Ziel von mindestens 48 dp (die Leiste wird dadurch um etwa 4 dp luftiger).
