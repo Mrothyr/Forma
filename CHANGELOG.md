@@ -14,6 +14,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Changed
 
+- Forma Settings: Der Theme-Tab nutzt Forma-Komponenten statt Material-Bausteinen, alle Texte kommen aus String-Ressourcen (Englisch und Deutsch), Paletten, Modi und Stile werden übersetzt angezeigt, und die aktuell gewählte Palette ist im Auswahldialog markiert. App-Name und Tabs sind lokalisiert („Forma Einstellungen“).
 - `forma-provider` hängt nicht mehr von `forma-theme` ab (die Abhängigkeit war ungenutzt); das Modul benötigt nur `forma-core`.
 - `RowDragDropState` und `ColumnDragDropState` teilen sich eine interne Implementierung. Dadurch meldet `RowDragDropState.scrollChannel` jetzt – wie `ColumnDragDropState` – das Überscrollen am Rand (bisher blieb der Channel leer).
 - `FormaSliderListItem` zeigt ohne `valueLabel` bei Wertebereichen mit Spanne ≤ 1 (z. B. 0..1) zwei Nachkommastellen statt nur 0 oder 1.

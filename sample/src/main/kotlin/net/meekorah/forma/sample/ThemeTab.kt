@@ -16,23 +16,24 @@ import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.ColorLens
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.RoundedCorner
 import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import net.meekorah.forma.FormaColorMode
 import net.meekorah.forma.FormaConfigSnapshot
 import net.meekorah.forma.FormaDensity
+import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.FormaElevationStyle
 import net.meekorah.forma.FormaFrameStyle
 import net.meekorah.forma.FormaPaletteStyle
@@ -42,12 +43,18 @@ import net.meekorah.forma.component.FormaDialog
 import net.meekorah.forma.component.FormaDialogAction
 import net.meekorah.forma.component.FormaExpressiveGroup
 import net.meekorah.forma.component.FormaListItem
+import net.meekorah.forma.component.FormaOptionRow
 import net.meekorah.forma.component.FormaSectionHeader
 import net.meekorah.forma.component.FormaSegmentedOptionRow
 import net.meekorah.forma.component.FormaSelectionDialog
 import net.meekorah.forma.component.FormaSliderListItem
 import net.meekorah.forma.component.FormaSwitchListItem
+import net.meekorah.forma.component.FormaText
+import net.meekorah.forma.component.FormaTextField
 import net.meekorah.forma.toJson
+
+private const val MinCardRoundness = 5
+private const val MaxCardRoundness = 32
 
 @Composable
 fun ThemeTab(
@@ -62,32 +69,26 @@ fun ThemeTab(
     ) {
         item { Spacer(Modifier.height(8.dp)) }
 
-        // ── Presets ──────────────────────────────────────────────────
-        item { FormaSectionHeader(title = "Presets", icon = Icons.Outlined.Palette) }
+        item { FormaSectionHeader(title = stringResource(R.string.section_presets), icon = Icons.Outlined.Palette) }
         item { PresetPicker(state, onEvent) }
 
-        // ── Color ────────────────────────────────────────────────────
-        item { FormaSectionHeader(title = "Color", icon = Icons.Outlined.ColorLens) }
+        item { FormaSectionHeader(title = stringResource(R.string.section_color), icon = Icons.Outlined.ColorLens) }
         item { ColorControls(state, onEvent) }
 
-        // ── Layout ───────────────────────────────────────────────────
-        item { FormaSectionHeader(title = "Layout", icon = Icons.Outlined.GridView) }
+        item { FormaSectionHeader(title = stringResource(R.string.section_layout), icon = Icons.Outlined.GridView) }
         item { LayoutControls(state, onEvent) }
 
-        // ── Avatar ───────────────────────────────────────────────────
-        item { FormaSectionHeader(title = "Avatars", icon = Icons.Outlined.Tune) }
+        item { FormaSectionHeader(title = stringResource(R.string.section_avatars), icon = Icons.Outlined.Tune) }
         item { AvatarControls(state, onEvent) }
 
-        // ── JSON ─────────────────────────────────────────────────────
-        item { FormaSectionHeader(title = "JSON", icon = Icons.Outlined.Code) }
+        item { FormaSectionHeader(title = stringResource(R.string.section_json), icon = Icons.Outlined.Code) }
         item { JsonSection(state, onEvent) }
 
-        // ── Version ──────────────────────────────────────────────────
         item {
-            Text(
-                text = "Forma ${FormaVersion.NAME}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            FormaText(
+                text = stringResource(R.string.forma_version, FormaVersion.NAME),
+                style = FormaDesign.typography.labelSmall,
+                color = FormaDesign.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 16.dp)
             )
         }
@@ -104,16 +105,14 @@ private fun PresetPicker(
     val presetEntries = FormaPresets.all.entries.toList()
     // -1 when the config was tweaked and matches no preset: nothing is highlighted.
     val currentIndex = presetEntries.indexOfFirst { it.value == state }
-    val options = presetEntries.mapIndexed { index, entry -> entry.key to index }
+    val options = presetEntries.mapIndexed { index, entry -> presetLabel(entry.key) to index }
 
     FormaExpressiveGroup {
         item {
             FormaSegmentedOptionRow(
                 options = options,
                 selectedValue = currentIndex,
-                onValueChange = { index ->
-                    onEvent(ThemeEvent.SelectPreset(presetEntries[index].key))
-                },
+                onValueChange = { index -> onEvent(ThemeEvent.SelectPreset(presetEntries[index].key)) },
                 modifier = Modifier.padding(16.dp)
             )
         }
@@ -126,39 +125,40 @@ private fun ColorControls(
     onEvent: (ThemeEvent) -> Unit
 ) {
     var showPaletteDialog by remember { mutableStateOf(false) }
+    val paletteLabels = FormaPaletteStyle.entries.associateWith { it.label() }
+    val colorModeOptions = FormaColorMode.entries.mapIndexed { index, mode -> mode.label() to index }
 
     FormaExpressiveGroup {
         item {
             FormaListItem(
-                headline = "Palette Style",
-                supporting = state.paletteStyle.name,
+                headline = stringResource(R.string.palette_style),
+                supporting = state.paletteStyle.label(),
                 leadingIcon = Icons.Outlined.Palette,
                 onClick = { showPaletteDialog = true }
             )
         }
-        val colorModeOptions = FormaColorMode.entries.mapIndexed { index, mode -> mode.name to index }
         item {
-            FormaSegmentedOptionRow(
+            FormaOptionRow(
+                headline = stringResource(R.string.color_mode),
                 options = colorModeOptions,
                 selectedValue = state.colorMode.ordinal,
-                onValueChange = { index ->
-                    onEvent(ThemeEvent.SetColorMode(FormaColorMode.entries[index]))
-                },
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                onValueChange = { index -> onEvent(ThemeEvent.SetColorMode(FormaColorMode.entries[index])) },
+                leadingIcon = Icons.Outlined.DarkMode
             )
         }
         item {
             FormaSwitchListItem(
-                headline = "Dynamic Color",
-                supporting = "Use wallpaper-based colors",
+                headline = stringResource(R.string.dynamic_color),
+                supporting = stringResource(R.string.dynamic_color_summary),
+                leadingIcon = Icons.Outlined.ColorLens,
                 checked = state.useDynamicColor,
                 onCheckedChange = { onEvent(ThemeEvent.SetDynamicColor(it)) }
             )
         }
         item {
             FormaSwitchListItem(
-                headline = "AMOLED Mode",
-                supporting = "Pure black background in dark theme",
+                headline = stringResource(R.string.amoled_mode),
+                supporting = stringResource(R.string.amoled_mode_summary),
                 leadingIcon = Icons.Outlined.DarkMode,
                 checked = state.amoledMode,
                 onCheckedChange = { onEvent(ThemeEvent.SetAmoledMode(it)) }
@@ -169,13 +169,11 @@ private fun ColorControls(
     if (showPaletteDialog) {
         FormaSelectionDialog(
             onDismissRequest = { showPaletteDialog = false },
-            title = "Palette Style",
+            title = stringResource(R.string.palette_style),
             items = FormaPaletteStyle.entries.toList(),
-            itemLabel = { it.name },
-            onItemSelected = {
-                onEvent(ThemeEvent.SetPaletteStyle(it))
-                showPaletteDialog = false
-            }
+            itemLabel = { paletteLabels.getValue(it) },
+            isSelected = { it == state.paletteStyle },
+            onItemSelected = { onEvent(ThemeEvent.SetPaletteStyle(it)) }
         )
     }
 }
@@ -185,58 +183,47 @@ private fun LayoutControls(
     state: FormaConfigSnapshot,
     onEvent: (ThemeEvent) -> Unit
 ) {
+    val densityOptions = FormaDensity.entries.mapIndexed { index, density -> density.label() to index }
+    val frameOptions = FormaFrameStyle.entries.mapIndexed { index, frame -> frame.label() to index }
+    val elevationOptions = FormaElevationStyle.entries.mapIndexed { index, style -> style.label() to index }
+
     FormaExpressiveGroup {
-        val densityOptions = FormaDensity.entries.mapIndexed { index, d -> d.name to index }
         item {
-            FormaSectionHeader(title = "Density", icon = Icons.Outlined.Straighten)
-        }
-        item {
-            FormaSegmentedOptionRow(
+            FormaOptionRow(
+                headline = stringResource(R.string.density),
                 options = densityOptions,
                 selectedValue = state.density.ordinal,
-                onValueChange = { index ->
-                    onEvent(ThemeEvent.SetDensity(FormaDensity.entries[index]))
-                },
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                onValueChange = { index -> onEvent(ThemeEvent.SetDensity(FormaDensity.entries[index])) },
+                leadingIcon = Icons.Outlined.Straighten
             )
         }
-        val frameOptions = FormaFrameStyle.entries.mapIndexed { index, f -> f.name to index }
         item {
-            FormaSectionHeader(title = "Frame Style")
-        }
-        item {
-            FormaSegmentedOptionRow(
+            FormaOptionRow(
+                headline = stringResource(R.string.frame_style),
                 options = frameOptions,
                 selectedValue = state.groupFrameStyle.ordinal,
-                onValueChange = { index ->
-                    onEvent(ThemeEvent.SetFrameStyle(FormaFrameStyle.entries[index]))
-                },
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                onValueChange = { index -> onEvent(ThemeEvent.SetFrameStyle(FormaFrameStyle.entries[index])) },
+                leadingIcon = Icons.Outlined.GridView
             )
         }
-        val elevationOptions = FormaElevationStyle.entries.mapIndexed { index, e -> e.name to index }
         item {
-            FormaSectionHeader(title = "Elevation")
-        }
-        item {
-            FormaSegmentedOptionRow(
+            FormaOptionRow(
+                headline = stringResource(R.string.elevation),
                 options = elevationOptions,
                 selectedValue = state.elevationStyle.ordinal,
-                onValueChange = { index ->
-                    onEvent(ThemeEvent.SetElevationStyle(FormaElevationStyle.entries[index]))
-                },
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                onValueChange = { index -> onEvent(ThemeEvent.SetElevationStyle(FormaElevationStyle.entries[index])) },
+                leadingIcon = Icons.Outlined.Layers
             )
         }
         item {
             FormaSliderListItem(
-                headline = "Card Roundness",
+                headline = stringResource(R.string.card_roundness),
                 value = state.cardRoundness.toFloat(),
-                onValueChange = { onEvent(ThemeEvent.SetCardRoundness(it.toInt())) },
+                onValueChange = { onEvent(ThemeEvent.SetCardRoundness(it.roundToInt())) },
                 leadingIcon = Icons.Outlined.RoundedCorner,
-                valueRange = 5f..32f,
-                steps = 26,
-                valueLabel = "${state.cardRoundness} dp"
+                valueRange = MinCardRoundness.toFloat()..MaxCardRoundness.toFloat(),
+                steps = MaxCardRoundness - MinCardRoundness - 1,
+                valueLabel = stringResource(R.string.dp_value, state.cardRoundness)
             )
         }
     }
@@ -250,16 +237,16 @@ private fun AvatarControls(
     FormaExpressiveGroup {
         item {
             FormaSwitchListItem(
-                headline = "Colorful Avatars",
-                supporting = "Use palette-derived avatar backgrounds",
+                headline = stringResource(R.string.colorful_avatars),
+                supporting = stringResource(R.string.colorful_avatars_summary),
                 checked = state.colorfulAvatars,
                 onCheckedChange = { onEvent(ThemeEvent.SetColorfulAvatars(it)) }
             )
         }
         item {
             FormaSwitchListItem(
-                headline = "Gradient Avatars",
-                supporting = "Apply gradient effect (requires colorful)",
+                headline = stringResource(R.string.gradient_avatars),
+                supporting = stringResource(R.string.gradient_avatars_summary),
                 checked = state.gradientAvatars,
                 onCheckedChange = { onEvent(ThemeEvent.SetGradientAvatars(it)) },
                 enabled = state.colorfulAvatars
@@ -281,16 +268,16 @@ private fun JsonSection(
     FormaExpressiveGroup {
         item {
             FormaListItem(
-                headline = "Export JSON",
-                supporting = "View current config as JSON",
+                headline = stringResource(R.string.export_json),
+                supporting = stringResource(R.string.export_json_summary),
                 leadingIcon = Icons.Outlined.Code,
                 onClick = { showExportDialog = true }
             )
         }
         item {
             FormaListItem(
-                headline = "Import JSON",
-                supporting = "Load config from JSON",
+                headline = stringResource(R.string.import_json),
+                supporting = stringResource(R.string.import_json_summary),
                 leadingIcon = Icons.Outlined.Code,
                 onClick = {
                     importText = ""
@@ -304,26 +291,27 @@ private fun JsonSection(
     if (showExportDialog) {
         FormaDialog(
             onDismissRequest = { showExportDialog = false },
-            title = "Config JSON",
+            title = stringResource(R.string.config_json_title),
             confirmAction = FormaDialogAction(
-                label = "Close",
-                onClick = { showExportDialog = false }
+                label = stringResource(R.string.action_close),
+                onClick = {}
             )
         ) {
-            Text(
+            FormaText(
                 text = state.toJson(),
-                style = MaterialTheme.typography.bodySmall,
+                style = FormaDesign.typography.bodySmall,
                 modifier = Modifier.fillMaxWidth()
             )
         }
     }
 
     if (showImportDialog) {
+        val invalidJson = stringResource(R.string.invalid_json)
         FormaDialog(
             onDismissRequest = { showImportDialog = false },
-            title = "Import JSON",
+            title = stringResource(R.string.import_json),
             confirmAction = FormaDialogAction(
-                label = "Apply",
+                label = stringResource(R.string.action_apply),
                 dismissOnClick = false,
                 onClick = {
                     try {
@@ -331,25 +319,24 @@ private fun JsonSection(
                         showImportDialog = false
                     } catch (e: IllegalArgumentException) {
                         // Thrown by the JSON parser (SerializationException) for invalid input.
-                        importError = e.message ?: "Invalid JSON"
+                        importError = e.message ?: invalidJson
                     }
                 }
             ),
             dismissAction = FormaDialogAction(
-                label = "Cancel",
-                onClick = { showImportDialog = false }
+                label = stringResource(R.string.action_cancel),
+                onClick = {}
             )
         ) {
-            OutlinedTextField(
+            FormaTextField(
                 value = importText,
                 onValueChange = {
                     importText = it
                     importError = null
                 },
-                label = { Text("Paste JSON") },
+                label = stringResource(R.string.paste_json),
                 isError = importError != null,
-                supportingText = importError?.let { error -> { Text(error) } },
-                modifier = Modifier.fillMaxWidth(),
+                supportingText = importError,
                 minLines = 4,
                 maxLines = 10
             )

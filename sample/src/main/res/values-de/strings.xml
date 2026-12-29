@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Forma Einstellungen</string>
+    <string name="tab_theme">Design</string>
+    <string name="tab_catalog">Katalog</string>
+
+    <string name="action_apply">Anwenden</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+    <string name="dp_value">%1$d dp</string>
+    <string name="forma_version">Forma %1$s</string>
+
+    <string name="section_presets">Voreinstellungen</string>
+    <string name="section_color">Farbe</string>
+    <string name="section_layout">Layout</string>
+    <string name="section_avatars">Avatare</string>
+    <string name="section_json">JSON</string>
+
+    <string name="preset_corporate">Business</string>
+    <string name="preset_playful">Verspielt</string>
+    <string name="preset_minimal">Minimal</string>
+
+    <string name="palette_style">Palette</string>
+    <string name="dynamic_color">Dynamische Farbe</string>
+    <string name="dynamic_color_summary">Farben aus dem Hintergrundbild verwenden</string>
+    <string name="amoled_mode">AMOLED-Modus</string>
+    <string name="amoled_mode_summary">Reines Schwarz im dunklen Design</string>
+    <string name="color_mode">Farbmodus</string>
+    <string name="density">Dichte</string>
+    <string name="frame_style">Rahmenstil</string>
+    <string name="elevation">Erhöhung</string>
+    <string name="card_roundness">Kartenrundung</string>
+    <string name="colorful_avatars">Bunte Avatare</string>
+    <string name="colorful_avatars_summary">Avatar-Hintergründe aus der Palette ableiten</string>
+    <string name="gradient_avatars">Avatare mit Farbverlauf</string>
+    <string name="gradient_avatars_summary">Farbverlauf anwenden (benötigt bunte Avatare)</string>
+
+    <string name="export_json">JSON exportieren</string>
+    <string name="export_json_summary">Aktuelle Konfiguration als JSON anzeigen</string>
+    <string name="import_json">JSON importieren</string>
+    <string name="import_json_summary">Konfiguration aus JSON laden</string>
+    <string name="config_json_title">Konfiguration (JSON)</string>
+    <string name="paste_json">JSON einfügen</string>
+    <string name="invalid_json">Ungültiges JSON</string>
+
+    <string name="palette_tonal_spot">Tonaler Akzent</string>
+    <string name="palette_expressive">Ausdrucksstark</string>
+    <string name="palette_neutral">Neutral</string>
+    <string name="palette_vibrant">Lebhaft</string>
+    <string name="palette_fruit_salad">Obstsalat</string>
+    <string name="palette_rainbow">Regenbogen</string>
+    <string name="palette_content">Inhalt</string>
+    <string name="palette_fidelity">Originaltreu</string>
+    <string name="palette_monochrome">Monochrom</string>
+    <string name="palette_big_clock">Große Uhr</string>
+    <string name="palette_candy">Zuckerwatte</string>
+    <string name="palette_deep_ocean">Tiefsee</string>
+    <string name="palette_sunset_glow">Abendrot</string>
+    <string name="color_mode_system">System</string>
+    <string name="color_mode_light">Hell</string>
+    <string name="color_mode_dark">Dunkel</string>
+    <string name="density_compact">Kompakt</string>
+    <string name="density_standard">Standard</string>
+    <string name="density_comfortable">Großzügig</string>
+    <string name="frame_card">Karte</string>
+    <string name="frame_outlined">Umrandet</string>
+    <string name="frame_divider">Trennlinie</string>
+    <string name="frame_none">Keiner</string>
+    <string name="elevation_flat">Flach</string>
+    <string name="elevation_subtle">Dezent</string>
+    <string name="elevation_raised">Betont</string>
+</resources>
