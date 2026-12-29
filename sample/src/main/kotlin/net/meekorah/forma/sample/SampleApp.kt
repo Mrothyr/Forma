@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -25,13 +23,13 @@ import net.meekorah.forma.component.FormaTab
 import net.meekorah.forma.component.FormaTabRow
 import net.meekorah.forma.component.FormaText
 import net.meekorah.forma.component.FormaTopAppBar
+import net.meekorah.forma.component.rememberFormaPinnedScrollBehavior
 
 private enum class SampleTab(@StringRes val titleRes: Int) {
     Theme(R.string.tab_theme),
     Catalog(R.string.tab_catalog)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SampleApp(
     state: FormaConfigSnapshot,
@@ -40,7 +38,7 @@ fun SampleApp(
     val tabs = SampleTab.entries
     val pagerState = rememberPagerState(pageCount = { tabs.size })
     val scope = rememberCoroutineScope()
-    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    val scrollBehavior = rememberFormaPinnedScrollBehavior()
 
     FormaScaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -53,7 +51,7 @@ fun SampleApp(
                             style = FormaDesign.typography.titleLarge
                         )
                     },
-                    scrollBehavior = scrollBehavior
+                    behavior = scrollBehavior
                 )
                 FormaTabRow(selectedTabIndex = pagerState.currentPage) {
                     tabs.forEachIndexed { index, tab ->

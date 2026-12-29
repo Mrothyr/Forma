@@ -27,7 +27,13 @@ import net.meekorah.forma.FormaDesign
 import androidx.compose.ui.res.stringResource
 import net.meekorah.forma.components.R
 
-/** Top app bar with a rounded back button, bold title, and optional trailing actions. */
+/**
+ * Top app bar with a rounded back button, bold title, and optional trailing actions.
+ *
+ * @param scrollBehavior Material scroll behavior; prefer [behavior], which takes precedence.
+ * @param behavior Scroll behavior created with [rememberFormaPinnedScrollBehavior] or
+ *   [rememberFormaEnterAlwaysScrollBehavior].
+ */
 @Composable
 fun FormaMenuTopAppBar(
     text: String,
@@ -35,6 +41,7 @@ fun FormaMenuTopAppBar(
     modifier: Modifier = Modifier,
     backContentDescription: String = stringResource(R.string.forma_back),
     scrollBehavior: TopAppBarScrollBehavior? = null,
+    behavior: FormaScrollBehavior? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     FormaTopAppBar(
@@ -52,6 +59,7 @@ fun FormaMenuTopAppBar(
         modifier = modifier,
         backContentDescription = backContentDescription,
         scrollBehavior = scrollBehavior,
+        behavior = behavior,
         actions = actions
     )
 }
@@ -59,6 +67,10 @@ fun FormaMenuTopAppBar(
 /**
  * Forma-styled top app bar with themed colors, optional rounded back button,
  * and custom title content.
+ *
+ * @param scrollBehavior Material scroll behavior; prefer [behavior], which takes precedence.
+ * @param behavior Scroll behavior created with [rememberFormaPinnedScrollBehavior] or
+ *   [rememberFormaEnterAlwaysScrollBehavior].
  */
 @Composable
 fun FormaTopAppBar(
@@ -67,6 +79,7 @@ fun FormaTopAppBar(
     onBack: (() -> Unit)? = null,
     backContentDescription: String = stringResource(R.string.forma_back),
     scrollBehavior: TopAppBarScrollBehavior? = null,
+    behavior: FormaScrollBehavior? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     TopAppBar(
@@ -102,7 +115,7 @@ fun FormaTopAppBar(
             titleContentColor = FormaDesign.colorScheme.onSurface,
             actionIconContentColor = FormaDesign.colorScheme.onSurfaceVariant
         ),
-        scrollBehavior = scrollBehavior
+        scrollBehavior = behavior?.behavior ?: scrollBehavior
     )
 }
 

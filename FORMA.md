@@ -258,7 +258,7 @@ FormaTheme(config = config) { /* ... */ }
 | `FormaNavigationBar`, `FormaNavigationBarItem` | Bottom navigation bar |
 | `FormaNavigationRail`, `FormaNavigationRailItem` | Vertical navigation for wide layouts |
 | `FormaTabRow`, `FormaTab` | Tab row with primary indicator |
-| `FormaTopAppBar`, `FormaMenuTopAppBar` | Top app bar with custom title; variant with back button and title text |
+| `FormaTopAppBar`, `FormaMenuTopAppBar`, `FormaScrollBehavior` | Top app bar with custom title; variant with back button and title text; Forma scroll behavior type |
 | `FormaFloatingActionButton` | FAB; `blurEnabled` is a translucent container, not a backdrop blur |
 | `FormaScrollToTopButton` | Animated scroll-to-top |
 | `FormaFullScreenLoadingIndicator`, `FormaLoadingIndicatorView`, `FormaContainedLoadingIndicatorView`, `FormaPullToRefreshBox`, `FormaPullToRefreshIndicator`, `FormaLinearProgressIndicator`, `FormaCircularProgressIndicator` | Loading states |
