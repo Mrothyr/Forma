@@ -42,6 +42,7 @@ Expressive): Eine geteilte `FormaConfig` steuert das Aussehen aller Forma-Apps.
 ./gradlew :forma-components:compareRoborazziDebug       # Vergleichsreport (wie CI)
 ./gradlew :forma-components:recordRoborazziDebug        # Referenz-Screenshots neu aufnehmen
 ./gradlew dokkaGenerate                                 # API-Doku
+bash scripts/check-app-material-imports.sh              # App-Module ohne direkte Material-Importe (läuft auch in der CI)
 ```
 
 Voraussetzung: JDK 17 (wie CI, siehe `.github/workflows/build.yaml`).

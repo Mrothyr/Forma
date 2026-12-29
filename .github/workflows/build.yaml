@@ -38,6 +38,9 @@ jobs:
           java-version: "17"
           cache: gradle
 
+      - name: Check app modules for direct Material imports
+        run: bash scripts/check-app-material-imports.sh
+
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
 

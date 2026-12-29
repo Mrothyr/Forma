@@ -323,6 +323,7 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
 - **Tests:** no tests yet for `FormaThemeProvider`/`FormaThemeClient`, the drag-and-drop states and the dialogs'
   dismiss behavior; no screenshot tests for call colors, `FormaSwipeToActionBox`, `FormaWavySlider` and the
   settings widgets.
+- **Material in app code:** `scripts/check-app-material-imports.sh` (CI step) fails if an app module imports Material 3; the sample is clean. The public library API still exposes Material types until 2.0, see API-KONSISTENZ.md.
 - **CI:** the screenshot comparison step runs with `continue-on-error`, regressions do not fail the build.
 - **Sample app:** the smoke test only checks that composition does not crash; layout and behavior of the catalog sections are not verified visually.
 - **Not verified on a device:** blur-behind restore (`FormaApplyDialogBlurBehind`), TalkBack behavior of the
