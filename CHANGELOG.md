@@ -48,6 +48,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- FormaDialog mit Titel konnte mit eingeschalteter Barrierefreiheit (TalkBack) eine IllegalStateException auslösen: Die klickbare Fläche zum Schließen war der Elternknoten des Dialog-Fensters (paneTitle), und Compose kann die Semantik dieser Kombination nicht zusammenführen. Die Schließen-Fläche liegt jetzt als Geschwister hinter dem Dialog.
 - Forma Settings: Im Theme-Tab erschienen leere Zeilen mit Rahmen zwischen den Einstellungen (leere `item { }`-Blöcke); sie sind entfernt.
 - `FormaPreviewTile` ist für TalkBack ein einziges auswählbares Element (Rolle „RadioButton“, ausgewählt-Zustand) statt zweier überlappender Klickziele.
 - `toneColor` bleibt bei NaN-Chroma nicht mehr in einer Endlosschleife hängen.

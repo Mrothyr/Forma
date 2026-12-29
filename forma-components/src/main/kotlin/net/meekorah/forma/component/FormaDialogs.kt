@@ -105,6 +105,8 @@ import net.meekorah.forma.shape.rememberFormaMorphShape
 import androidx.compose.ui.res.stringResource
 import net.meekorah.forma.components.R
 import net.meekorah.forma.FormaSpacing
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.BoxScope
 
 /** Composition local providing an animated-dismiss callback. `null` outside a dialog. */
 val LocalFormaDialogDismiss = compositionLocalOf<((() -> Unit) -> Unit)?> { null }
@@ -194,6 +196,50 @@ fun FormaApplyDialogBlurBehind(blurEnabled: Boolean = false) {
             window.attributes = lp
             window.setDimAmount(originalDim)
         }
+    }
+}
+
+/**
+ * Full-screen scrim with the dialog [content] centered on top.
+ *
+ * The click layer that dismisses the dialog is a sibling of the content, not its parent: a clickable
+ * node merges the semantics of its descendants, and the dialog pane (`paneTitle`) must not be a
+ * descendant of a clickable node (Compose throws when such a tree is merged, e.g. by TalkBack).
+ */
+@Composable
+private fun DialogScrim(
+    scrimColor: Color,
+    scrimAlpha: () -> Float,
+    dismissOnClickOutside: Boolean,
+    clickLabel: String,
+    onScrimClick: () -> Unit,
+    content: @Composable BoxScope.() -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding()
+            .drawBehind { drawRect(color = scrimColor, alpha = scrimAlpha()) }
+    ) {
+        if (dismissOnClickOutside) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClickLabel = clickLabel,
+                        onClick = onScrimClick
+                    )
+            )
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(20.dp),
+            contentAlignment = Alignment.Center,
+            content = content
+        )
     }
 }
 
@@ -291,28 +337,14 @@ fun FormaDialog(
             FormaApplyDialogBlurBehind(blurEnabled = blurEnabled)
 
             val scrimColor = FormaDesign.colorScheme.scrim
-            val scrimInteraction = remember { MutableInteractionSource() }
             val currentScrimAlpha = if (blurEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) 0.22f else ScrimAlpha
 
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .imePadding()
-                    .drawBehind { drawRect(color = scrimColor, alpha = currentScrimAlpha * fade) }
-                    .then(
-                        if (dismissOnClickOutside) {
-                            Modifier.clickable(
-                                interactionSource = scrimInteraction,
-                                indication = null,
-                                onClickLabel = closeLabel,
-                                onClick = { dismissWithAnimation {} }
-                            )
-                        } else {
-                            Modifier
-                        }
-                    )
-                    .padding(20.dp),
-                contentAlignment = Alignment.Center
+            DialogScrim(
+                scrimColor = scrimColor,
+                scrimAlpha = { currentScrimAlpha * fade },
+                dismissOnClickOutside = dismissOnClickOutside,
+                clickLabel = closeLabel,
+                onScrimClick = { dismissWithAnimation {} }
             ) {
                 val destructive = confirmAction?.destructive == true
                 val headerContainer = if (destructive) {

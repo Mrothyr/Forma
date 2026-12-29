@@ -102,6 +102,6 @@ class FormaDialogScreenshotTest(
             }
         }
         composeTestRule.waitForIdle()
-        composeTestRule.onNode(isDialog(), useUnmergedTree = true).captureRoboImage(filePath = "src/test/screenshots/$name.png")
+        composeTestRule.onNode(isDialog()).captureRoboImage(filePath = "src/test/screenshots/$name.png")
     }
 }
