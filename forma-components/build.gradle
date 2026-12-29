@@ -63,7 +63,7 @@ afterEvaluate {
                 from components.release
                 groupId = 'net.meekorah.forma'
                 artifactId = 'forma-components'
-                version = findProperty('formaVersion') ?: '1.0.0'
+                version = findProperty('formaVersion')
             }
         }
     }

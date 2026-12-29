@@ -6,10 +6,19 @@ plugins {
     id 'maven-publish'
 }
 
+// Single source of truth for the version is `formaVersion` in gradle.properties.
+def (formaMajor, formaMinor, formaPatch) = findProperty('formaVersion').tokenize('.')*.toInteger()
+
 android {
     namespace 'net.meekorah.forma.core'
     compileSdk 37
-    defaultConfig { minSdk 31 }
+    defaultConfig {
+        minSdk 31
+        buildConfigField 'int', 'VERSION_MAJOR', "$formaMajor"
+        buildConfigField 'int', 'VERSION_MINOR', "$formaMinor"
+        buildConfigField 'int', 'VERSION_PATCH', "$formaPatch"
+    }
+    buildFeatures { buildConfig true }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -32,7 +41,7 @@ afterEvaluate {
                 from components.release
                 groupId = 'net.meekorah.forma'
                 artifactId = 'forma-core'
-                version = findProperty('formaVersion') ?: '1.0.0'
+                version = findProperty('formaVersion')
             }
         }
     }
