@@ -14,6 +14,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Changed
 
+- `FormaSliderListItem` zeigt ohne `valueLabel` bei Wertebereichen mit Spanne ≤ 1 (z. B. 0..1) zwei Nachkommastellen statt nur 0 oder 1.
 - `FormaFloatingActionButton(blurEnabled = true)`: Der wirkungslose `RenderEffect` ist entfernt, die Optik (85 % Transluzenz, feste Schattenhöhe) bleibt; KDoc beschreibt das Verhalten ehrlich.
 - `formaCallColors` leitet die Antwort-Farben im Light-Modus wie im Dark-Modus aus Primary-Hue ab (bisher feste Grüntöne). Mit dem Standard-Hue ergibt das etwa `#066E29` (Antwort), `#9EF7A7` (Container) und `#002200` (Text auf Container).
 - `FormaDivider` zeigt ohne `visible` nur noch beim Frame-Stil `Divider` eine Linie (wie `FormaExpressiveGroup` und die Dokumentation); bei `None` entfällt sie.

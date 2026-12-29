@@ -189,7 +189,7 @@ fun FormaSliderListItem(
     onValueChangeFinished: (() -> Unit)? = null,
     enabled: Boolean = true
 ) {
-    val readout = valueLabel ?: String.format(Locale.getDefault(), "%d", value.roundToInt())
+    val readout = valueLabel ?: defaultSliderReadout(value, valueRange)
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -238,3 +238,11 @@ fun FormaSliderListItem(
         )
     }
 }
+
+/** Two decimals for ranges of at most 1 (where rounding to an integer would show only the ends), else a whole number. */
+private fun defaultSliderReadout(value: Float, valueRange: ClosedFloatingPointRange<Float>): String =
+    if (valueRange.endInclusive - valueRange.start <= 1f) {
+        String.format(Locale.getDefault(), "%.2f", value)
+    } else {
+        String.format(Locale.getDefault(), "%d", value.roundToInt())
+    }
