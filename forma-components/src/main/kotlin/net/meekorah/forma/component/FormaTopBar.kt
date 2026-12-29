@@ -24,6 +24,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import net.meekorah.forma.FormaDesign
+import androidx.compose.ui.res.stringResource
+import net.meekorah.forma.components.R
 
 /** Top app bar with a rounded back button, bold title, and optional trailing actions. */
 @Composable
@@ -31,7 +33,7 @@ fun FormaMenuTopAppBar(
     text: String,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
-    backContentDescription: String = "Back",
+    backContentDescription: String = stringResource(R.string.forma_back),
     scrollBehavior: TopAppBarScrollBehavior? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
@@ -63,7 +65,7 @@ fun FormaTopAppBar(
     titleContent: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
-    backContentDescription: String = "Back",
+    backContentDescription: String = stringResource(R.string.forma_back),
     scrollBehavior: TopAppBarScrollBehavior? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {

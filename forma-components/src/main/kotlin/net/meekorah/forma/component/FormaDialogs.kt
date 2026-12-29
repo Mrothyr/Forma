@@ -103,6 +103,8 @@ import net.meekorah.forma.shape.FormaShapeDefaults
 import net.meekorah.forma.shape.formaCornerDp
 import net.meekorah.forma.shape.rememberFormaMorph
 import net.meekorah.forma.shape.rememberFormaMorphShape
+import androidx.compose.ui.res.stringResource
+import net.meekorah.forma.components.R
 
 /** Composition local providing an animated-dismiss callback. `null` outside a dialog. */
 val LocalFormaDialogDismiss = compositionLocalOf<((() -> Unit) -> Unit)?> { null }
@@ -197,7 +199,7 @@ fun FormaDialog(
     showCloseButton: Boolean = true,
     blurEnabled: Boolean = false,
     transitionTimeScale: Float = 1.0f,
-    closeLabel: String = "Close",
+    closeLabel: String = stringResource(R.string.forma_close),
     content: @Composable ColumnScope.() -> Unit
 ) {
     val timeScale = transitionTimeScale.coerceIn(0.2f, 5.0f)
@@ -569,8 +571,8 @@ fun FormaConfirmationDialog(
     onConfirm: () -> Unit,
     title: String,
     message: String,
-    confirmLabel: String = "Confirm",
-    dismissLabel: String = "Cancel",
+    confirmLabel: String = stringResource(R.string.forma_confirm),
+    dismissLabel: String = stringResource(R.string.forma_cancel),
     icon: ImageVector? = null,
     isDestructive: Boolean = false,
     blurEnabled: Boolean = false,
@@ -1070,8 +1072,8 @@ fun FormaDatePickerDialog(
     onDateSelected: (String) -> Unit,
     initialDate: String? = null,
     dateFormat: String = "yyyy-MM-dd",
-    confirmText: String = "OK",
-    dismissText: String = "Cancel"
+    confirmText: String = stringResource(R.string.forma_ok),
+    dismissText: String = stringResource(R.string.forma_cancel)
 ) {
     if (!visible) return
 

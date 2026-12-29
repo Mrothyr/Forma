@@ -9,10 +9,12 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- Deutsche Übersetzung der Standardtexte (`values-de`).
 - `FormaListScreen` und `FormaDetailScreen` haben einen optionalen `topBar`-Slot für eine eigene Top-Bar (z. B. `FormaTopAppBar` mit eigenem Titel-Layout).
 
 ### Changed
 
+- Die Standardtexte der Komponenten („Back“, „Close“, „Confirm“, „Cancel“, „OK“, „Selected“, „Select option“, „Select number“, „Scroll to top“) stammen aus String-Ressourcen statt aus Literalen; die Parameter-Signaturen bleiben unverändert. Nicht übersetzt bleiben Einheiten (`dp`).
 - Die Forma-Version wird nur noch in `gradle.properties` (`formaVersion`) gepflegt; `FormaVersion`, die Maven-Publikationen und die Sample-App leiten sich daraus ab.
 - `FormaSelectListItem` öffnet ohne `onShowSelection`/`selectionDialog` einen Standard-`FormaSelectionDialog` über `options` und meldet die Wahl per `onValueChange`; bisher geschah beim Klick nichts.
 - `FormaListItem` zeigt bei gesetztem `avatarName` einen `FormaAvatar` (inkl. `photoUri`, `badgeIcon`, `badgeColor`); bisher wurden diese Parameter ignoriert.

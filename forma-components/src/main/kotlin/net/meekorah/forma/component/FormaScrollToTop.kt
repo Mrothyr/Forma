@@ -26,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.meekorah.forma.motion.FormaMotion
+import androidx.compose.ui.res.stringResource
+import net.meekorah.forma.components.R
 
 private val ScrollToTopSize = 56.dp
 
@@ -42,7 +44,7 @@ fun FormaScrollToTopButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     bottomPadding: Dp? = null,
-    contentDescription: String = "Scroll to top"
+    contentDescription: String = stringResource(R.string.forma_scroll_to_top)
 ) {
     val extraPadding = bottomPadding ?: LocalScrollToTopBottomPadding.current
     val showNavBar = LocalShowFloatingNavBar.current

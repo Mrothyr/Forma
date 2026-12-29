@@ -65,6 +65,8 @@ import net.meekorah.forma.shape.formaCornerDp
 import net.meekorah.forma.shape.rememberFormaMorphShape
 import java.util.Locale
 import kotlin.math.roundToInt
+import androidx.compose.ui.res.stringResource
+import net.meekorah.forma.components.R
 
 /** Remembered accessor for [formaSurfaceStyle]. Convenience wrapper. */
 @Composable
@@ -658,7 +660,7 @@ fun FormaListItem(
     headlineStyle: TextStyle = FormaListItemDefaults.headlineStyle(),
     headlineMaxLines: Int = 3,
     supportingMaxLines: Int = Int.MAX_VALUE,
-    selectedItemDescription: String = "Selected",
+    selectedItemDescription: String = stringResource(R.string.forma_selected),
     leadingContent: (@Composable () -> Unit)? = null,
     supportingContent: (@Composable ColumnScope.() -> Unit)? = null,
     trailingContent: (@Composable RowScope.() -> Unit)? = null
@@ -959,7 +961,7 @@ fun FormaSelectListItem(
     preview: (@Composable (Int) -> Unit)? = null,
     headlineMaxLines: Int = 3,
     supportingMaxLines: Int = Int.MAX_VALUE,
-    selectOptionDescription: String = "Select option",
+    selectOptionDescription: String = stringResource(R.string.forma_select_option),
     onShowSelection: (() -> Unit)? = null,
     selectionDialog: (@Composable (onDismiss: () -> Unit) -> Unit)? = null
 ) {
@@ -1282,7 +1284,7 @@ fun FormaPreviewTile(
     enabled: Boolean = true,
     previewContainerColor: Color = FormaDesign.colorScheme.surfaceContainerHighest,
     showCheckmark: Boolean = false,
-    selectedItemDescription: String = "Selected",
+    selectedItemDescription: String = stringResource(R.string.forma_selected),
     content: @Composable BoxScope.() -> Unit
 ) {
     val roundness = LocalCardRoundness.current
@@ -1777,7 +1779,7 @@ fun FormaColorSwatchRow(
     modifier: Modifier = Modifier,
     swatchSize: Dp = 44.dp,
     enabled: Boolean = true,
-    selectedItemDescription: String = "Selected",
+    selectedItemDescription: String = stringResource(R.string.forma_selected),
     swatchContentDescription: ((Color) -> String)? = null,
     leadingContent: (@Composable RowScope.() -> Unit)? = null,
     trailingContent: (@Composable RowScope.() -> Unit)? = null

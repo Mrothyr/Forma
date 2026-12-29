@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forma_back">Back</string>
+    <string name="forma_cancel">Cancel</string>
+    <string name="forma_close">Close</string>
+    <string name="forma_confirm">Confirm</string>
+    <string name="forma_ok">OK</string>
+    <string name="forma_scroll_to_top">Scroll to top</string>
+    <string name="forma_select_number">Select number</string>
+    <string name="forma_select_option">Select option</string>
+    <string name="forma_selected">Selected</string>
+</resources>

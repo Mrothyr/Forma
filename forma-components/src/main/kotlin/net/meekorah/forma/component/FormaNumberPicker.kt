@@ -8,6 +8,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import net.meekorah.forma.components.R
 
 /** Selection dialog specialized for picking a phone number from a list. Wraps [FormaSelectionDialog]. */
 @Composable
@@ -15,7 +17,7 @@ fun FormaNumberPickerDialog(
     numbers: List<String>,
     onDismissRequest: () -> Unit,
     onNumberSelected: (String) -> Unit,
-    title: String = "Select number",
+    title: String = stringResource(R.string.forma_select_number),
     icon: ImageVector = Icons.Default.Phone,
     numberIcon: (String) -> ImageVector = { icon },
     numberSupporting: ((String) -> String)? = null,
