@@ -57,7 +57,7 @@ rather than hardcoded values.
 | Area | What it provides |
 |------|-----------------|
 | **Frame styles** | `Card` / `Outlined` / `Divider` / `None` — one setting changes every grouped container in the app |
-| **Density** | `Compact` / `Standard` / `Comfortable` — drives list item padding, gaps, min height and avatar size, group/card header spacing, empty-state padding and the spacing of the screen templates via `FormaSpacing`. Buttons, dialogs, text fields and navigation use fixed Material sizes and do not follow the density yet |
+| **Density** | `Compact` / `Standard` / `Comfortable` — drives list item padding, gaps, min height and avatar size, group/card header spacing, empty-state padding, action buttons (height and padding), icon-tile buttons, dialogs (padding, action height and gaps) and the spacing of the screen templates via `FormaSpacing`. Text fields, chips, icon buttons and the navigation bars keep the fixed Material sizes |
 | **Elevation** | `Flat` / `Subtle` / `Raised` — global shadow strategy |
 | **Input style** | `Filled` / `Outlined` — text field appearance |
 | **Components** | 31 source files: avatar, dialogs, list items, switches, chips, sliders, buttons, navigation bar, overlay, swipe actions, reorderable lists, top bars, FABs, loading states, empty states |
@@ -313,7 +313,7 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
 
 ### Known gaps without API impact
 
-- **Density coverage:** `FormaSpacing` covers list items, headers, empty states and screens. Buttons, dialogs, text fields, chips and navigation components still use fixed sizes.
+- **Density coverage:** `FormaSpacing` covers list items, headers, empty states, action buttons, dialogs and screens. Text fields, chips, icon buttons and the navigation bar/rail still use fixed Material sizes (Material does not expose their height).
 - **Performance:** review findings (animated state read during composition in `FormaSelectionRow`, shapes
   allocated per frame in `FormaExpressiveButton`/`FormaPreviewTile`, missing `key`s in lazy rows) are not
   measured and not fixed.

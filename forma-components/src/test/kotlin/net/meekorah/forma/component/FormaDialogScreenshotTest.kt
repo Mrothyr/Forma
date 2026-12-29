@@ -16,6 +16,10 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import net.meekorah.forma.FormaDensity
+import net.meekorah.forma.FormaTheme
+import androidx.compose.ui.test.isDialog
+import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
@@ -71,5 +75,33 @@ class FormaDialogScreenshotTest(
                 }
             }
         }
+    }
+
+    @Test
+    fun formaConfirmationDialogCompact() = captureConfirmationDialog(FormaDensity.Compact)
+
+    @Test
+    fun formaConfirmationDialogStandard() = captureConfirmationDialog(FormaDensity.Standard)
+
+    @Test
+    fun formaConfirmationDialogComfortable() = captureConfirmationDialog(FormaDensity.Comfortable)
+
+    /** Captures the real dialog window (not the inline approximation above). */
+    private fun captureConfirmationDialog(density: FormaDensity) {
+        val name = "FormaConfirmationDialog_${density.name}_${colorModeName(colorMode)}"
+        composeTestRule.setContent {
+            FormaTheme(config = testConfig(density = density, colorMode = colorMode)) {
+                FormaConfirmationDialog(
+                    onDismissRequest = {},
+                    onConfirm = {},
+                    title = "Delete contact?",
+                    message = "This action cannot be undone.",
+                    icon = Icons.Default.Warning,
+                    isDestructive = true
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNode(isDialog(), useUnmergedTree = true).captureRoboImage(filePath = "src/test/screenshots/$name.png")
     }
 }

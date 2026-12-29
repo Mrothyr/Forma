@@ -40,6 +40,8 @@ import androidx.compose.ui.unit.dp
 import net.meekorah.forma.LocalCardRoundness
 import net.meekorah.forma.LocalFormaOverlayMode
 import net.meekorah.forma.shape.formaCornerDp
+import net.meekorah.forma.FormaSpacing
+import androidx.compose.foundation.layout.heightIn
 
 // ---------------------------------------------------------------------------
 // FormaActionButton — unified action button with Forma-shaped corners
@@ -82,7 +84,7 @@ fun FormaActionButton(
     enabled: Boolean = true,
     loading: Boolean = false,
     destructive: Boolean = false,
-    contentPadding: PaddingValues = ButtonDefaults.ContentPadding
+    contentPadding: PaddingValues = FormaSpacing.buttonContentPadding()
 ) {
     val roundness = LocalCardRoundness.current
     val isOverlay = LocalFormaOverlayMode.current
@@ -126,6 +128,7 @@ fun FormaActionButton(
     }
 
     val effectiveEnabled = enabled && !loading
+    val buttonModifier = modifier.heightIn(min = FormaSpacing.buttonMinHeight())
 
     when (style) {
         FormaActionButtonStyle.Filled -> {
@@ -139,7 +142,7 @@ fun FormaActionButton(
             }
             Button(
                 onClick = onClick,
-                modifier = modifier,
+                modifier = buttonModifier,
                 enabled = effectiveEnabled,
                 shape = shape,
                 colors = colors,
@@ -159,7 +162,7 @@ fun FormaActionButton(
             }
             FilledTonalButton(
                 onClick = onClick,
-                modifier = modifier,
+                modifier = buttonModifier,
                 enabled = effectiveEnabled,
                 shape = shape,
                 colors = colors,
@@ -185,7 +188,7 @@ fun FormaActionButton(
             }
             OutlinedButton(
                 onClick = onClick,
-                modifier = modifier,
+                modifier = buttonModifier,
                 enabled = effectiveEnabled,
                 shape = shape,
                 colors = colors,
@@ -205,7 +208,7 @@ fun FormaActionButton(
             }
             TextButton(
                 onClick = onClick,
-                modifier = modifier,
+                modifier = buttonModifier,
                 enabled = effectiveEnabled,
                 shape = shape,
                 colors = colors,

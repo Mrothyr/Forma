@@ -89,6 +89,70 @@ object FormaSpacing {
         FormaDensity.Comfortable -> PaddingValues(horizontal = 40.dp, vertical = 64.dp)
     }
 
+    /** Minimum height of an action button. */
+    @Composable
+    fun buttonMinHeight(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 32.dp
+        FormaDensity.Standard -> 40.dp
+        FormaDensity.Comfortable -> 48.dp
+    }
+
+    /** Content padding inside an action button. */
+    @Composable
+    fun buttonContentPadding(): PaddingValues = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> PaddingValues(horizontal = 16.dp, vertical = 4.dp)
+        FormaDensity.Standard -> PaddingValues(horizontal = 24.dp, vertical = 8.dp)
+        FormaDensity.Comfortable -> PaddingValues(horizontal = 28.dp, vertical = 12.dp)
+    }
+
+    /** Default size of a rounded icon-tile button (`FormaExpressiveButton`). */
+    @Composable
+    fun iconTileButtonSize(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 56.dp
+        FormaDensity.Standard -> 64.dp
+        FormaDensity.Comfortable -> 72.dp
+    }
+
+    /** Horizontal padding of dialog header and action row. */
+    @Composable
+    fun dialogPadding(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 18.dp
+        FormaDensity.Standard -> 24.dp
+        FormaDensity.Comfortable -> 30.dp
+    }
+
+    /** Padding of the dialog content and the space above the dialog header. */
+    @Composable
+    fun dialogContentPadding(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 16.dp
+        FormaDensity.Standard -> 22.dp
+        FormaDensity.Comfortable -> 28.dp
+    }
+
+    /** Gap between dialog action buttons and between content and actions. */
+    @Composable
+    fun dialogActionGap(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 8.dp
+        FormaDensity.Standard -> 12.dp
+        FormaDensity.Comfortable -> 16.dp
+    }
+
+    /** Height of a dialog action button. */
+    @Composable
+    fun dialogActionHeight(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 44.dp
+        FormaDensity.Standard -> 50.dp
+        FormaDensity.Comfortable -> 56.dp
+    }
+
+    /** Vertical padding inside a selectable row of a selection dialog. */
+    @Composable
+    fun selectionRowVerticalPadding(): Dp = when (LocalFormaDensity.current) {
+        FormaDensity.Compact -> 6.dp
+        FormaDensity.Standard -> 10.dp
+        FormaDensity.Comfortable -> 14.dp
+    }
+
     /** Standard list content padding. */
     @Composable
     fun listContentPadding(): PaddingValues = PaddingValues(

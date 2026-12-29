@@ -30,6 +30,7 @@ import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.LocalCardRoundness
 import net.meekorah.forma.motion.FormaMotion
 import net.meekorah.forma.shape.formaCornerDp
+import net.meekorah.forma.FormaSpacing
 
 // ---------------------------------------------------------------------------
 // FormaResetButton
@@ -88,7 +89,7 @@ fun FormaExpressiveButton(
     label: String? = null,
     containerColor: Color = FormaDesign.colorScheme.primaryContainer,
     contentColor: Color = FormaDesign.colorScheme.onPrimaryContainer,
-    size: Dp = 64.dp,
+    size: Dp = FormaSpacing.iconTileButtonSize(),
     iconSize: Dp = 24.dp,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,

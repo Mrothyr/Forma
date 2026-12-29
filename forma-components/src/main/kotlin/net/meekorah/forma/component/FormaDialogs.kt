@@ -104,6 +104,7 @@ import net.meekorah.forma.shape.rememberFormaMorph
 import net.meekorah.forma.shape.rememberFormaMorphShape
 import androidx.compose.ui.res.stringResource
 import net.meekorah.forma.components.R
+import net.meekorah.forma.FormaSpacing
 
 /** Composition local providing an animated-dismiss callback. `null` outside a dialog. */
 val LocalFormaDialogDismiss = compositionLocalOf<((() -> Unit) -> Unit)?> { null }
@@ -124,7 +125,6 @@ data class FormaDialogAction(
 )
 
 private val DialogMaxWidth = 440.dp
-private val DialogActionHeight = 50.dp
 private val DialogHeaderTileSize = 64.dp
 private val DialogHeaderIconSize = 30.dp
 private val SelectionTileSize = 44.dp
@@ -379,7 +379,12 @@ fun FormaDialog(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(top = 22.dp, bottom = 6.dp, start = 24.dp, end = 24.dp),
+                                        .padding(
+                                        top = FormaSpacing.dialogContentPadding(),
+                                        bottom = 6.dp,
+                                        start = FormaSpacing.dialogPadding(),
+                                        end = FormaSpacing.dialogPadding()
+                                    ),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
@@ -428,7 +433,7 @@ fun FormaDialog(
                                     .fillMaxWidth()
                                     .weight(1f, fill = false)
                                     .verticalScroll(rememberScrollState())
-                                    .padding(horizontal = 22.dp, vertical = 6.dp),
+                                    .padding(horizontal = FormaSpacing.dialogContentPadding(), vertical = 6.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 content = content
@@ -439,8 +444,12 @@ fun FormaDialog(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(start = 24.dp, end = 24.dp, top = 12.dp),
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                            .padding(
+                                            start = FormaSpacing.dialogPadding(),
+                                            end = FormaSpacing.dialogPadding(),
+                                            top = FormaSpacing.dialogActionGap()
+                                        ),
+                                        horizontalArrangement = Arrangement.spacedBy(FormaSpacing.dialogActionGap()),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         FormaDialogActionButton(
@@ -460,7 +469,11 @@ fun FormaDialog(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(start = 24.dp, end = 24.dp, top = 12.dp),
+                                            .padding(
+                                            start = FormaSpacing.dialogPadding(),
+                                            end = FormaSpacing.dialogPadding(),
+                                            top = FormaSpacing.dialogActionGap()
+                                        ),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         FormaDialogActionButton(
@@ -474,7 +487,11 @@ fun FormaDialog(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(start = 24.dp, end = 24.dp, top = 12.dp),
+                                            .padding(
+                                            start = FormaSpacing.dialogPadding(),
+                                            end = FormaSpacing.dialogPadding(),
+                                            top = FormaSpacing.dialogActionGap()
+                                        ),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         FormaDialogActionButton(
@@ -489,8 +506,12 @@ fun FormaDialog(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(start = 24.dp, end = 24.dp, top = 12.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                                        .padding(
+                                            start = FormaSpacing.dialogPadding(),
+                                            end = FormaSpacing.dialogPadding(),
+                                            top = FormaSpacing.dialogActionGap()
+                                        ),
+                                    horizontalArrangement = Arrangement.spacedBy(FormaSpacing.dialogActionGap(), Alignment.CenterHorizontally),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     if (dismissButton != null) {
@@ -532,7 +553,7 @@ private fun FormaDialogActionButton(
         Button(
             onClick = handleClick,
             shape = buttonShape,
-            modifier = modifier.height(DialogActionHeight),
+            modifier = modifier.height(FormaSpacing.dialogActionHeight()),
             enabled = action.enabled,
             colors = if (action.destructive) {
                 ButtonDefaults.buttonColors(
@@ -560,7 +581,7 @@ private fun FormaDialogActionButton(
         FilledTonalButton(
             onClick = handleClick,
             shape = buttonShape,
-            modifier = modifier.height(DialogActionHeight),
+            modifier = modifier.height(FormaSpacing.dialogActionHeight()),
             enabled = action.enabled,
             colors = ButtonDefaults.filledTonalButtonColors(
                 containerColor = FormaDesign.colorScheme.surfaceContainerHighest,
@@ -774,7 +795,7 @@ fun FormaSelectionRow(
         contentColor = content
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = FormaSpacing.selectionRowVerticalPadding()),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (preview != null) {

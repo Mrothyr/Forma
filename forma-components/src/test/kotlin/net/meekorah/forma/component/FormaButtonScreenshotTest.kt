@@ -99,4 +99,19 @@ class FormaButtonScreenshotTest(
             }
         }
     }
+
+    @Test
+    fun formaActionButton() {
+        val config = testConfig(frameStyle, density, colorMode)
+        val name = "FormaActionButton_${permutationName(frameStyle, density, colorMode)}"
+        captureFormaScreenshot(name, config) {
+            Column {
+                FormaActionButton(onClick = {}, text = "Filled", icon = Icons.Default.Add)
+                Spacer(modifier = Modifier.height(8.dp))
+                FormaActionButton(onClick = {}, text = "Tonal", style = FormaActionButtonStyle.Tonal)
+                Spacer(modifier = Modifier.height(8.dp))
+                FormaActionButton(onClick = {}, text = "Outlined", style = FormaActionButtonStyle.Outlined)
+            }
+        }
+    }
 }
