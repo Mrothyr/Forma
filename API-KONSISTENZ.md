@@ -1,0 +1,138 @@
+# API-Konsistenz und geplante Bereinigung (2.0.0)
+
+Sammlung von Stellen, an denen die API durch **Sonderfälle, Doppelungen oder Altlasten** gewachsen ist.
+Für jeden Punkt gibt es zwei Stufen:
+
+- **Jetzt (Erweiterung):** abwärtskompatible Lösung, die den Fehler oder die Lücke entschärft (MINOR/PATCH).
+- **Ziel (Bereinigung):** inkompatible Endform, die den Sonderfall beseitigt. Alle Bereinigungen werden in
+  **einem** MAJOR-Schritt (`2.0.0`) umgesetzt, damit Host-Apps nur einmal migrieren müssen.
+
+Stand: Auswertung des Repos am 2026-12-29. Befunde mit „(ungeprüft)“ stammen aus einem Review-Durchlauf, der
+nicht gegen den Compiler oder eine laufende App bestätigt wurde.
+
+---
+
+## 1. Screens und Top-Bar
+
+| | |
+|---|---|
+| **Befund** | `FormaListScreen` zeigt die Top-Bar nur mit `onNavigateBack`; ohne Back-Callback ist `title` wirkungslos. `FormaDetailScreen` hat immer eine Bar, aber weder `listState`, `filterBar` noch Scroll-to-Top. Beide bauen fest `FormaMenuTopAppBar`, obwohl `FormaTopAppBar` die allgemeine Form ist; der Name „Menu“ passt nicht (es ist eine Zurück-Leiste). Hestia (`MainScreen`) umgeht das mit einem eigenen `FormaScaffold` + `FormaTopAppBar`, weil ein fester `title: String` nicht reicht. |
+| **Jetzt** | Optionaler Slot `topBar` an `FormaListScreen`/`FormaDetailScreen` (umgesetzt, `f0c264d`). KDoc erklärt das `title`-Verhalten. |
+| **Ziel** | Ein einziges `FormaScreen`-Gerüst: Scaffold + **immer** `FormaTopAppBar` + optional `filterBar`, `fab`, Scroll-to-Top. `FormaListScreen`/`FormaDetailScreen` werden dünne Varianten darauf (oder entfallen). `title: String?` + `onNavigateBack: (() -> Unit)?` für den Standardfall, `topBar`-Slot für Sonderfälle; `FormaMenuTopAppBar` wird umbenannt (`FormaBackTopAppBar`) oder entfällt. Gleiche Parameter in beiden Screens (`listState`, `scrollToTop`, `topBarActions`, `fab`). |
+| **Migration** | Aufrufe von `FormaListScreen(title, onNavigateBack)` bleiben; Screens ohne Bar setzen `title = null`. |
+
+## 2. Gruppierte Container: drei Konzepte für dasselbe
+
+| | |
+|---|---|
+| **Befund** | `FormaExpressiveGroup` (Scope mit `item{}`), `FormaGroupedItem` (Surface mit Gruppenform), `FormaGroupedCardContainer` (zwei Overloads) und `FormaFrame` rendern gruppierte Zeilen auf leicht unterschiedliche Weise. `FormaGroupedItem` kennt `LocalFormaFrameStyle` und Elevation nicht, `FormaFrame` schon. In `FormaFrame` sind `Divider` und `None` identisch, und ein Divider wird dort gar nicht gezeichnet. Der Name „Expressive“ ist ein Präfix ohne Bedeutung (`FormaExpressiveButton` ist ein Icon-Tile mit Label, nicht Material-„Expressive“). |
+| **Jetzt** | KDoc für `item{}` (umgesetzt, `3e037f7`); Sample nutzt `item{}`. |
+| **Ziel** | Ein Gruppen-Container (`FormaGroup`) mit `item{}`-Scope, intern `FormaFrame`. `FormaGroupedItem`, `FormaGroupedCardContainer` und die Überladungen entfallen oder werden `internal`. Direkte Composables im Lambda werden entweder unterstützt (Layout-basiert) oder per Compiler-Hinweis (`@DslMarker`) verhindert. Das `Expressive`-Präfix entfällt (`FormaCard`, `FormaIconTileButton`). |
+
+## 3. Ecken, Formen, Radien: mehrere parallele APIs
+
+| | |
+|---|---|
+| **Befund** | `formaCornerDp`, `formaCornerShape`, lokale `corner()` in `formaShapes`, zwei `formaGroupedItemShape`-Überladungen (Dp bzw. Int, bei Aufruf nur mit `index`/`total` mehrdeutig). Komponenten mischen `formaCornerDp(16, roundness)`, `RoundedCornerShape(cardRoundness.dp)` (`FormaSwipeToActionBox`) und feste `14.dp`/`16.dp` (`FormaTopBar`, `FormaFloatingBar`). Die Werte `20`/`4` stehen mehrfach als Literal. KDoc sagt `cardRoundness` 5–32, `formaRoundnessScale` klemmt auf 5–48. |
+| **Jetzt** | Fehlende Nutzung von `formaCornerDp` nachziehen; Konstanten in `FormaShapeDefaults` ergänzen. |
+| **Ziel** | Eine Eingangsfunktion `FormaShapes` (Composable-Zugriff `FormaDesign.shapes.card`, `.item`, `.control`), ein dokumentierter Bereich für `cardRoundness`. Alle Komponenten beziehen Formen ausschließlich daraus; Überladungen werden bereinigt. |
+
+## 4. Elevation
+
+| | |
+|---|---|
+| **Befund** | `FormaElevation` (0/3/6 dp), `formaElevationDp(FormaElevationStyle)` (0/1/4 dp) und feste `shadowElevation`-Literale (z. B. `6.dp`, `2.dp`) in Dialogen und Buttons existieren nebeneinander. `FormaElevation.Raised` (3) und `FormaElevationStyle.Raised` (4) widersprechen sich. |
+| **Jetzt** | Literale durch die beiden vorhandenen Quellen ersetzen. |
+| **Ziel** | Eine Quelle: `FormaElevationStyle` bestimmt Stufen (`FormaDesign.elevation.card`/`.floating`), `FormaElevation`-Objekt entfällt. |
+
+## 5. Overlay-Modus und Farbauflösung
+
+| | |
+|---|---|
+| **Befund** | Die Overlay-Logik (`Color.White.copy(0.1f)`, `Color.Unspecified` als „nimm Default“) ist in `FormaSurface` (2×), `FormaCircleBadge`, `FormaGroupedItem`, `FormaActionButton`, `FormaTonalIconButton` und `FormaIconButton` kopiert. Andere Komponenten (`FormaSwipeToActionBox`, `FormaWavySlider`) setzen dagegen Theme-Farben direkt als Default-Parameter. |
+| **Jetzt** | Interne Hilfsfunktion `resolveFormaContainerColor(color, overlayAlpha, default)`. |
+| **Ziel** | Einheitliche Konvention: `Color.Unspecified` bedeutet überall „aus Theme/Overlay“; `FormaColors`-Rollen (`FormaDesign.colors.container`, `.onContainer`) lösen Overlay zentral auf. Default-Parameter mit Theme-Farben entfallen. |
+
+## 6. Sprechende Namen und falsch platzierte Dateien
+
+| Befund | Ziel |
+|---|---|
+| `FormaFloatingActionButton` liegt in `FormaFrostedFAB.kt`; der Blur ist nur ein Alpha-Overlay auf einer Farbfläche (kein Backdrop-Blur). | Datei und Name angleichen; Blur-Variante entweder echt implementieren oder `blurEnabled` entfernen. |
+| `FormaLoadingIndicatorView`, `FormaFullScreenLoadingIndicator`, `FormaContainedLoadingIndicatorView`, `FormaLinearProgressIndicator` (Suffix „View“ nur bei zweien). | Ein Namensschema (`FormaLoadingIndicator`, `…Contained`, `…FullScreen`). |
+| `FormaExpressiveUI.kt` (≈1800 Zeilen) bündelt ~25 unabhängige Komponenten. | In thematische Dateien teilen (ListItem, Group, Settings-Rows, Slider, Swatches). Kein API-Bruch, aber Voraussetzung für die API-Übersicht. |
+| `FormaInteractiveFloatingBarSlider`, `FormaInteractiveRoundnessSlider`, `FormaAvatarShapeSelectorRow`, `FormaPreviewTile*`, `FormaColorSwatchRow` sind Einstellungs-UI der Sample-App. | In ein eigenes Modul (`forma-settings`) oder zurück in `sample` verschieben. |
+| Domänenspezifisches in einem generischen Design-System: `FormaCallColors`/`LocalCallColors`, `callScreenAvatarShapeId`, `FormaNumberPickerDialog` (Telefonnummern), `FormaAlphabetSideBar`, Voicemail-Sonderfall in `FormaAvatar` (`"voicemail://icon"` und lokalisierte Namen), `contactInitials`. | Aus `forma-theme`/`-components` in ein Fach-Modul (z. B. `forma-contacts`) ausgliedern oder als Erweiterungspunkt (`avatarContent`-Slot) anbieten. |
+| `contactInitials(name, useTwo)` wird mit `style.gradient` aufgerufen (Anzahl der Initialen hängt am Gradient-Flag). | Eigener Parameter `initialsCount`. |
+
+## 7. Parameter-Wildwuchs: `FormaListItem` & Co.
+
+| | |
+|---|---|
+| **Befund** | `FormaListItem` hat ~30 Parameter; Leading-Inhalt kann aus `leadingContent`, `selected`-Check, `avatarName`+`photoUri`+`badge*` (jetzt umgesetzt) oder `leadingIcon` kommen, in fester Rangfolge. Trailing analog (`trailingIcon`, `trailingContent`). `FormaSelectListItem` hat drei Wege zur Auswahl-UI (`onShowSelection`, `selectionDialog`, jetzt zusätzlich Standarddialog). `FormaDialog` kennt `confirmButton`/`dismissButton` (Slots) **und** `confirmAction`/`dismissAction` (Datenobjekte). `FormaTextField` hat `leadingIcon` und `leadingContent`. |
+| **Jetzt** | Rangfolge im KDoc festhalten; Standarddialog als Fallback. |
+| **Ziel** | Slot-basierte Leading-/Trailing-API mit kleinen Hilfstypen (`FormaLeading.Avatar(...)`, `.Icon(...)`, `.Check`), nur ein Weg je Funktion. Beim Dialog entweder Slots oder `FormaDialogAction`, nicht beides. |
+
+## 8. Dialog-API
+
+| | |
+|---|---|
+| **Befund** | `FormaDialogAction.onClick` und `dismissOnClick` verlangen, dass `onClick` **nicht** selbst `onDismissRequest` ruft (sonst doppelt, vgl. Fix `d46406f`). `LocalFormaDialogDismiss` hat den Typ `((() -> Unit) -> Unit)?` und ist schwer zu verstehen. `FormaBottomSheet` hat kein `transitionTimeScale`, `showCloseButton`, `closeLabel`; `FormaDialog` schon. `blurEnabled` wird pro Aufruf übergeben, obwohl `FormaConfig.uiBlur` existiert, aber **nirgends ausgewertet** wird. `FormaApplyDialogBlurBehind` ist öffentlich und verändert Fensterattribute ohne Wiederherstellung (ungeprüft). `FormaSelectionDialog` blendet den Dialog nach `delay` aus; die Verzögerung wird als Zeit-Skala (`transitionTimeScale`) an jede Funktion durchgereicht. |
+| **Jetzt** | `dismissOnClick` auch im Sheet (`0bda389`). |
+| **Ziel** | Ein `FormaDialogState`/`rememberFormaDialogState` mit `dismiss()` statt Callback-Locals; `FormaDialogAction.onClick` ohne Dismiss-Zuständigkeit (Typ `() -> Unit`, Schließen immer durch `dismissOnClick`). `uiBlur` und `transitionTimeScale` kommen aus Config/Theme, nicht pro Aufruf. `FormaApplyDialogBlurBehind` wird `internal`. |
+
+## 9. Konfiguration (`FormaConfig`)
+
+| | |
+|---|---|
+| **Befund** | Tote Felder: `navBarStyle` (wird nur in einen Local geschrieben, niemand liest ihn), `iconOnlyNav`, `flipBottomNav`, `uiBlur`, `callScreenAvatarShapeId` (kein Konsument außerhalb von `forma-core`). `navBarStyle` und `avatarShapeId`/`callScreenAvatarShapeId` sind rohe `Int`s statt Enum/ID-Typ, `fontFamilyId` ein `String`; zugleich gibt es das Enum `FormaExpressiveAvatarShape` und `FormaFontFamilyIds`. `showCards`/`showDividers` sind `@Deprecated` und werden trotzdem durchgereicht (`FormaSurfaceStyle`, `LocalFormaSurfaceStyle`, `formaSurfaceStyle()`, `rememberFormaSurfaceStyle()`). `FormaConfig` ist ein Interface mit 25 Mitgliedern: jedes neue Feld bricht Implementierer. `FormaConfigSnapshot` hat einen 25-teiligen Konstruktor. Die Version steht an sechs Stellen (`gradle.properties`, `FormaVersion`, `sample/build.gradle`, vier Modul-Fallbacks). Der Provider liefert als Default `FormaPresets.Playful`, `FormaTheme()` ohne Config dagegen `FormaDefaults`. |
+| **Jetzt** | Sentinel `CUSTOM_PRIMARY_COLOR_UNSET` deprecatet (`de50c44`); Wertebereiche im Provider geprüft (`51601bb`); JSON vorwärtskompatibel (`0d8bc0c`). |
+| **Ziel** | Tote Felder entfernen oder implementieren. Typisierte Werte: `FormaAvatarShape` (Enum, serialisierbar mit stabilen IDs), `FormaFontFamily`, `FormaNavBarStyle`. `FormaConfig` als Datenklasse **oder** Interface mit Standardimplementierungen. Deprecated-Felder und `FormaSurfaceStyle`-Familie sowie beide `*Compat.kt`-Dateien entfernen. Version aus `gradle.properties` generieren (`BuildConfig`/Gradle-Task) statt dreifach zu pflegen. Provider-Default und Library-Default angleichen; `PROVIDER_VERSION` auf 2 erhöhen, falls das Schema bricht. |
+
+## 10. Primitive und durchsickernde Material-Typen
+
+| | |
+|---|---|
+| **Befund** | Die Primitive-Regel fordert `FormaText`/`FormaIcon`/`FormaDesign`. In der öffentlichen API erscheinen dennoch M3-Typen: `CheckboxColors`, `FloatingActionButtonElevation`, `TopAppBarScrollBehavior`, `SheetState`, `PullToRefreshState`, `FabPosition`, `WindowInsets`. Es gibt `FormaText`/`FormaIcon`, aber keine Primitive für Slider, Progress-Spinner, Switch (nur `FormaSwitch`-Komponente), Button; M3 `Slider`, `CircularProgressIndicator`, `TextButton`, `Surface` werden in Komponenten direkt genutzt. `FormaDialogs.kt` nutzt `MaterialTheme(shapes = …)` direkt. |
+| **Jetzt** | Intern auf Primitive umstellen, wo möglich. |
+| **Ziel** | Öffentliche Signaturen verwenden Forma-Typen (`FormaCheckboxColors`, `FormaScrollBehavior`, …) oder dokumentieren M3-Typen bewusst als Teil der API. Ein vollständiger, kleiner Satz an Bridge-Primitiven. |
+
+## 11. Drag & Drop
+
+| | |
+|---|---|
+| **Befund** | `GridDragDropState`, `RowDragDropState`, `ColumnDragDropState` sind Copy-Paste. Alle haben ein ungenutztes `scope`; `scrollChannel` ist öffentlich und rendezvous; `RowDragDropState` hat Auto-Scroll-Feld ohne Sender. Der Konstruktor ist `internal`, die Zustandsklassen sind aber öffentlich. Hit-Tests nutzen inklusive Bereiche. |
+| **Jetzt** | Fehler beheben (ungenutzte Felder, `rememberUpdatedState` für `onMove`). |
+| **Ziel** | Ein generischer `FormaReorderState` mit Achsen-Strategie, Auto-Scroll als Callback statt öffentlichem Channel. |
+
+## 12. Texte und Barrierefreiheit in der API
+
+| | |
+|---|---|
+| **Befund** | Englische Default-Strings als Parameterwerte (`"Back"`, `"Scroll to top"`, `"Select number"`, `"Close"`, `"Confirm"`, `"Cancel"`, `"Selected"`, `"Select option"`, `" dp"`) und englische Shape-Labels im Enum `FormaExpressiveAvatarShape`. Ein Icon-Button ohne `contentDescription` bleibt unbeschriftet ohne Warnung. Mehrere Komponenten setzen keine `Role`/Semantics (Avatar-Klick, `FormaWavySlider`, `FormaAlphabetSideBar`, Swipe-Aktionen). |
+| **Jetzt** | `strings.xml` in `forma-components` mit Defaults ergänzen (nicht inkompatibel, wenn die Signaturen `String`-Defaults behalten, nur der Wert kommt aus `stringResource`). |
+| **Ziel** | `contentDescription` bei reinen Icon-Buttons Pflichtparameter; Labels als `@StringRes` oder `stringResource` im Default; Shape-Labels aus dem Enum entfernen (Anzeige gehört der App). |
+
+## 13. Modul- und Paketschnitt
+
+| | |
+|---|---|
+| **Befund** | `forma-provider` deklariert `implementation project(':forma-theme')`, nutzt es aber nicht. `forma-core` ist `android-library`, obwohl „reines Kotlin“ gefordert wird (Plugin `kotlin-serialization` vorhanden); KDoc in `forma-core` verweist auf Theme-Symbole (`formaAvatarShape`, `FormaTheme`), die dort nicht auflösbar sind. `LocalScrollToTopBottomPadding`/`LocalShowFloatingNavBar` (Nav-Bar-Konzepte) liegen in `FormaScrollToTop.kt`. Die Namespaces der Module (`…forma.core`, `…forma.theme`) entsprechen nicht dem Paket (`net.meekorah.forma`). Mehrere Klassen kommen doppelt vor (`net.meekorah.forma.FormaSurfaceStyle` und Alias `…component.FormaSurfaceStyle`). |
+| **Jetzt** | Ungenutzte Abhängigkeit entfernen. |
+| **Ziel** | `forma-core` als reines Kotlin-JVM-Modul (`kotlin("jvm")`/KMP); Paketstruktur je Modul (`net.meekorah.forma.core`, `.theme`, `.components`, `.screens`, `.provider`) mit sauberer Trennung; alle Aliase entfernen. |
+
+---
+
+## Umsetzungsreihenfolge für `2.0.0`
+
+1. **Vorarbeit (nicht inkompatibel, jederzeit):** Bugs, tote Parameter implementieren, `strings.xml`, Datei-Splits, Lizenz-Header, Version an einer Stelle (Punkt 9).
+2. **Entscheidungen klären** (siehe unten), bevor Code angefasst wird.
+3. **Ein Bruch-Release:** Punkte 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13 gemeinsam; Punkt 6 und 12 je nach Entscheidung.
+4. `CHANGELOG.md` mit Abschnitt „Migration“ je Punkt; `@Deprecated`-Alias nur dort, wo Umbenennung ohne Verhaltensänderung möglich ist (Styleguide §7).
+
+## Offene Entscheidungen
+
+- Bleibt Forma ein Design-System **mit** Fach-Bausteinen (Kontakte, Anrufe), oder werden diese ausgelagert (Punkt 6)?
+- Sollen Einstellungs-Widgets (Settings-UI) Teil der Library sein oder ins Sample wandern (Punkt 6)?
+- Werden M3-Typen bewusst Teil der öffentlichen API (Punkt 10) oder durch Forma-Typen gekapselt?
+- `FormaConfig` als Interface (offen für Host-Implementierungen) oder als reine Datenklasse (Punkt 9)?
+- Bleibt `forma-core` ein Android-Library-Modul oder wird es reines JVM/KMP (Punkt 13)?
