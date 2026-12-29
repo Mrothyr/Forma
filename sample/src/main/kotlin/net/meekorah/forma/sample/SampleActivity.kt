@@ -9,7 +9,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import net.meekorah.forma.FormaConfigSnapshot
 import net.meekorah.forma.FormaPresets
 import net.meekorah.forma.FormaTheme
@@ -19,13 +21,27 @@ class SampleActivity : ComponentActivity() {
 
     private var config by mutableStateOf<FormaConfigSnapshot>(FormaPresets.Playful)
 
+    /** Set on the first user edit so a late initial load cannot overwrite it. */
+    private var hasLocalEdit = false
+
+    /** Conflated and consumed sequentially: writes reach the provider in order, last one wins. */
+    private val pendingWrites = Channel<FormaConfigSnapshot>(Channel.CONFLATED)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // Load existing config from provider (or seed with Playful)
+        // Load existing config from provider; falls back to the Playful preset
+        lifecycleScope.launch {
+            val loaded = withContext(Dispatchers.IO) {
+                FormaThemeClient.queryConfig(this@SampleActivity, FormaPresets.Playful)
+            }
+            if (!hasLocalEdit) config = loaded
+        }
         lifecycleScope.launch(Dispatchers.IO) {
-            config = FormaThemeClient.queryConfig(this@SampleActivity, FormaPresets.Playful)
+            for (pending in pendingWrites) {
+                FormaThemeClient.updateConfig(this@SampleActivity, pending)
+            }
         }
 
         setContent {
@@ -40,9 +56,8 @@ class SampleActivity : ComponentActivity() {
 
     private fun handleThemeEvent(event: ThemeEvent) {
         val newConfig = reduceThemeEvent(config, event)
+        hasLocalEdit = true
         config = newConfig
-        lifecycleScope.launch(Dispatchers.IO) {
-            FormaThemeClient.updateConfig(this@SampleActivity, newConfig)
-        }
+        pendingWrites.trySend(newConfig)
     }
 }

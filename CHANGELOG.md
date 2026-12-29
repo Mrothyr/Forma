@@ -13,6 +13,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- Forma Settings: Eine verspätet geladene Konfiguration überschreibt keine Nutzeränderung mehr, und Änderungen erreichen den Provider in der richtigen Reihenfolge.
 - `rememberSharedFormaConfig` führt Abfragen nacheinander aus; eine langsame ältere Abfrage überschreibt kein neueres Ergebnis mehr. Ein geänderter `fallback` wird übernommen.
 - Der Theme-Provider lehnt Konfigurationen mit unzulässiger `cardRoundness` (außerhalb 5–32) oder `fontScale` (außerhalb 0,5–2,0) ab.
 - Konfigurations-JSON mit unbekannten Feldern oder Enum-Werten (neuere Forma-Version) wird nicht mehr abgelehnt; unbekannte Werte fallen auf den Default zurück.
