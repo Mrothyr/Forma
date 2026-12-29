@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,6 +43,8 @@ fun FormaAlphabetSideBar(
     onDragEnd: () -> Unit
 ) {
     var columnHeight by remember { mutableStateOf(0) }
+    val currentOnLetterSelected by rememberUpdatedState(onLetterSelected)
+    val currentOnDragEnd by rememberUpdatedState(onDragEnd)
 
     Surface(
         modifier = modifier
@@ -51,21 +54,21 @@ fun FormaAlphabetSideBar(
             .pointerInput(alphabet) {
                 detectVerticalDragGestures(
                     onDragStart = { offset ->
-                        if (columnHeight > 0) {
+                        if (columnHeight > 0 && alphabet.isNotEmpty()) {
                             val itemHeight = columnHeight.toFloat() / alphabet.size
                             val index = (offset.y / itemHeight).toInt()
                             val char = alphabet.getOrNull(index.coerceIn(0, alphabet.lastIndex))
-                            if (char != null) onLetterSelected(char)
+                            if (char != null) currentOnLetterSelected(char)
                         }
                     },
-                    onDragEnd = { onDragEnd() },
-                    onDragCancel = { onDragEnd() }
+                    onDragEnd = { currentOnDragEnd() },
+                    onDragCancel = { currentOnDragEnd() }
                 ) { change, _ ->
-                    if (columnHeight > 0) {
+                    if (columnHeight > 0 && alphabet.isNotEmpty()) {
                         val itemHeight = columnHeight.toFloat() / alphabet.size
                         val index = (change.position.y / itemHeight).toInt()
                         val char = alphabet.getOrNull(index.coerceIn(0, alphabet.lastIndex))
-                        if (char != null) onLetterSelected(char)
+                        if (char != null) currentOnLetterSelected(char)
                     }
                 }
             },

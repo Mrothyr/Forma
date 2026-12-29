@@ -20,6 +20,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `FormaAlphabetSideBar` stürzt bei leerem `alphabet` nicht mehr ab und ruft stets die aktuellen Callbacks auf.
 - Forma Settings: Gruppen im Katalog und im Theme-Tab nutzen `item { }` und werden dadurch mit Karte, Rahmen bzw. Divider gerendert.
 - `FormaBottomSheet`: Aktionen mit `dismissOnClick` schließen das Sheet jetzt; bisher wurde das Flag ignoriert.
 - `FormaDialog`, `FormaConfirmationDialog` und `FormaSelectionDialog` rufen `onDismissRequest` beim Schließen per Scrim, Schließen-Button oder Abbrechen nur noch einmal statt zweimal auf.
