@@ -111,59 +111,24 @@ fun rememberRowDragDropState(
     }
 }
 
-/** Manages horizontal drag-and-drop state for a lazy row. */
+/** Manages horizontal drag-and-drop state for a lazy row, with auto-scroll at the edges. */
 class RowDragDropState internal constructor(
-    private val state: androidx.compose.foundation.lazy.LazyListState,
-    private val onMove: (Int, Int) -> Unit
+    state: androidx.compose.foundation.lazy.LazyListState,
+    onMove: (Int, Int) -> Unit
 ) {
-    var draggingItemIndex by mutableStateOf<Int?>(null)
-        private set
+    private val engine = LazyListReorderEngine(state, onMove, vertical = false)
 
-    val scrollChannel = Channel<Float>()
+    val draggingItemIndex: Int? get() = engine.draggingItemIndex
 
-    private var draggingItemDraggedDelta by mutableStateOf(Offset.Zero)
-    private var draggingItemInitialOffset by mutableStateOf(Offset.Zero)
+    val scrollChannel: Channel<Float> get() = engine.scrollChannel
 
-    val draggingItemOffset: Offset
-        get() = draggingItemLayoutInfo?.let { item ->
-            draggingItemInitialOffset + draggingItemDraggedDelta - Offset(item.offset.toFloat(), 0f)
-        } ?: Offset.Zero
+    val draggingItemOffset: Offset get() = engine.draggingItemOffset
 
-    private val draggingItemLayoutInfo: androidx.compose.foundation.lazy.LazyListItemInfo?
-        get() = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == draggingItemIndex }
+    fun onDragStart(offset: Offset) = engine.onDragStart(offset)
 
-    fun onDragStart(offset: Offset) {
-        state.layoutInfo.visibleItemsInfo.firstOrNull { item ->
-            offset.x.toInt() in item.offset until (item.offset + item.size)
-        }?.also {
-            draggingItemIndex = it.index
-            draggingItemInitialOffset = Offset(it.offset.toFloat(), 0f)
-        }
-    }
+    fun onDragInterrupted() = engine.onDragInterrupted()
 
-    fun onDragInterrupted() {
-        draggingItemIndex = null
-        draggingItemDraggedDelta = Offset.Zero
-        draggingItemInitialOffset = Offset.Zero
-    }
-
-    fun onDrag(offset: Offset) {
-        draggingItemDraggedDelta += offset
-
-        val draggingItem = draggingItemLayoutInfo ?: return
-        val startOffset = draggingItemInitialOffset + draggingItemDraggedDelta
-        val middleX = startOffset.x + (draggingItem.size / 2f)
-
-        val targetItem = state.layoutInfo.visibleItemsInfo.find { item ->
-            middleX.toInt() in item.offset until (item.offset + item.size) &&
-                draggingItem.index != item.index
-        }
-
-        if (targetItem != null) {
-            onMove(draggingItem.index, targetItem.index)
-            draggingItemIndex = targetItem.index
-        }
-    }
+    fun onDrag(offset: Offset) = engine.onDrag(offset)
 }
 
 /** Creates and remembers a [ColumnDragDropState] for vertical drag-and-drop reordering. */
@@ -180,8 +145,29 @@ fun rememberColumnDragDropState(
 
 /** Manages vertical drag-and-drop state for a lazy column with auto-scroll at edges. */
 class ColumnDragDropState internal constructor(
+    state: androidx.compose.foundation.lazy.LazyListState,
+    onMove: (Int, Int) -> Unit
+) {
+    private val engine = LazyListReorderEngine(state, onMove, vertical = true)
+
+    val draggingItemIndex: Int? get() = engine.draggingItemIndex
+
+    val scrollChannel: Channel<Float> get() = engine.scrollChannel
+
+    val draggingItemOffset: Offset get() = engine.draggingItemOffset
+
+    fun onDragStart(offset: Offset) = engine.onDragStart(offset)
+
+    fun onDragInterrupted() = engine.onDragInterrupted()
+
+    fun onDrag(offset: Offset) = engine.onDrag(offset)
+}
+
+/** Shared reorder logic of [RowDragDropState] and [ColumnDragDropState]; only the scroll axis differs. */
+internal class LazyListReorderEngine(
     private val state: androidx.compose.foundation.lazy.LazyListState,
-    private val onMove: (Int, Int) -> Unit
+    private val onMove: (Int, Int) -> Unit,
+    private val vertical: Boolean
 ) {
     var draggingItemIndex by mutableStateOf<Int?>(null)
         private set
@@ -191,20 +177,24 @@ class ColumnDragDropState internal constructor(
     private var draggingItemDraggedDelta by mutableStateOf(Offset.Zero)
     private var draggingItemInitialOffset by mutableStateOf(Offset.Zero)
 
-    val draggingItemOffset: Offset
-        get() = draggingItemLayoutInfo?.let { item ->
-            draggingItemInitialOffset + draggingItemDraggedDelta - Offset(0f, item.offset.toFloat())
-        } ?: Offset.Zero
+    private val Offset.main: Float get() = if (vertical) y else x
+
+    private fun alongAxis(value: Float): Offset = if (vertical) Offset(0f, value) else Offset(value, 0f)
 
     private val draggingItemLayoutInfo: androidx.compose.foundation.lazy.LazyListItemInfo?
         get() = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == draggingItemIndex }
 
+    val draggingItemOffset: Offset
+        get() = draggingItemLayoutInfo?.let { item ->
+            draggingItemInitialOffset + draggingItemDraggedDelta - alongAxis(item.offset.toFloat())
+        } ?: Offset.Zero
+
     fun onDragStart(offset: Offset) {
         state.layoutInfo.visibleItemsInfo.firstOrNull { item ->
-            offset.y.toInt() in item.offset until (item.offset + item.size)
+            offset.main.toInt() in item.offset until (item.offset + item.size)
         }?.also {
             draggingItemIndex = it.index
-            draggingItemInitialOffset = Offset(0f, it.offset.toFloat())
+            draggingItemInitialOffset = alongAxis(it.offset.toFloat())
         }
     }
 
@@ -218,26 +208,25 @@ class ColumnDragDropState internal constructor(
         draggingItemDraggedDelta += offset
 
         val draggingItem = draggingItemLayoutInfo ?: return
-        val startOffset = draggingItemInitialOffset + draggingItemDraggedDelta
-        val middleY = startOffset.y + (draggingItem.size / 2f)
+        val start = (draggingItemInitialOffset + draggingItemDraggedDelta).main
+        val middle = start + (draggingItem.size / 2f)
 
         val targetItem = state.layoutInfo.visibleItemsInfo.find { item ->
-            middleY.toInt() in item.offset until (item.offset + item.size) &&
+            middle.toInt() in item.offset until (item.offset + item.size) &&
                 draggingItem.index != item.index
         }
 
         if (targetItem != null) {
             onMove(draggingItem.index, targetItem.index)
             draggingItemIndex = targetItem.index
-        } else {
-            val overscroll = when {
-                draggingItemDraggedDelta.y < 0 ->
-                    (startOffset.y - state.layoutInfo.viewportStartOffset).coerceAtMost(0f)
-                draggingItemDraggedDelta.y > 0 ->
-                    ((startOffset.y + draggingItem.size) - state.layoutInfo.viewportEndOffset).coerceAtLeast(0f)
-                else -> 0f
-            }
-            if (overscroll != 0f) scrollChannel.trySend(overscroll)
+            return
         }
+        val dragged = draggingItemDraggedDelta.main
+        val overscroll = when {
+            dragged < 0 -> (start - state.layoutInfo.viewportStartOffset).coerceAtMost(0f)
+            dragged > 0 -> ((start + draggingItem.size) - state.layoutInfo.viewportEndOffset).coerceAtLeast(0f)
+            else -> 0f
+        }
+        if (overscroll != 0f) scrollChannel.trySend(overscroll)
     }
 }

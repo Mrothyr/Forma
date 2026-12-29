@@ -14,6 +14,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Changed
 
+- `RowDragDropState` und `ColumnDragDropState` teilen sich eine interne Implementierung. Dadurch meldet `RowDragDropState.scrollChannel` jetzt – wie `ColumnDragDropState` – das Überscrollen am Rand (bisher blieb der Channel leer).
 - `FormaSliderListItem` zeigt ohne `valueLabel` bei Wertebereichen mit Spanne ≤ 1 (z. B. 0..1) zwei Nachkommastellen statt nur 0 oder 1.
 - `FormaFloatingActionButton(blurEnabled = true)`: Der wirkungslose `RenderEffect` ist entfernt, die Optik (85 % Transluzenz, feste Schattenhöhe) bleibt; KDoc beschreibt das Verhalten ehrlich.
 - `formaCallColors` leitet die Antwort-Farben im Light-Modus wie im Dark-Modus aus Primary-Hue ab (bisher feste Grüntöne). Mit dem Standard-Hue ergibt das etwa `#066E29` (Antwort), `#9EF7A7` (Container) und `#002200` (Text auf Container).
