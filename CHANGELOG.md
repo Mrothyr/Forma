@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Changed
 
+- `FormaListItem` zeigt bei gesetztem `avatarName` einen `FormaAvatar` (inkl. `photoUri`, `badgeIcon`, `badgeColor`); bisher wurden diese Parameter ignoriert.
 - `customSeedColor` hat nun Vorrang vor der dynamischen Wallpaper-Farbe, wie in der Doku beschrieben.
 
 ### Fixed

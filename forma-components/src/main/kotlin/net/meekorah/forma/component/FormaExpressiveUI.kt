@@ -786,6 +786,17 @@ fun FormaListItem(
                     }
                 }
                 Spacer(modifier = Modifier.width(spacing))
+            } else if (avatarName != null) {
+                FormaAvatar(
+                    name = avatarName,
+                    photoUri = photoUri,
+                    icon = leadingIcon,
+                    shape = avatarShape,
+                    badgeIcon = badgeIcon,
+                    badgeColor = badgeColor,
+                    modifier = Modifier.size(avatarSize)
+                )
+                Spacer(modifier = Modifier.width(spacing))
             } else if (leadingIcon != null) {
                 FormaLeadingIconTile(icon = leadingIcon)
                 Spacer(modifier = Modifier.width(spacing))
