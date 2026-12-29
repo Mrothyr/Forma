@@ -21,7 +21,10 @@ Wenn projektspezifische Regeln in dieser AGENTS.md vom Styleguide abweichen, gel
 
 ## Weiterführende Dokumente
 
-[FORMA.md](FORMA.md): Vision, Phasen, Modulstruktur, Komponenten-Inventar und Design-Prinzipien (Kontext).
+- [FORMA.md](FORMA.md): Vision, Phasen, Modulstruktur, Komponenten-Inventar, Design-Prinzipien und
+  **Offene Themen** (bekannte Lücken, geplante Arbeit).
+- [CHANGELOG.md](CHANGELOG.md): nutzerrelevante Änderungen (Keep a Changelog).
+- [API-KONSISTENZ.md](API-KONSISTENZ.md): geplante inkompatible API-Bereinigung (`2.0.0`) mit getroffenen Entscheidungen.
 
 ## Projekt in einem Satz
 
@@ -33,7 +36,8 @@ Expressive): Eine geteilte `FormaConfig` steuert das Aussehen aller Forma-Apps.
 ```bash
 ./gradlew assembleDebug                                 # Build aller Module
 ./gradlew :sample:assembleDebug                         # Sample-App (Forma Settings)
-./gradlew :forma-components:verifyRoborazziDebug        # Screenshot-Tests prüfen
+./gradlew :forma-core:testDebugUnitTest :forma-theme:testDebugUnitTest   # Logik-Tests
+./gradlew :forma-components:verifyRoborazziDebug        # Screenshot- und Logik-Tests prüfen
 ./gradlew :forma-components:compareRoborazziDebug       # Vergleichsreport (wie CI)
 ./gradlew :forma-components:recordRoborazziDebug        # Referenz-Screenshots neu aufnehmen
 ./gradlew dokkaGenerate                                 # API-Doku
@@ -64,7 +68,10 @@ Paket-Root: `net.meekorah.forma`. Quellcode unter `<modul>/src/main/kotlin`.
   nicht hartkodiert.
 - Öffentliche APIs brauchen KDoc. Inkompatible Import-Änderungen über
   `@Deprecated`-Typealiases abfedern.
-- Versionen nur in `gradle/libs.versions.toml` pflegen.
+- Abhängigkeitsversionen nur in `gradle/libs.versions.toml` pflegen; die Forma-Version nur in
+  `gradle.properties` (`formaVersion`), alles andere leitet sich daraus ab.
+- Texte, die der Nutzer sieht oder TalkBack vorliest, kommen aus `strings.xml`
+  (`forma-components/src/main/res`), mit Englisch (`values`) und Deutsch (`values-de`).
 
 ## Screenshot-Tests
 
@@ -74,10 +81,14 @@ Paket-Root: `net.meekorah.forma`. Quellcode unter `<modul>/src/main/kotlin`.
   geänderten PNGs im selben Commit einchecken. Unbeabsichtigte Diffs nicht
   „wegrecorden“, sondern Ursache klären.
 - Neue Komponente → passenden Screenshot-Test ergänzen.
+- Reine Logik (Konfiguration, Farbmathematik, Helfer) bekommt JUnit-Tests im jeweiligen Modul
+  (`<modul>/src/test/kotlin`).
 
 ## Abschluss einer Aufgabe
 
 1. `./gradlew assembleDebug` läuft durch.
 2. Bei UI-Änderungen: `verifyRoborazziDebug` grün oder Screenshots bewusst aktualisiert.
-3. `FORMA.md` (Komponenten-Inventar) mitpflegen, wenn Komponenten hinzukommen oder entfallen.
-4. Kurzer Bericht gemäß `STYLEGUIDE.md` §0.8.
+3. `FORMA.md` (Komponenten-Inventar) mitpflegen, wenn Komponenten hinzukommen oder entfallen;
+   Abschnitt „Open Topics“ aktualisieren, wenn Lücken geschlossen werden oder neue auffallen.
+4. `CHANGELOG.md` unter `[Unreleased]` ergänzen (Einträge auf Deutsch, Wirkung für Nutzer).
+5. Kurzer Bericht gemäß `STYLEGUIDE.md` §0.8.
