@@ -165,7 +165,7 @@ fun FormaPreviewTile(
         FormaText(
             text = label,
             style = if (selected) {
-                FormaDesign.typography.labelSmall
+                FormaDesign.typography.labelSmallEmphasized
             } else {
                 FormaDesign.typography.labelSmall
             },

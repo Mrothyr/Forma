@@ -22,6 +22,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `FormaPreviewTile` hebt den Titel der ausgewählten Kachel mit dem betonten Textstil hervor; beide Zweige verwendeten zuvor denselben Stil.
 - `FormaListItem` setzt die „ausgewählt“-Semantik nur noch bei auswählbaren oder ausgewählten Items; bisher meldete TalkBack jede Zeile als „nicht ausgewählt“.
 - `FormaListItem` mit `enabled = false` dimmt Überschrift und Beschreibung und meldet sich als deaktiviert (TalkBack).
 - `FormaListItem` verwendet `onSurface` als Textfarbe, wenn keine umgebende Surface eine Inhaltsfarbe setzt; im Dark-Modus war der Text zuvor schwarz auf dunkler Karte.
