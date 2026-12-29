@@ -26,8 +26,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -51,6 +53,8 @@ import net.meekorah.forma.shape.formaCornerDp
 /** Default dimension and typography constants for Forma list item components. */
 object FormaListItemDefaults {
     val MinHeight: Dp = 56.dp
+    /** Alpha of headline and supporting text when the item is disabled (Material disabled-content alpha). */
+    const val DisabledTextAlpha: Float = 0.38f
     val AvatarSize: Dp = 48.dp
     val CompactAvatarSize: Dp = 44.dp
     val HorizontalPadding: Dp = 16.dp
@@ -278,6 +282,9 @@ fun FormaListItem(
             .then(clickModifier)
             .semantics(mergeDescendants = true) {
                 this.selected = isSelected
+                if (!enabled) {
+                    disabled()
+                }
                 if (hasClickAction) {
                     this.role = resolvedRole
                 }
@@ -330,7 +337,11 @@ fun FormaListItem(
                 Spacer(modifier = Modifier.width(spacing))
             }
 
-            Column(modifier = Modifier.weight(1f)) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .alpha(if (enabled) 1f else FormaListItemDefaults.DisabledTextAlpha)
+            ) {
                 FormaText(
                     text = headline,
                     style = headlineStyle,
