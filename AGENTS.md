@@ -53,7 +53,7 @@ Paket-Root: `net.meekorah.forma`. Quellcode unter `<modul>/src/main/kotlin`.
 
 ## Harte Regeln
 
-- **`forma-core` ist reines Kotlin** — keine Compose- oder Android-UI-Imports.
+- **`forma-core` ist UI-frei** — keine Compose- oder Android-UI-Imports (technisch ein Android-Library-Modul).
 - Abhängigkeiten nur in Pfeilrichtung oben; keine Rückwärts- oder Querverweise.
 - **Primitive-Hierarchie in `forma-components`:** Komponenten nutzen intern
   `FormaDesign`, `FormaText` und `FormaIcon` statt `MaterialTheme`, `Text` und
