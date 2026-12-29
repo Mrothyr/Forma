@@ -2,17 +2,18 @@ package net.meekorah.forma.provider
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.withContext
 import net.meekorah.forma.FormaConfig
 import net.meekorah.forma.FormaConfigSnapshot
 import net.meekorah.forma.FormaDefaults
@@ -35,22 +36,21 @@ fun rememberSharedFormaConfig(
     val fallbackSnapshot = remember(fallback) { fallback.toSnapshot() }
     var config by remember { mutableStateOf(fallbackSnapshot) }
     val lifecycleOwner = LocalLifecycleOwner.current
-    val scope = rememberCoroutineScope()
 
-    // Helper: query provider on IO and update state on main
+    // Conflated trigger: queries run strictly one after another, so a slow
+    // older query can never overwrite the result of a newer one.
+    val refreshRequests = remember { Channel<Unit>(Channel.CONFLATED) }
     fun requery() {
-        scope.launch(Dispatchers.IO) {
-            val result = FormaThemeClient.queryConfig(context, fallbackSnapshot)
-            launch(Dispatchers.Main) {
-                config = result
-            }
-        }
+        refreshRequests.trySend(Unit)
     }
 
-    // Initial query
-    DisposableEffect(Unit) {
-        requery()
-        onDispose { }
+    LaunchedEffect(context, fallbackSnapshot) {
+        requery() // initial query
+        for (request in refreshRequests) {
+            config = withContext(Dispatchers.IO) {
+                FormaThemeClient.queryConfig(context, fallbackSnapshot)
+            }
+        }
     }
 
     // ContentObserver — re-queries when provider notifies a change
