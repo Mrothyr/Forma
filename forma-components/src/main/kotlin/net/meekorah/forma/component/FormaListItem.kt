@@ -281,7 +281,9 @@ fun FormaListItem(
             .fillMaxWidth()
             .then(clickModifier)
             .semantics(mergeDescendants = true) {
-                this.selected = isSelected
+                if (selectable || isSelected) {
+                    this.selected = isSelected
+                }
                 if (!enabled) {
                     disabled()
                 }
