@@ -35,6 +35,8 @@ dependencies {
     api libs.compose.foundation
     api libs.material.icons.extended
     api libs.compose.ui.graphics
+
+    testImplementation libs.junit
 }
 
 afterEvaluate {
