@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +36,40 @@ fun CatalogTab() {
     }
 }
 
+/** One catalog section: a header with the given title and the composable content below it. */
+internal class CatalogSection(@StringRes val title: Int, val content: @Composable (onOpenScreen: (DemoScreen) -> Unit) -> Unit)
+
+/** All catalog sections in display order: inputs and buttons, lists and content, dialogs and screens. */
+internal val CatalogSections = listOf(
+    CatalogSection(R.string.cat_buttons) { ButtonsSection() },
+    CatalogSection(R.string.cat_icon_buttons) { IconButtonsSection() },
+    CatalogSection(R.string.cat_chips) { ChipsSection() },
+    CatalogSection(R.string.cat_options) { OptionsSection() },
+    CatalogSection(R.string.cat_toggles) { TogglesSection() },
+    CatalogSection(R.string.cat_text_fields) { TextFieldsSection() },
+    CatalogSection(R.string.cat_sliders) { SlidersSection() },
+    CatalogSection(R.string.cat_list_items) { ListItemsSection() },
+    CatalogSection(R.string.cat_disabled_items) { DisabledItemsSection() },
+    CatalogSection(R.string.cat_avatars) { AvatarsSection() },
+    CatalogSection(R.string.cat_groups) { GroupsSection() },
+    CatalogSection(R.string.cat_cards) { CardsSection() },
+    CatalogSection(R.string.cat_swipe) { SwipeSection() },
+    CatalogSection(R.string.cat_reorder) { ReorderSection() },
+    CatalogSection(R.string.cat_alphabet) { AlphabetSection() },
+    CatalogSection(R.string.cat_empty_state) { EmptyStateSection() },
+    CatalogSection(R.string.cat_loading) { LoadingSection() },
+    CatalogSection(R.string.cat_dialogs) { DialogsSection() },
+    CatalogSection(R.string.cat_pickers) { PickersSection() },
+    CatalogSection(R.string.cat_menus) { MenusSection() },
+    CatalogSection(R.string.cat_navigation) { NavigationSection() },
+    CatalogSection(R.string.cat_fabs) { FabsSection() },
+    CatalogSection(R.string.cat_overlay) { OverlaySection() },
+    CatalogSection(R.string.cat_screens) { onOpenScreen -> ScreensSection(onOpenScreen) }
+)
+
+/** Number of lazy-list items of the catalog: a header and a content item per section, plus two spacers. */
+internal val CatalogItemCount: Int get() = CatalogSections.size * 2 + 2
+
 @Composable
 private fun CatalogList(onOpenScreen: (DemoScreen) -> Unit) {
     LazyColumn(
@@ -46,42 +79,10 @@ private fun CatalogList(onOpenScreen: (DemoScreen) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item { Spacer(Modifier.height(8.dp)) }
-
-        // Input and buttons
-        catalogSection(R.string.cat_buttons) { ButtonsSection() }
-        catalogSection(R.string.cat_icon_buttons) { IconButtonsSection() }
-        catalogSection(R.string.cat_chips) { ChipsSection() }
-        catalogSection(R.string.cat_options) { OptionsSection() }
-        catalogSection(R.string.cat_toggles) { TogglesSection() }
-        catalogSection(R.string.cat_text_fields) { TextFieldsSection() }
-        catalogSection(R.string.cat_sliders) { SlidersSection() }
-
-        // Lists and content
-        catalogSection(R.string.cat_list_items) { ListItemsSection() }
-        catalogSection(R.string.cat_disabled_items) { DisabledItemsSection() }
-        catalogSection(R.string.cat_avatars) { AvatarsSection() }
-        catalogSection(R.string.cat_groups) { GroupsSection() }
-        catalogSection(R.string.cat_cards) { CardsSection() }
-        catalogSection(R.string.cat_swipe) { SwipeSection() }
-        catalogSection(R.string.cat_reorder) { ReorderSection() }
-        catalogSection(R.string.cat_alphabet) { AlphabetSection() }
-        catalogSection(R.string.cat_empty_state) { EmptyStateSection() }
-        catalogSection(R.string.cat_loading) { LoadingSection() }
-
-        // Dialogs, navigation and screens
-        catalogSection(R.string.cat_dialogs) { DialogsSection() }
-        catalogSection(R.string.cat_pickers) { PickersSection() }
-        catalogSection(R.string.cat_menus) { MenusSection() }
-        catalogSection(R.string.cat_navigation) { NavigationSection() }
-        catalogSection(R.string.cat_fabs) { FabsSection() }
-        catalogSection(R.string.cat_overlay) { OverlaySection() }
-        catalogSection(R.string.cat_screens) { ScreensSection(onOpenScreen) }
-
+        CatalogSections.forEach { section ->
+            item { FormaSectionHeader(title = stringResource(section.title)) }
+            item { section.content(onOpenScreen) }
+        }
         item { Spacer(Modifier.height(32.dp)) }
     }
-}
-
-private fun LazyListScope.catalogSection(@StringRes title: Int, content: @Composable () -> Unit) {
-    item { FormaSectionHeader(title = stringResource(title)) }
-    item { content() }
 }

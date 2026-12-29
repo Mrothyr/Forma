@@ -57,9 +57,6 @@ class SmokeTest {
     }
 
     private companion object {
-        /** Number of items in the catalog list (spacers and section headers included). */
-        const val CatalogItemCount = 50
-
         /** Number of items in the theme list. */
         const val ThemeItemCount = 13
 

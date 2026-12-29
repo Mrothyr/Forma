@@ -20,6 +20,10 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.runtime.remember
 
 /** Centered loading indicator occupying the full parent size. */
 @Composable
@@ -144,5 +148,56 @@ fun FormaCircularProgressIndicator(
         color = color,
         strokeWidth = strokeWidth,
         trackColor = FormaDesign.colorScheme.surfaceContainerHighest
+    )
+}
+
+/**
+ * State of a [FormaPullToRefreshBox]. Hides the Material pull-to-refresh state from the public API;
+ * create it with [rememberFormaPullToRefreshState].
+ */
+class FormaPullToRefreshState internal constructor(internal val state: PullToRefreshState)
+
+/** Remembers a [FormaPullToRefreshState]. */
+@Composable
+fun rememberFormaPullToRefreshState(): FormaPullToRefreshState {
+    val state = rememberPullToRefreshState()
+    return remember(state) { FormaPullToRefreshState(state) }
+}
+
+/**
+ * Container that adds pull-to-refresh to scrollable [content] and shows the Forma loading indicator.
+ *
+ * @param isRefreshing Whether a refresh is currently running.
+ * @param onRefresh Called when the user pulled far enough; set [isRefreshing] to `true` in response.
+ * @param modifier Modifier applied to the container.
+ * @param state State of the gesture, e.g. to coordinate several containers.
+ * @param contentAlignment Alignment of [content] inside the container.
+ * @param content The scrollable content.
+ */
+@Composable
+fun FormaPullToRefreshBox(
+    isRefreshing: Boolean,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier,
+    state: FormaPullToRefreshState = rememberFormaPullToRefreshState(),
+    contentAlignment: Alignment = Alignment.TopStart,
+    content: @Composable BoxScope.() -> Unit
+) {
+    PullToRefreshBox(
+        isRefreshing = isRefreshing,
+        onRefresh = onRefresh,
+        modifier = modifier,
+        state = state.state,
+        contentAlignment = contentAlignment,
+        indicator = {
+            PullToRefreshDefaults.LoadingIndicator(
+                state = state.state,
+                isRefreshing = isRefreshing,
+                modifier = Modifier.align(Alignment.TopCenter),
+                containerColor = FormaDesign.colorScheme.surfaceContainerHigh,
+                color = FormaDesign.colorScheme.primary
+            )
+        },
+        content = content
     )
 }
