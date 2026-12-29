@@ -254,6 +254,7 @@ fun FormaTonalIconButton(
     iconSize: Dp = 20.dp,
     enabled: Boolean = true
 ) {
+    FormaWarnMissingDescription("FormaTonalIconButton", contentDescription)
     val roundness = LocalCardRoundness.current
     val isOverlay = LocalFormaOverlayMode.current
     val resolvedShape = shape ?: RoundedCornerShape(formaCornerDp(14, roundness))
@@ -313,6 +314,7 @@ fun FormaIconButton(
     iconSize: Dp = 24.dp,
     enabled: Boolean = true
 ) {
+    FormaWarnMissingDescription("FormaIconButton", contentDescription)
     val isOverlay = LocalFormaOverlayMode.current
     val resolvedContent = when {
         contentColor != Color.Unspecified -> contentColor

@@ -71,6 +71,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -382,22 +383,29 @@ fun FormaDialog(
                 ) {
                     Box(modifier = Modifier.fillMaxWidth()) {
                         if (showCloseButton) {
-                            Surface(
-                                shape = CircleShape,
-                                color = FormaDesign.colorScheme.surfaceContainerHighest.copy(alpha = 0.75f),
+                            // 48 dp touch target around the 34 dp visual circle (same visual position as before).
+                            Box(
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
-                                    .padding(top = 14.dp, end = 14.dp)
-                                    .size(34.dp),
-                                onClick = { dismissWithAnimation {} }
+                                    .padding(top = 7.dp, end = 7.dp)
+                                    .size(FormaMinTouchTarget)
+                                    .clip(CircleShape)
+                                    .clickable(role = Role.Button) { dismissWithAnimation {} },
+                                contentAlignment = Alignment.Center
                             ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    FormaIcon(
-                                        imageVector = Icons.Default.Close,
-                                        contentDescription = closeLabel,
-                                        tint = FormaDesign.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(18.dp)
-                                    )
+                                Surface(
+                                    shape = CircleShape,
+                                    color = FormaDesign.colorScheme.surfaceContainerHighest.copy(alpha = 0.75f),
+                                    modifier = Modifier.size(34.dp)
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        FormaIcon(
+                                            imageVector = Icons.Default.Close,
+                                            contentDescription = closeLabel,
+                                            tint = FormaDesign.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
                                 }
                             }
                         }

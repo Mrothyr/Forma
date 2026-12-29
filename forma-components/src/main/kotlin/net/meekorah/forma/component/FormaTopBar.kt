@@ -133,6 +133,7 @@ fun FormaTopBarIconButton(
     containerColor: Color = FormaDesign.colorScheme.surfaceContainerHigh,
     enabled: Boolean = true
 ) {
+    FormaWarnMissingDescription("FormaTopBarIconButton", contentDescription)
     Surface(
         onClick = onClick,
         enabled = enabled,

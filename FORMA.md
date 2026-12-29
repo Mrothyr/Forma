@@ -369,9 +369,8 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
   measured and not fixed.
 - **`samsungOneFontFamily`:** the check against `Typeface.DEFAULT` compares by reference; whether it works
   on real devices is unverified.
-- **Accessibility:** a formal audit is still open (Phase 4). Fixed: minimum instead of fixed heights for dialog and reset buttons, TalkBack actions for swipe, slider semantics, 48 dp targets of the top bar buttons. Known spots: icon-only buttons without `contentDescription` give no warning, the alphabet sidebar (18 dp rows) and the dialog close button (34 dp) stay below 48 dp, `FormaExpressiveButton` tiles keep a fixed height.
-- **Tests:** no tests yet for the drag-and-drop states; no screenshot tests for call colors, `FormaSwipeToActionBox`, `FormaWavySlider` and the
-  settings widgets.
+- **Accessibility:** a formal audit is still open (Phase 4). Fixed: minimum instead of fixed heights for dialog and reset buttons, TalkBack actions for swipe, slider semantics, 48 dp targets (top bar buttons, dialog close button, alphabet sidebar, expressive button tiles), per-letter buttons in the alphabet sidebar, and a debug log warning (`FormaA11y`) for icon-only controls without `contentDescription`. The alphabet sidebar rows stay 18 dp tall (the 48 dp touch area is its width).
+- **Tests:** no screenshot tests for dialogs/pickers/sheets/menus (group 2), tooltip, snackbar host, overlay and pull-to-refresh (group 3), and several option rows; the swipe-drag gesture and reorder edge scrolling are untested.
 - **Material in app code:** `scripts/check-app-material-imports.sh` (CI step) fails if an app module imports Material 3; the sample is clean. The public library API still exposes Material types until 2.0, see API-KONSISTENZ.md.
 - **CI:** the screenshot comparison step runs with `continue-on-error`, regressions do not fail the build.
 - **Sample app:** the smoke test only checks that composition does not crash; layout and behavior of the catalog sections are not verified visually.

@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertTouchHeightIsEqualTo
+import androidx.compose.ui.test.assertTouchWidthIsEqualTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -104,5 +106,53 @@ class FormaAccessibilityTest {
         }
 
         rule.onNodeWithContentDescription("Search").assertTouchHeightIsEqualTo(48.dp)
+    }
+
+    @Test
+    fun dialogCloseButtonHasATouchTargetOfAtLeast48dp() {
+        var dismissed = 0
+        rule.setContent {
+            FormaTheme {
+                FormaDialog(onDismissRequest = { dismissed++ }, title = "Title", closeLabel = "Close") { }
+            }
+        }
+
+        rule.onNodeWithContentDescription("Close").assertTouchHeightIsEqualTo(48.dp).assertTouchWidthIsEqualTo(48.dp)
+    }
+
+    @Test
+    fun alphabetSideBarLettersAreButtonsForAccessibilityServices() {
+        val selected = mutableListOf<Char>()
+        rule.setContent {
+            FormaTheme {
+                FormaAlphabetSideBar(
+                    alphabet = listOf('A', 'B', 'C'),
+                    selectedChar = null,
+                    onLetterSelected = { selected += it },
+                    onDragEnd = {}
+                )
+            }
+        }
+
+        rule.onNodeWithContentDescription("B").performSemanticsAction(SemanticsActions.OnClick)
+
+        assertEquals(listOf('B'), selected)
+    }
+
+    @Test
+    fun alphabetSideBarTouchAreaIsAtLeast48dpWide() {
+        rule.setContent {
+            FormaTheme {
+                FormaAlphabetSideBar(
+                    alphabet = listOf('A', 'B', 'C'),
+                    selectedChar = null,
+                    modifier = Modifier.testTag("sidebar"),
+                    onLetterSelected = {},
+                    onDragEnd = {}
+                )
+            }
+        }
+
+        rule.onNodeWithTag("sidebar").assertTouchWidthIsEqualTo(48.dp)
     }
 }

@@ -97,6 +97,7 @@ fun FormaExpressiveButton(
     contentDescription: String? = null,
     labelMaxLines: Int = 1
 ) {
+    if (label == null) FormaWarnMissingDescription("FormaExpressiveButton", contentDescription)
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val roundness = LocalCardRoundness.current
@@ -140,7 +141,7 @@ fun FormaExpressiveButton(
             onClick = onClick,
             enabled = enabled,
             modifier = Modifier
-                .height(size)
+                .height(size.coerceAtLeast(FormaMinTouchTarget))
                 .widthIn(max = size * 1.3f)
                 .fillMaxWidth(),
             shape = RoundedCornerShape(cornerRadius),
