@@ -55,29 +55,44 @@ import net.meekorah.forma.FormaFrameStyle
 
 /** Default dimension and typography constants for Forma list item components. */
 object FormaListItemDefaults {
+    /** Minimum height of a list item. */
     val MinHeight: Dp = 56.dp
     /** Alpha of headline and supporting text when the item is disabled (Material disabled-content alpha). */
     const val DisabledTextAlpha: Float = 0.38f
+    /** Size of the leading avatar or check tile. */
     val AvatarSize: Dp = 48.dp
+    /** Avatar size in compact items. */
     val CompactAvatarSize: Dp = 44.dp
+    /** Horizontal content padding. */
     val HorizontalPadding: Dp = 16.dp
+    /** Horizontal content padding in compact items. */
     val CompactHorizontalPadding: Dp = 14.dp
+    /** Vertical content padding. */
     val VerticalPadding: Dp = 12.dp
+    /** Vertical content padding in compact items. */
     val CompactVerticalPadding: Dp = 10.dp
+    /** Gap between leading element and text. */
     val Spacing: Dp = 16.dp
+    /** Gap between leading element and text in compact items. */
     val CompactSpacing: Dp = 14.dp
+    /** Gap between text and trailing content. */
     val TrailingSpacing: Dp = 12.dp
+    /** Size of the trailing icon. */
     val TrailingIconSize: Dp = 22.dp
 
+    /** Default text style of the headline. */
     @Composable
     fun headlineStyle(): TextStyle = FormaDesign.typography.titleMedium
 
+    /** Default text style of the supporting text. */
     @Composable
     fun supportingStyle(): TextStyle = FormaDesign.typography.bodyMedium
 
+    /** Default text style of the secondary supporting line. */
     @Composable
     fun metaStyle(): TextStyle = FormaDesign.typography.labelMedium
 
+    /** Default shape of a list item. */
     @Composable
     fun shape(): Shape = FormaDesign.shapes.extraLarge
 }

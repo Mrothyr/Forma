@@ -23,49 +23,88 @@ import androidx.graphics.shapes.RoundedPolygon
 
 /** Convenience accessors for all [MaterialShapes] polygons used across Forma components. */
 object FormaMaterialShapes {
+    /** [androidx.compose.material3.MaterialShapes.Circle] polygon. */
     val Circle: RoundedPolygon get() = MaterialShapes.Circle
+    /** [androidx.compose.material3.MaterialShapes.Square] polygon. */
     val Square: RoundedPolygon get() = MaterialShapes.Square
+    /** [androidx.compose.material3.MaterialShapes.Slanted] polygon. */
     val Slanted: RoundedPolygon get() = MaterialShapes.Slanted
+    /** [androidx.compose.material3.MaterialShapes.Arch] polygon. */
     val Arch: RoundedPolygon get() = MaterialShapes.Arch
+    /** [androidx.compose.material3.MaterialShapes.Fan] polygon. */
     val Fan: RoundedPolygon get() = MaterialShapes.Fan
+    /** [androidx.compose.material3.MaterialShapes.Arrow] polygon. */
     val Arrow: RoundedPolygon get() = MaterialShapes.Arrow
+    /** [androidx.compose.material3.MaterialShapes.SemiCircle] polygon. */
     val SemiCircle: RoundedPolygon get() = MaterialShapes.SemiCircle
+    /** [androidx.compose.material3.MaterialShapes.Oval] polygon. */
     val Oval: RoundedPolygon get() = MaterialShapes.Oval
+    /** [androidx.compose.material3.MaterialShapes.Pill] polygon. */
     val Pill: RoundedPolygon get() = MaterialShapes.Pill
+    /** [androidx.compose.material3.MaterialShapes.Triangle] polygon. */
     val Triangle: RoundedPolygon get() = MaterialShapes.Triangle
+    /** [androidx.compose.material3.MaterialShapes.Diamond] polygon. */
     val Diamond: RoundedPolygon get() = MaterialShapes.Diamond
+    /** [androidx.compose.material3.MaterialShapes.ClamShell] polygon. */
     val ClamShell: RoundedPolygon get() = MaterialShapes.ClamShell
+    /** [androidx.compose.material3.MaterialShapes.Pentagon] polygon. */
     val Pentagon: RoundedPolygon get() = MaterialShapes.Pentagon
+    /** [androidx.compose.material3.MaterialShapes.Gem] polygon. */
     val Gem: RoundedPolygon get() = MaterialShapes.Gem
+    /** [androidx.compose.material3.MaterialShapes.Sunny] polygon. */
     val Sunny: RoundedPolygon get() = MaterialShapes.Sunny
+    /** [androidx.compose.material3.MaterialShapes.VerySunny] polygon. */
     val VerySunny: RoundedPolygon get() = MaterialShapes.VerySunny
+    /** [androidx.compose.material3.MaterialShapes.Cookie4Sided] polygon. */
     val Cookie4Sided: RoundedPolygon get() = MaterialShapes.Cookie4Sided
+    /** [androidx.compose.material3.MaterialShapes.Cookie6Sided] polygon. */
     val Cookie6Sided: RoundedPolygon get() = MaterialShapes.Cookie6Sided
+    /** [androidx.compose.material3.MaterialShapes.Cookie7Sided] polygon. */
     val Cookie7Sided: RoundedPolygon get() = MaterialShapes.Cookie7Sided
+    /** [androidx.compose.material3.MaterialShapes.Cookie9Sided] polygon. */
     val Cookie9Sided: RoundedPolygon get() = MaterialShapes.Cookie9Sided
+    /** [androidx.compose.material3.MaterialShapes.Cookie12Sided] polygon. */
     val Cookie12Sided: RoundedPolygon get() = MaterialShapes.Cookie12Sided
+    /** [androidx.compose.material3.MaterialShapes.Clover4Leaf] polygon. */
     val Clover4Leaf: RoundedPolygon get() = MaterialShapes.Clover4Leaf
+    /** [androidx.compose.material3.MaterialShapes.Clover8Leaf] polygon. */
     val Clover8Leaf: RoundedPolygon get() = MaterialShapes.Clover8Leaf
+    /** [androidx.compose.material3.MaterialShapes.Burst] polygon. */
     val Burst: RoundedPolygon get() = MaterialShapes.Burst
+    /** [androidx.compose.material3.MaterialShapes.SoftBurst] polygon. */
     val SoftBurst: RoundedPolygon get() = MaterialShapes.SoftBurst
+    /** [androidx.compose.material3.MaterialShapes.Boom] polygon. */
     val Boom: RoundedPolygon get() = MaterialShapes.Boom
+    /** [androidx.compose.material3.MaterialShapes.SoftBoom] polygon. */
     val SoftBoom: RoundedPolygon get() = MaterialShapes.SoftBoom
+    /** [androidx.compose.material3.MaterialShapes.Flower] polygon. */
     val Flower: RoundedPolygon get() = MaterialShapes.Flower
+    /** [androidx.compose.material3.MaterialShapes.Puffy] polygon. */
     val Puffy: RoundedPolygon get() = MaterialShapes.Puffy
+    /** [androidx.compose.material3.MaterialShapes.PuffyDiamond] polygon. */
     val PuffyDiamond: RoundedPolygon get() = MaterialShapes.PuffyDiamond
+    /** [androidx.compose.material3.MaterialShapes.PixelCircle] polygon. */
     val PixelCircle: RoundedPolygon get() = MaterialShapes.PixelCircle
+    /** [androidx.compose.material3.MaterialShapes.PixelTriangle] polygon. */
     val PixelTriangle: RoundedPolygon get() = MaterialShapes.PixelTriangle
+    /** [androidx.compose.material3.MaterialShapes.Ghostish] polygon. */
     val Ghostish: RoundedPolygon get() = MaterialShapes.Ghostish
+    /** [androidx.compose.material3.MaterialShapes.Heart] polygon. */
     val Heart: RoundedPolygon get() = MaterialShapes.Heart
+    /** [androidx.compose.material3.MaterialShapes.Bun] polygon. */
     val Bun: RoundedPolygon get() = MaterialShapes.Bun
 
+    /** Polygons offered as avatar shapes. */
     val AvatarPolygons: List<RoundedPolygon>
         get() = listOf(Circle, Cookie9Sided, Clover4Leaf, Arch, Pill, Gem, Sunny, PixelCircle)
 
+    /** Polygon sequence for the incoming-call pulse animation. */
     val IncomingCallPulse: List<RoundedPolygon>
         get() = listOf(Circle, Cookie9Sided, Clover4Leaf, Circle)
 
+    /** [androidx.compose.material3.MaterialShapes.AvatarMorphStart] polygon. */
     val AvatarMorphStart: RoundedPolygon get() = Circle
+    /** [androidx.compose.material3.MaterialShapes.AvatarMorphEnd] polygon. */
     val AvatarMorphEnd: RoundedPolygon get() = Cookie9Sided
 }
 
@@ -119,8 +158,11 @@ enum class FormaExpressiveAvatarShape(val id: Int, val label: String) {
     }
 }
 
+/** Avatar shape index of the squircle (Material `large` shape). */
 const val FORMA_AVATAR_SHAPE_SQUIRCLE: Int = 0
+/** Avatar shape index of the circle. */
 const val FORMA_AVATAR_SHAPE_CIRCLE: Int = 1
+/** Avatar shape index of the 9-sided cookie. */
 const val FORMA_AVATAR_SHAPE_COOKIE_9: Int = 20
 
 /** Resolves a [FormaExpressiveAvatarShape] index to a Compose [Shape]. 0 = squircle (Material `large`). */
@@ -165,6 +207,7 @@ fun formaAvatarShape(shapeIndex: Int): Shape = when (shapeIndex) {
     else -> FormaDesign.shapes.large
 }
 
+/** Remembers a clip [Shape] for [polygon]. */
 @Composable
 fun formaPolygonShape(polygon: RoundedPolygon): Shape = polygon.toShape()
 

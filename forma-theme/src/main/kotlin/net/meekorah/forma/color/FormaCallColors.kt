@@ -21,17 +21,29 @@ import net.meekorah.forma.LocalCallColors
  */
 @Immutable
 data class FormaCallColors(
+    /** Container color of the answer button. */
     val answer: Color,
+    /** Content color on [answer]. */
     val onAnswer: Color,
+    /** Softer container for answer-related surfaces. */
     val answerContainer: Color,
+    /** Content color on [answerContainer]. */
     val onAnswerContainer: Color,
+    /** Container color of the decline button. */
     val decline: Color,
+    /** Content color on [decline]. */
     val onDecline: Color,
+    /** Softer container for decline-related surfaces. */
     val declineContainer: Color,
+    /** Content color on [declineContainer]. */
     val onDeclineContainer: Color,
+    /** Container color of the hold button (tertiary). */
     val hold: Color,
+    /** Content color on [hold]. */
     val onHold: Color,
+    /** Softer container for hold-related surfaces. */
     val holdContainer: Color,
+    /** Content color on [holdContainer]. */
     val onHoldContainer: Color
 )
 

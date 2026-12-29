@@ -32,6 +32,7 @@ fun FormaIcon(
     )
 }
 
+/** [Painter] overload of [FormaIcon]; see the [ImageVector] overload for the parameters. */
 @Composable
 fun FormaIcon(
     painter: Painter,

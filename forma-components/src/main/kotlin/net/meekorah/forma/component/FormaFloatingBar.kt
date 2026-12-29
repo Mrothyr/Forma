@@ -45,8 +45,11 @@ import kotlin.math.roundToInt
 
 /** Tab descriptor for the floating bar slider preview. */
 data class FormaFloatingBarTab(
+    /** Label of the tab. */
     val label: String,
+    /** Icon shown while the tab is selected. */
     val selectedIcon: ImageVector,
+    /** Icon shown while the tab is not selected. */
     val unselectedIcon: ImageVector
 )
 

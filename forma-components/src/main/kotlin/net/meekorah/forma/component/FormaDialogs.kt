@@ -111,10 +111,15 @@ val LocalFormaDialogDismiss = compositionLocalOf<((() -> Unit) -> Unit)?> { null
 /** Describes a single action button inside a [FormaDialog] or [FormaBottomSheet]. */
 @Immutable
 data class FormaDialogAction(
+    /** Text of the button. */
     val label: String,
+    /** Called when the button is clicked. With [dismissOnClick] the dialog or sheet closes afterwards; do not call the dismiss callback here. */
     val onClick: () -> Unit,
+    /** Styles the button with the error colors. */
     val destructive: Boolean = false,
+    /** Whether the button can be clicked. */
     val enabled: Boolean = true,
+    /** Whether the dialog or sheet closes after [onClick] ran. */
     val dismissOnClick: Boolean = true
 )
 

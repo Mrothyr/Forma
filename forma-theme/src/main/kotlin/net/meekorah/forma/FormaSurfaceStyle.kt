@@ -14,6 +14,8 @@ import androidx.compose.runtime.Immutable
  */
 @Immutable
 data class FormaSurfaceStyle(
+    /** Whether grouped items are drawn as cards. */
     val showCards: Boolean,
+    /** Whether grouped items are separated by dividers. */
     val showDividers: Boolean
 )

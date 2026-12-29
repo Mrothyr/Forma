@@ -49,10 +49,15 @@ import kotlin.math.roundToInt
 
 /** Describes one side of a swipe-to-action gesture (icon, colors, enabled state). */
 data class FormaSwipeAction(
+    /** Icon revealed behind the item. */
     val icon: ImageVector,
+    /** Accessibility description of the icon. */
     val contentDescription: String,
+    /** Background color revealed while swiping. */
     val containerColor: Color,
+    /** Color of the icon and its circle. */
     val contentColor: Color,
+    /** Whether swiping to this side is possible. */
     val enabled: Boolean = true
 )
 

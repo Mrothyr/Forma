@@ -32,14 +32,17 @@ class GridDragDropState internal constructor(
     private val state: LazyGridState,
     private val onMove: (Int, Int) -> Unit
 ) {
+    /** Index of the item currently being dragged, or `null`. */
     var draggingItemIndex by mutableStateOf<Int?>(null)
         private set
 
+    /** Emits the overscroll in pixels when the dragged item reaches the viewport edge; the host scrolls the list. */
     val scrollChannel = Channel<Float>()
 
     private var draggingItemDraggedDelta by mutableStateOf(Offset.Zero)
     private var draggingItemInitialOffset by mutableStateOf(Offset.Zero)
 
+    /** Offset of the dragged item relative to its current layout position, for drawing it under the finger. */
     val draggingItemOffset: Offset
         get() = draggingItemLayoutInfo?.let { item ->
             draggingItemInitialOffset + draggingItemDraggedDelta - item.offset.toOffset()
@@ -48,6 +51,7 @@ class GridDragDropState internal constructor(
     private val draggingItemLayoutInfo: LazyGridItemInfo?
         get() = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == draggingItemIndex }
 
+    /** Starts dragging the item at [offset] (position in the list). */
     fun onDragStart(offset: Offset) {
         state.layoutInfo.visibleItemsInfo.firstOrNull { item ->
             offset.x.toInt() in item.offset.x until (item.offset.x + item.size.width) &&
@@ -58,12 +62,14 @@ class GridDragDropState internal constructor(
         }
     }
 
+    /** Ends or cancels the drag. */
     fun onDragInterrupted() {
         draggingItemIndex = null
         draggingItemDraggedDelta = Offset.Zero
         draggingItemInitialOffset = Offset.Zero
     }
 
+    /** Moves the dragged item by [offset] and reorders when it crosses another item. */
     fun onDrag(offset: Offset) {
         draggingItemDraggedDelta += offset
 
@@ -118,16 +124,22 @@ class RowDragDropState internal constructor(
 ) {
     private val engine = LazyListReorderEngine(state, onMove, vertical = false)
 
+    /** Index of the item currently being dragged, or `null`. */
     val draggingItemIndex: Int? get() = engine.draggingItemIndex
 
+    /** Emits the overscroll in pixels when the dragged item reaches the viewport edge; the host scrolls the list. */
     val scrollChannel: Channel<Float> get() = engine.scrollChannel
 
+    /** Offset of the dragged item relative to its current layout position, for drawing it under the finger. */
     val draggingItemOffset: Offset get() = engine.draggingItemOffset
 
+    /** Starts dragging the item at [offset] (position in the list). */
     fun onDragStart(offset: Offset) = engine.onDragStart(offset)
 
+    /** Ends or cancels the drag. */
     fun onDragInterrupted() = engine.onDragInterrupted()
 
+    /** Moves the dragged item by [offset] and reorders when it crosses another item. */
     fun onDrag(offset: Offset) = engine.onDrag(offset)
 }
 
@@ -150,16 +162,22 @@ class ColumnDragDropState internal constructor(
 ) {
     private val engine = LazyListReorderEngine(state, onMove, vertical = true)
 
+    /** Index of the item currently being dragged, or `null`. */
     val draggingItemIndex: Int? get() = engine.draggingItemIndex
 
+    /** Emits the overscroll in pixels when the dragged item reaches the viewport edge; the host scrolls the list. */
     val scrollChannel: Channel<Float> get() = engine.scrollChannel
 
+    /** Offset of the dragged item relative to its current layout position, for drawing it under the finger. */
     val draggingItemOffset: Offset get() = engine.draggingItemOffset
 
+    /** Starts dragging the item at [offset] (position in the list). */
     fun onDragStart(offset: Offset) = engine.onDragStart(offset)
 
+    /** Ends or cancels the drag. */
     fun onDragInterrupted() = engine.onDragInterrupted()
 
+    /** Moves the dragged item by [offset] and reorders when it crosses another item. */
     fun onDrag(offset: Offset) = engine.onDrag(offset)
 }
 

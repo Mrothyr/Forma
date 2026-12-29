@@ -60,26 +60,40 @@ import kotlin.math.abs
 /** Container/content color pair for a single avatar instance. */
 @androidx.compose.runtime.Immutable
 data class FormaAvatarColors(
+    /** Background color of the avatar. */
     val container: Color,
+    /** Color of initials and icons on the avatar. */
     val content: Color
 )
 
 /** Default constants for avatar sizing, badge dimensions, and HSL color generation. */
 object FormaAvatarDefaults {
+    /** Number of hue buckets a contact name is mapped to. */
     const val HueCount: Int = 12
 
+    /** Default icon size inside an avatar. */
     val IconSize: Dp = 24.dp
+    /** Diameter of the badge in the avatar corner. */
     val BadgeSize: Dp = 18.dp
+    /** Icon size inside the badge. */
     val BadgeIconSize: Dp = 12.dp
 
+    /** HSL saturation of the tinted container in light themes. */
     const val LightContainerSaturation: Float = 0.62f
+    /** HSL lightness of the tinted container in light themes. */
     const val LightContainerLightness: Float = 0.82f
+    /** HSL saturation of initials/icons in light themes. */
     const val LightContentSaturation: Float = 0.88f
+    /** HSL lightness of initials/icons in light themes. */
     const val LightContentLightness: Float = 0.22f
 
+    /** HSL saturation of the tinted container in dark themes. */
     const val DarkContainerSaturation: Float = 0.34f
+    /** HSL lightness of the tinted container in dark themes. */
     const val DarkContainerLightness: Float = 0.26f
+    /** HSL saturation of initials/icons in dark themes. */
     const val DarkContentSaturation: Float = 0.80f
+    /** HSL lightness of initials/icons in dark themes. */
     const val DarkContentLightness: Float = 0.88f
 }
 
@@ -89,8 +103,11 @@ object FormaAvatarDefaults {
 
 /** Standard elevation presets used across Forma components. */
 object FormaElevation {
+    /** No shadow. */
     val Flat: Dp = 0.dp
+    /** Slightly raised surface (e.g. avatar badge). */
     val Raised: Dp = 3.dp
+    /** Floating element such as a FAB. */
     val Floating: Dp = 6.dp
 }
 

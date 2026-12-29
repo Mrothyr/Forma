@@ -13,8 +13,12 @@ import net.meekorah.forma.core.BuildConfig
  * Derived from `formaVersion` in `gradle.properties`, the single place where it is maintained.
  */
 object FormaVersion {
+    /** Major version, from `formaVersion` in `gradle.properties`. */
     const val MAJOR = BuildConfig.VERSION_MAJOR
+    /** Minor version, from `formaVersion` in `gradle.properties`. */
     const val MINOR = BuildConfig.VERSION_MINOR
+    /** Patch version, from `formaVersion` in `gradle.properties`. */
     const val PATCH = BuildConfig.VERSION_PATCH
+    /** Version as `MAJOR.MINOR.PATCH`. */
     const val NAME = "$MAJOR.$MINOR.$PATCH"
 }

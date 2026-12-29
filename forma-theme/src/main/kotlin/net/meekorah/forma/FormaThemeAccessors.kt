@@ -18,16 +18,19 @@ import androidx.compose.runtime.ReadOnlyComposable
  * Delegates to [MaterialTheme] under the hood — the values are set by [FormaTheme].
  */
 object FormaDesign {
+    /** Current color scheme. */
     val colorScheme: ColorScheme
         @Composable
         @ReadOnlyComposable
         get() = MaterialTheme.colorScheme
 
+    /** Current typography. */
     val typography: Typography
         @Composable
         @ReadOnlyComposable
         get() = MaterialTheme.typography
 
+    /** Current shapes. */
     val shapes: Shapes
         @Composable
         @ReadOnlyComposable

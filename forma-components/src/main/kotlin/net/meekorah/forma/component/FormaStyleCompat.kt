@@ -10,12 +10,14 @@
  */
 package net.meekorah.forma.component
 
+/** Deprecated alias of [net.meekorah.forma.FormaSurfaceStyle]. */
 @Deprecated(
     "Moved to net.meekorah.forma.FormaSurfaceStyle",
     replaceWith = ReplaceWith("net.meekorah.forma.FormaSurfaceStyle")
 )
 typealias FormaSurfaceStyle = net.meekorah.forma.FormaSurfaceStyle
 
+/** Deprecated alias of [net.meekorah.forma.FormaAvatarStyle]. */
 @Deprecated(
     "Moved to net.meekorah.forma.FormaAvatarStyle",
     replaceWith = ReplaceWith("net.meekorah.forma.FormaAvatarStyle")

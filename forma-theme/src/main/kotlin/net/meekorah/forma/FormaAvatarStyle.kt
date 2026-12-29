@@ -15,9 +15,14 @@ import androidx.compose.ui.graphics.Shape
  */
 @Immutable
 data class FormaAvatarStyle(
+    /** Show the contact photo when available. */
     val showPicture: Boolean,
+    /** Show initials when no photo is shown. */
     val showFirstLetter: Boolean,
+    /** Tint placeholder avatars per contact. */
     val colorful: Boolean,
+    /** Draw a gradient behind placeholder avatars. */
     val gradient: Boolean,
+    /** Clip shape of the avatar. */
     val shape: Shape
 )

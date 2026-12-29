@@ -31,6 +31,7 @@ import kotlinx.serialization.Transient
  */
 @Serializable
 enum class FormaPaletteStyle(
+    /** Stable string identifier for serialization and preferences. */
     @Transient val id: String = "",
     @Transient val primaryChromaFactor: Float = 0f,
     @Transient val primaryHueShift: Float = 0f,
@@ -69,6 +70,7 @@ enum class FormaPaletteStyle(
     @SerialName("sunset_glow")
     SunsetGlow("sunset_glow", 1.25f, 0f, -38f, 0.65f, -78f, 0.7f, 1.2f, hueAnchor = 32f, hueAnchorWeight = 0.6f);
 
+    /** Resolves the hue used for the primary palette from [seedHue] (anchor pull, then [primaryHueShift]); result in 0..360. */
     fun resolveHue(seedHue: Float): Float {
         val anchored = hueAnchor?.let { anchor ->
             val weight = hueAnchorWeight.coerceIn(0f, 1f)

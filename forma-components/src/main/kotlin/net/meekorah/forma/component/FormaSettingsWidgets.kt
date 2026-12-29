@@ -58,10 +58,15 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 
 /** Default dimensions for preview tiles. */
 object FormaPreviewTileDefaults {
+    /** Default tile width. */
     val Width: Dp = 108.dp
+    /** Default height of the preview area. */
     val PreviewHeight: Dp = 84.dp
+    /** Size of the selection badge. */
     val BadgeSize: Dp = 22.dp
+    /** Icon size inside the selection badge. */
     val BadgeIconSize: Dp = 14.dp
+    /** Gap between tiles. */
     val Spacing: Dp = 12.dp
 }
 

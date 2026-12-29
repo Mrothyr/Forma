@@ -49,18 +49,32 @@ object FormaDefaults : FormaConfig {
  * happens in `formaFontFamilyFromId()`.
  */
 object FormaFontFamilyIds {
+    /** ID of the `sans_serif` font family. */
     const val SANS_SERIF = "sans_serif"
+    /** ID of the `roboto` font family. */
     const val ROBOTO = "roboto"
+    /** ID of the `ubuntu` font family. */
     const val UBUNTU = "ubuntu"
+    /** ID of the `samsung_one` font family. */
     const val SAMSUNG_ONE = "samsung_one"
+    /** ID of the `inter` font family. */
     const val INTER = "inter"
+    /** ID of the `poppins` font family. */
     const val POPPINS = "poppins"
+    /** ID of the `serif` font family. */
     const val SERIF = "serif"
+    /** ID of the `monospace` font family. */
     const val MONOSPACE = "monospace"
+    /** ID of the `cursive` font family. */
     const val CURSIVE = "cursive"
+    /** ID of the `casual` font family. */
     const val CASUAL = "casual"
+    /** ID of the `condensed` font family. */
     const val CONDENSED = "sans_serif_condensed"
+    /** ID of the `light` font family. */
     const val LIGHT = "sans_serif_light"
+    /** ID of the `medium` font family. */
     const val MEDIUM = "sans_serif_medium"
+    /** ID of the `black` font family. */
     const val BLACK = "sans_serif_black"
 }

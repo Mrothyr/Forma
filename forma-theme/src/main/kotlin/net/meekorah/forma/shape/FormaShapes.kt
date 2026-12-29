@@ -20,19 +20,31 @@ import androidx.compose.ui.unit.dp
  * roundness is scaled relative to this via [formaRoundnessScale].
  */
 object FormaShapeDefaults {
+    /** Reference corner radius in dp; roundness settings are scaled relative to it. */
     const val DefaultRoundness: Int = 28
+    /** Roundness values offered to users, in dp. */
     val RoundnessOptions: List<Int> = listOf(32, 28, 20, 12, 5)
 
+    /** Base corner radius in dp of the `ExtraSmall` shape size, before roundness scaling. */
     const val BaseExtraSmall: Int = 4
+    /** Base corner radius in dp of the `Small` shape size, before roundness scaling. */
     const val BaseSmall: Int = 8
+    /** Base corner radius in dp of the `Medium` shape size, before roundness scaling. */
     const val BaseMedium: Int = 12
+    /** Base corner radius in dp of the `Large` shape size, before roundness scaling. */
     const val BaseLarge: Int = 16
+    /** Base corner radius in dp of the `LargeIncreased` shape size, before roundness scaling. */
     const val BaseLargeIncreased: Int = 20
+    /** Base corner radius in dp of the `ExtraLarge` shape size, before roundness scaling. */
     const val BaseExtraLarge: Int = 28
+    /** Base corner radius in dp of the `ExtraLargeIncreased` shape size, before roundness scaling. */
     const val BaseExtraLargeIncreased: Int = 32
+    /** Base corner radius in dp of the `ExtraExtraLarge` shape size, before roundness scaling. */
     const val BaseExtraExtraLarge: Int = 48
 
+    /** Rectangular shape without rounding. */
     val None: Shape = RectangleShape
+    /** Fully rounded (circle/pill) shape. */
     val Full: Shape = CircleShape
 }
 
