@@ -296,8 +296,7 @@ fun FormaDivider(
     visible: Boolean? = null
 ) {
     val frameStyle = LocalFormaFrameStyle.current
-    val show = visible ?: (frameStyle == FormaFrameStyle.Divider ||
-        frameStyle == FormaFrameStyle.None)
+    val show = visible ?: (frameStyle == FormaFrameStyle.Divider)
     if (show) {
         HorizontalDivider(modifier = modifier, color = color)
     }

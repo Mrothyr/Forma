@@ -14,6 +14,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Changed
 
+- `FormaDivider` zeigt ohne `visible` nur noch beim Frame-Stil `Divider` eine Linie (wie `FormaExpressiveGroup` und die Dokumentation); bei `None` entfällt sie.
 - Die Standardtexte der Komponenten („Back“, „Close“, „Confirm“, „Cancel“, „OK“, „Selected“, „Select option“, „Select number“, „Scroll to top“) stammen aus String-Ressourcen statt aus Literalen; die Parameter-Signaturen bleiben unverändert. Nicht übersetzt bleiben Einheiten (`dp`).
 - Die Forma-Version wird nur noch in `gradle.properties` (`formaVersion`) gepflegt; `FormaVersion`, die Maven-Publikationen und die Sample-App leiten sich daraus ab.
 - `FormaSelectListItem` öffnet ohne `onShowSelection`/`selectionDialog` einen Standard-`FormaSelectionDialog` über `options` und meldet die Wahl per `onValueChange`; bisher geschah beim Klick nichts.
