@@ -75,7 +75,7 @@ Make Forma consumable as a standalone Maven artifact, independent of Kallisto.
 | **API documentation** | done | KDoc on all public APIs, Dokka 2.0 plugin configured (`./gradlew dokkaGenerate`) |
 | **Version contract** | done | Semver for Forma modules, independent of Kallisto app version. The version is maintained in one place only (`formaVersion` in `gradle.properties`); `FormaVersion`, the Maven publications and the sample app derive from it |
 | **Theme presets** | done | Built-in named presets (e.g. "Corporate", "Playful", "Minimal") that set multiple config values at once — backed by `FormaConfigSnapshot` JSON files |
-| **Snapshot testing** | done | Roborazzi screenshot tests for components across frame styles × densities × color modes (`./gradlew :forma-components:verifyRoborazziDebug`, 267 tests) plus JUnit logic tests for config, color math and avatar helpers (`:forma-core`, `:forma-theme`, `:forma-components` `testDebugUnitTest`) and a smoke test that composes every tab and catalog section of the sample app (`:sample:testDebugUnitTest`) |
+| **Snapshot testing** | done | Roborazzi screenshot tests for components across frame styles × densities × color modes (`./gradlew :forma-components:verifyRoborazziDebug`, 267 tests) plus JUnit logic tests for config, color math and avatar helpers (`:forma-core`, `:forma-theme`, `:forma-provider`, `:forma-components` `testDebugUnitTest`) and a smoke test that composes every tab and catalog section of the sample app (`:sample:testDebugUnitTest`) |
 
 ### Phase 4 — Adaptive & Multi-Platform (future)
 
@@ -370,8 +370,7 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
 - **`samsungOneFontFamily`:** the check against `Typeface.DEFAULT` compares by reference; whether it works
   on real devices is unverified.
 - **Accessibility:** a formal audit is still open (Phase 4). Fixed: minimum instead of fixed heights for dialog and reset buttons, TalkBack actions for swipe, slider semantics, 48 dp targets of the top bar buttons. Known spots: icon-only buttons without `contentDescription` give no warning, the alphabet sidebar (18 dp rows) and the dialog close button (34 dp) stay below 48 dp, `FormaExpressiveButton` tiles keep a fixed height.
-- **Tests:** no tests yet for `FormaThemeProvider`/`FormaThemeClient`, the drag-and-drop states and the dialogs'
-  dismiss behavior; no screenshot tests for call colors, `FormaSwipeToActionBox`, `FormaWavySlider` and the
+- **Tests:** no tests yet for the drag-and-drop states; no screenshot tests for call colors, `FormaSwipeToActionBox`, `FormaWavySlider` and the
   settings widgets.
 - **Material in app code:** `scripts/check-app-material-imports.sh` (CI step) fails if an app module imports Material 3; the sample is clean. The public library API still exposes Material types until 2.0, see API-KONSISTENZ.md.
 - **CI:** the screenshot comparison step runs with `continue-on-error`, regressions do not fail the build.
