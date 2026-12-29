@@ -24,6 +24,8 @@ import net.meekorah.forma.FormaSurfaceStyle
 import net.meekorah.forma.LocalCardRoundness
 import net.meekorah.forma.LocalFormaSurfaceStyle
 import net.meekorah.forma.shape.formaCornerDp
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 
 /** Remembered accessor for [formaSurfaceStyle]. Convenience wrapper. */
 @Composable
@@ -321,7 +323,10 @@ fun FormaSectionHeader(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             if (icon != null) {
                 FormaIcon(
                     imageVector = icon,
@@ -335,7 +340,8 @@ fun FormaSectionHeader(
                 FormaText(
                     text = title,
                     style = FormaDesign.typography.labelLargeEmphasized,
-                    color = FormaDesign.colorScheme.primary
+                    color = FormaDesign.colorScheme.primary,
+                    modifier = Modifier.semantics { heading() }
                 )
             }
         }
