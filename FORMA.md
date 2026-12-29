@@ -113,6 +113,33 @@ design system to app framework at this boundary.
 | **Domain modules** | `forma-contacts` (contact list patterns), `forma-communication` (call UI patterns) — optional modules apps can pull in |
 | **Navigation integration** | Built-in navigation graphs for flows, pluggable into host app's nav structure |
 | **Flow customization** | Slot-based API: host app injects custom sections into pre-built flows without forking |
+| **UI definition layer** | Describe a UI once as a structure (app → screen → row → column → field) and drive it at runtime with state and events only; see the draft below |
+
+#### Draft: UI definition layer (`forma-ui`)
+
+Today the structure of a screen lives in the app's Compose code, mixed with its data. Forma provides the
+components and the theme, and the only data Forma owns is the shared config. The draft separates three parts:
+
+| Part | Responsibility | Owner |
+|------|----------------|-------|
+| **Structure** | Which elements exist and how they nest (screen, list, row, column, field) | Forma (description and interpreter) |
+| **State** | What is shown: texts, lists, `enabled`, errors, selection, loading | app logic |
+| **Events** | What the user does: click, text input, swipe, selection | UI → app logic |
+
+Data flows one way (`UI = f(state)`, events go up); the sample app's `ThemeEvent` / `reduceThemeEvent` /
+`ThemeViewModel` already follow this. Bindings use typed keys instead of strings
+(`FormaField<String>`, `FormaList<Contact>`); one-time effects (navigation, dialogs) use a separate channel.
+
+Open design points: what stays local (cursor, scroll position, swipe) versus what becomes an event; list
+changes as diffs with stable keys; validation and errors belong to the state; escape hatches to plain Compose
+for special cases (swipe, reorder, custom layouts). The first form is a typed Kotlin builder; a serialized
+description (JSON, shareable between apps and via the provider) stays possible.
+
+**Compatibility:** a new module on top of the existing components changes no existing signature, so it is a
+MINOR step, not a breaking one. **Order:** build it *after* the 2.0 signature redesign (parameter budget, slots,
+no Material types), because the interpreter drives the components through their signatures. A throwaway
+prototype of one screen (contact list with search, delete and confirmation dialog) can be built earlier to test
+the cut between structure, state and events; it is not released.
 
 ---
 
@@ -297,6 +324,11 @@ FormaTheme(config = config) { /* ... */ }
 
 Status of 2026-12-29. Known problems and planned work that are **not** done yet. User-visible changes
 that are done are listed in [CHANGELOG.md](CHANGELOG.md).
+
+### UI definition layer (after 2.0)
+
+Structure, state and events as separate parts, in a new module `forma-ui`; not breaking, planned after the
+signature redesign. Draft under Phase 6 above.
 
 ### API cleanup for 2.0.0 (breaking, planned as one step)
 

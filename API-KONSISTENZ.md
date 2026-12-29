@@ -123,6 +123,15 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 | **Jetzt** | Ungenutzte Abhängigkeit entfernen. |
 | **Ziel** | **Entschieden:** `forma-core` bleibt Android-Library; `AGENTS.md` wird präzisiert („keine Compose-/Android-UI-Imports“ statt „reines Kotlin“), KDoc-Verweise auf Theme-Symbole werden entfernt. Paketstruktur je Modul (`net.meekorah.forma.core`, `.theme`, `.components`, `.screens`, `.provider`) mit sauberer Trennung; alle Aliase entfernen. |
 
+## 14. Folgepunkt nach 2.0: Struktur- und Datenschicht (`forma-ui`)
+
+| | |
+|---|---|
+| **Befund** | Die Struktur eines Screens steht im Compose-Code der App und ist dort mit den Daten vermischt. Forma besitzt als einzige Datenschicht die geteilte Konfiguration; für Inhalte (Listen, Texte, Eingaben) gibt es kein Bindungsmodell. Die Komponenten sind überwiegend zustandslos (Zustand rein, Callback raus), die Logik liegt in der App (Beispiel: `ThemeViewModel`, `ThemeEvent`, `reduceThemeEvent` im Sample). |
+| **Ziel** | Eine Beschreibung der UI (App → Screen → Zeile → Spalte → Feld), die einmal definiert wird, und eine Datenschicht mit **Zustand** (Ausgaben der Logik) und **Ereignissen** (Eingaben der Nutzer), einseitig (`UI = f(state)`). Typisierte Schlüssel statt String-Namen (`FormaField<String>`, `FormaList<Contact>`), einmalige Effekte (Navigation, Dialoge) über einen eigenen Kanal. Erste Form: getypter Kotlin-Builder; eine serialisierte Beschreibung (JSON, teilbar über den Provider) bleibt möglich. Offene Punkte: lokaler Zustand (Cursor, Scroll, Swipe) gegen Ereignis, Listen-Diffs mit stabilen Schlüsseln, Validierung im Zustand, Ausstiege zu normalem Compose. Entwurf: `FORMA.md`, Phase 6. |
+| **Kompatibilität** | **Nicht inkompatibel:** neues Modul oberhalb der bestehenden Komponenten, ändert keine Signatur (MINOR). |
+| **Reihenfolge** | **Nach** der Signatur-Neuordnung von Punkt 7 und 10 (Parameter-Budget, Slots, keine Material-Typen), weil der Interpreter die Komponenten über ihre Signaturen ansteuert und sonst in 2.0 nachgezogen werden müsste. Ein Wegwerf-Prototyp mit einem Screen (Kontaktliste mit Suche, Löschen und Rückfrage-Dialog) ist vorher möglich, um den Schnitt zu prüfen; er wird nicht veröffentlicht. |
+
 ---
 
 ## Umsetzungsreihenfolge für `2.0.0`
@@ -132,6 +141,7 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 3. **Ein Bruch-Release:** Punkte 1–11 und 13 gemeinsam; Punkt 6 (neue Module `forma-contacts`, `forma-settings`) und Punkt 12 im selben Release.
 4. Nach der Signatur-Neuordnung: `@param`-KDoc für alle öffentlichen Composables ergänzen (Punkt 7).
 5. `CHANGELOG.md` mit Abschnitt „Migration“ je Punkt; `@Deprecated`-Alias nur dort, wo Umbenennung ohne Verhaltensänderung möglich ist (Styleguide §7).
+6. Danach (nicht inkompatibel): Struktur- und Datenschicht `forma-ui` (Punkt 14).
 
 ## Entscheidungen (2026-12-29)
 
