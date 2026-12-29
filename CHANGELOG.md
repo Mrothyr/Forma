@@ -13,6 +13,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `FormaDialog`, `FormaConfirmationDialog` und `FormaSelectionDialog` rufen `onDismissRequest` beim Schließen per Scrim, Schließen-Button oder Abbrechen nur noch einmal statt zweimal auf.
 - Forma Settings: Eine verspätet geladene Konfiguration überschreibt keine Nutzeränderung mehr, und Änderungen erreichen den Provider in der richtigen Reihenfolge.
 - `rememberSharedFormaConfig` führt Abfragen nacheinander aus; eine langsame ältere Abfrage überschreibt kein neueres Ergebnis mehr. Ein geänderter `fallback` wird übernommen.
 - Der Theme-Provider lehnt Konfigurationen mit unzulässiger `cardRoundness` (außerhalb 5–32) oder `fontScale` (außerhalb 0,5–2,0) ab.

@@ -234,6 +234,7 @@ fun FormaDialog(
             }
         }
 
+        // Single path to onDismissRequest: every close route only sets isDismissing.
         LaunchedEffect(isDismissing) {
             if (isDismissing) {
                 delay(scaledExitDurationMs.toLong())
@@ -284,7 +285,7 @@ fun FormaDialog(
                                 interactionSource = scrimInteraction,
                                 indication = null,
                                 onClickLabel = closeLabel,
-                                onClick = { dismissWithAnimation { onDismissRequest() } }
+                                onClick = { dismissWithAnimation {} }
                             )
                         } else {
                             Modifier
@@ -335,7 +336,7 @@ fun FormaDialog(
                                     .align(Alignment.TopEnd)
                                     .padding(top = 14.dp, end = 14.dp)
                                     .size(34.dp),
-                                onClick = { dismissWithAnimation { onDismissRequest() } }
+                                onClick = { dismissWithAnimation {} }
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     FormaIcon(
@@ -588,7 +589,7 @@ fun FormaConfirmationDialog(
         ),
         dismissAction = FormaDialogAction(
             label = dismissLabel,
-            onClick = onDismissRequest
+            onClick = {} // FormaDialog calls onDismissRequest after the exit animation
         )
     ) {
         FormaText(
@@ -628,7 +629,7 @@ fun <T> FormaSelectionDialog(
         blurEnabled = blurEnabled,
         transitionTimeScale = transitionTimeScale,
         dismissAction = dismissLabel?.let {
-            FormaDialogAction(label = it, onClick = onDismissRequest)
+            FormaDialogAction(label = it, onClick = {}) // FormaDialog calls onDismissRequest itself
         }
     ) {
         val animatedDismiss = LocalFormaDialogDismiss.current
