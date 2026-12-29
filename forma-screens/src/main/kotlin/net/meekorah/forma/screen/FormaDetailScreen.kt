@@ -24,6 +24,9 @@ import net.meekorah.forma.component.FormaMenuTopAppBar
  *
  * For detail screens with a header + grouped sections.
  * Spacing is driven by [FormaSpacing].
+ *
+ * @param topBar Custom top bar replacing the default bar built from [title], [onNavigateBack]
+ *   and [topBarActions], which are then ignored.
  */
 @Composable
 fun FormaDetailScreen(
@@ -31,15 +34,20 @@ fun FormaDetailScreen(
     onNavigateBack: () -> Unit,
     topBarActions: (@Composable RowScope.() -> Unit)? = null,
     fab: (@Composable () -> Unit)? = null,
+    topBar: (@Composable () -> Unit)? = null,
     content: LazyListScope.() -> Unit
 ) {
     Scaffold(
         topBar = {
-            FormaMenuTopAppBar(
-                text = title,
-                onBackClick = onNavigateBack,
-                actions = topBarActions ?: {}
-            )
+            if (topBar != null) {
+                topBar()
+            } else {
+                FormaMenuTopAppBar(
+                    text = title,
+                    onBackClick = onNavigateBack,
+                    actions = topBarActions ?: {}
+                )
+            }
         },
         floatingActionButton = { fab?.invoke() },
         containerColor = FormaDesign.colorScheme.surface,

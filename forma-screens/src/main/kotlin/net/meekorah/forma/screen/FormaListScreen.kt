@@ -34,6 +34,9 @@ import net.meekorah.forma.component.FormaScrollToTopButton
  *   without a back callback no app bar is rendered (e.g. for top-level screens that draw
  *   their own bar), and [title] and [topBarActions] have no effect.
  * @param onNavigateBack Back callback; enables the top app bar with [title] and [topBarActions].
+ * @param topBar Custom top bar (e.g. a [net.meekorah.forma.component.FormaTopAppBar] with its own
+ *   title layout). When set, it replaces the default bar and [title], [onNavigateBack] and
+ *   [topBarActions] are ignored. [filterBar] is still shown below it.
  */
 @Composable
 fun FormaListScreen(
@@ -44,6 +47,7 @@ fun FormaListScreen(
     filterBar: (@Composable () -> Unit)? = null,
     scrollToTop: Boolean = true,
     listState: LazyListState = rememberLazyListState(),
+    topBar: (@Composable () -> Unit)? = null,
     content: LazyListScope.() -> Unit
 ) {
     val scope = rememberCoroutineScope()
@@ -51,7 +55,9 @@ fun FormaListScreen(
     Scaffold(
         topBar = {
             Column {
-                if (onNavigateBack != null) {
+                if (topBar != null) {
+                    topBar()
+                } else if (onNavigateBack != null) {
                     FormaMenuTopAppBar(
                         text = title,
                         onBackClick = onNavigateBack,

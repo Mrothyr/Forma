@@ -7,6 +7,10 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Added
+
+- `FormaListScreen` und `FormaDetailScreen` haben einen optionalen `topBar`-Slot für eine eigene Top-Bar (z. B. `FormaTopAppBar` mit eigenem Titel-Layout).
+
 ### Changed
 
 - `FormaSelectListItem` öffnet ohne `onShowSelection`/`selectionDialog` einen Standard-`FormaSelectionDialog` über `options` und meldet die Wahl per `onValueChange`; bisher geschah beim Klick nichts.
