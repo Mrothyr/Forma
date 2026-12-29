@@ -13,6 +13,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- Der Theme-Provider lehnt Konfigurationen mit unzulässiger `cardRoundness` (außerhalb 5–32) oder `fontScale` (außerhalb 0,5–2,0) ab.
 - Konfigurations-JSON mit unbekannten Feldern oder Enum-Werten (neuere Forma-Version) wird nicht mehr abgelehnt; unbekannte Werte fallen auf den Default zurück.
 - Die gewählte Palette (`paletteStyle`) wird jetzt auch mit eigener Seed-Farbe angewendet.
 - Reines Weiß (`0xFFFFFFFF`) als eigene Seed-Farbe wird nicht mehr als „nicht gesetzt“ behandelt.

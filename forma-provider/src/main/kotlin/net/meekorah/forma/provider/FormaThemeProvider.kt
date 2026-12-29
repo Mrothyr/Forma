@@ -35,6 +35,9 @@ class FormaThemeProvider : ContentProvider() {
         const val KEY_CONFIG_JSON = "config_json"
         const val KEY_CONFIG_VERSION = "config_version"
 
+        val CARD_ROUNDNESS_RANGE = 5..32
+        val FONT_SCALE_RANGE = 0.5f..2.0f
+
         val uriMatcher = UriMatcher(UriMatcher.NO_MATCH).apply {
             addURI(FormaThemeContract.AUTHORITY, "config", CODE_CONFIG)
             addURI(FormaThemeContract.AUTHORITY, "version", CODE_VERSION)
@@ -110,12 +113,13 @@ class FormaThemeProvider : ContentProvider() {
         val ctx = context ?: return 0
         val json = values?.getAsString(FormaThemeContract.COLUMN_CONFIG_JSON) ?: return 0
 
-        // Validate JSON by parsing it
-        try {
+        val snapshot = try {
             FormaConfigSnapshot.fromJson(json)
-        } catch (_: Exception) {
+        } catch (_: IllegalArgumentException) {
+            // SerializationException is an IllegalArgumentException: malformed or invalid JSON.
             return 0
         }
+        if (!hasValidRanges(snapshot)) return 0
 
         synchronized(this) {
             configVersion++
@@ -128,6 +132,12 @@ class FormaThemeProvider : ContentProvider() {
         ctx.contentResolver.notifyChange(FormaThemeContract.CONFIG_URI, null)
         return 1
     }
+
+    /** Rejects values from other apps that would break layout or typography (e.g. `fontScale = 0`). */
+    private fun hasValidRanges(config: FormaConfigSnapshot): Boolean =
+        config.cardRoundness in CARD_ROUNDNESS_RANGE &&
+            config.fontScale.isFinite() &&
+            config.fontScale in FONT_SCALE_RANGE
 
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
     override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?) = 0
