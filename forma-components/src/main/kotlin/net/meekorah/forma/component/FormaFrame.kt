@@ -65,12 +65,8 @@ fun FormaFrame(
                 Box(Modifier.fillMaxWidth(), content = content)
             }
 
-            FormaFrameStyle.Divider -> Box(
-                modifier = Modifier.fillMaxWidth().then(modifier),
-                content = content
-            )
-
-            FormaFrameStyle.None -> Box(
+            // Divider lines between items are drawn by the group, not by the frame.
+            FormaFrameStyle.Divider, FormaFrameStyle.None -> Box(
                 modifier = Modifier.fillMaxWidth().then(modifier),
                 content = content
             )

@@ -26,6 +26,9 @@ import net.meekorah.forma.LocalFormaSurfaceStyle
 import net.meekorah.forma.shape.formaCornerDp
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import net.meekorah.forma.LocalFormaFrameStyle
+import net.meekorah.forma.FormaFrameStyle
+import net.meekorah.forma.FormaSpacing
 
 /** Remembered accessor for [formaSurfaceStyle]. Convenience wrapper. */
 @Composable
@@ -41,11 +44,10 @@ fun rememberFormaSurfaceStyle(): FormaSurfaceStyle {
 fun formaSurfaceStyle(): FormaSurfaceStyle {
     val provided = LocalFormaSurfaceStyle.current
     if (provided != null) return provided
-    val frameStyle = net.meekorah.forma.LocalFormaFrameStyle.current
+    val frameStyle = LocalFormaFrameStyle.current
     return FormaSurfaceStyle(
-        showCards = frameStyle == net.meekorah.forma.FormaFrameStyle.Card ||
-            frameStyle == net.meekorah.forma.FormaFrameStyle.Outlined,
-        showDividers = frameStyle == net.meekorah.forma.FormaFrameStyle.Divider
+        showCards = frameStyle.hasContainer,
+        showDividers = frameStyle == FormaFrameStyle.Divider
     )
 }
 
@@ -181,10 +183,9 @@ fun FormaExpressiveGroup(
     scope.content()
     if (scope.items.isEmpty() && title == null && icon == null) return
 
-    val frameStyle = net.meekorah.forma.LocalFormaFrameStyle.current
-    val spacing = net.meekorah.forma.FormaSpacing.groupItemGap()
-    val hasContainer = frameStyle == net.meekorah.forma.FormaFrameStyle.Card ||
-        frameStyle == net.meekorah.forma.FormaFrameStyle.Outlined
+    val frameStyle = LocalFormaFrameStyle.current
+    val spacing = FormaSpacing.groupItemGap()
+    val hasContainer = frameStyle.hasContainer
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -208,7 +209,7 @@ fun FormaExpressiveGroup(
                 ) {
                     itemLambda()
                 }
-                if (frameStyle == net.meekorah.forma.FormaFrameStyle.Divider && index < total - 1) {
+                if (frameStyle == FormaFrameStyle.Divider && index < total - 1) {
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = 16.dp),
                         color = FormaDesign.colorScheme.outlineVariant.copy(alpha = 0.35f)
@@ -235,9 +236,8 @@ fun FormaExpressiveCard(
     showCards: Boolean? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val frameStyle = net.meekorah.forma.LocalFormaFrameStyle.current
-    val cardsEnabled = showCards ?: (frameStyle == net.meekorah.forma.FormaFrameStyle.Card ||
-        frameStyle == net.meekorah.forma.FormaFrameStyle.Outlined)
+    val frameStyle = LocalFormaFrameStyle.current
+    val cardsEnabled = showCards ?: frameStyle.hasContainer
     val roundness = LocalCardRoundness.current
     val resolvedShape = shape ?: RoundedCornerShape(formaCornerDp(20, roundness))
 
@@ -295,9 +295,9 @@ fun FormaDivider(
     color: Color = FormaDesign.colorScheme.outlineVariant,
     visible: Boolean? = null
 ) {
-    val frameStyle = net.meekorah.forma.LocalFormaFrameStyle.current
-    val show = visible ?: (frameStyle == net.meekorah.forma.FormaFrameStyle.Divider ||
-        frameStyle == net.meekorah.forma.FormaFrameStyle.None)
+    val frameStyle = LocalFormaFrameStyle.current
+    val show = visible ?: (frameStyle == FormaFrameStyle.Divider ||
+        frameStyle == FormaFrameStyle.None)
     if (show) {
         HorizontalDivider(modifier = modifier, color = color)
     }
@@ -350,3 +350,7 @@ fun FormaSectionHeader(
         }
     }
 }
+
+/** `true` for frame styles that draw a container (fill or border) around grouped items. */
+private val FormaFrameStyle.hasContainer: Boolean
+    get() = this == FormaFrameStyle.Card || this == FormaFrameStyle.Outlined

@@ -45,6 +45,9 @@ import net.meekorah.forma.LocalFormaOverlayMode
 import net.meekorah.forma.components.R
 import net.meekorah.forma.motion.FormaMotion
 import net.meekorah.forma.shape.formaCornerDp
+import net.meekorah.forma.LocalFormaFrameStyle
+import net.meekorah.forma.LocalFormaElevationStyle
+import net.meekorah.forma.FormaFrameStyle
 
 // ---------------------------------------------------------------------------
 // FormaListItemDefaults
@@ -198,14 +201,14 @@ fun FormaListItem(
         FormaListItemDefaults.Spacing
     }
 
-    val frameStyle = net.meekorah.forma.LocalFormaFrameStyle.current
-    val elevationStyle = net.meekorah.forma.LocalFormaElevationStyle.current
+    val frameStyle = LocalFormaFrameStyle.current
+    val elevationStyle = LocalFormaElevationStyle.current
     val insideFrame = LocalInsideFormaFrame.current
 
     val baseContainer = when {
         containerColor.isSpecified -> containerColor
         selected -> FormaDesign.colorScheme.secondaryContainer
-        !insideFrame && frameStyle == net.meekorah.forma.FormaFrameStyle.Card ->
+        !insideFrame && frameStyle == FormaFrameStyle.Card ->
             FormaDesign.colorScheme.surfaceContainerLow
         else -> Color.Transparent
     }
@@ -254,12 +257,12 @@ fun FormaListItem(
             )
     } else Modifier
 
-    val surfaceElevation = if (!insideFrame && frameStyle == net.meekorah.forma.FormaFrameStyle.Card) {
+    val surfaceElevation = if (!insideFrame && frameStyle == FormaFrameStyle.Card) {
         formaElevationDp(elevationStyle)
     } else {
         FormaElevation.Flat
     }
-    val surfaceBorder = if (!insideFrame && frameStyle == net.meekorah.forma.FormaFrameStyle.Outlined) {
+    val surfaceBorder = if (!insideFrame && frameStyle == FormaFrameStyle.Outlined) {
         BorderStroke(1.dp, FormaDesign.colorScheme.outlineVariant)
     } else {
         null
