@@ -93,11 +93,13 @@ fun CatalogTab() {
         item { FormaSectionHeader(title = "Empty State") }
         item {
             FormaExpressiveGroup {
-                FormaEmptyState(
-                    icon = Icons.Outlined.Search,
-                    title = "No results found",
-                    message = "Try adjusting your search or filters."
-                )
+                item {
+                    FormaEmptyState(
+                        icon = Icons.Outlined.Search,
+                        title = "No results found",
+                        message = "Try adjusting your search or filters."
+                    )
+                }
             }
         }
 
@@ -109,7 +111,9 @@ fun CatalogTab() {
         item { FormaSectionHeader(title = "Loading Indicator") }
         item {
             FormaExpressiveGroup {
-                FormaLoadingIndicatorView()
+                item {
+                    FormaLoadingIndicatorView()
+                }
             }
         }
 
@@ -120,32 +124,34 @@ fun CatalogTab() {
 @Composable
 private fun ButtonsSection() {
     FormaExpressiveGroup {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            FormaExpressiveButton(
-                onClick = {},
-                icon = Icons.Outlined.Phone,
-                label = "Call"
-            )
-            FormaExpressiveButton(
-                onClick = {},
-                icon = Icons.Outlined.Email,
-                label = "Email"
-            )
-            FormaExpressiveButton(
-                onClick = {},
-                icon = Icons.Outlined.Share,
-                label = "Share"
-            )
-            FormaExpressiveButton(
-                onClick = {},
-                icon = Icons.Outlined.Edit,
-                label = "Edit"
-            )
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                FormaExpressiveButton(
+                    onClick = {},
+                    icon = Icons.Outlined.Phone,
+                    label = "Call"
+                )
+                FormaExpressiveButton(
+                    onClick = {},
+                    icon = Icons.Outlined.Email,
+                    label = "Email"
+                )
+                FormaExpressiveButton(
+                    onClick = {},
+                    icon = Icons.Outlined.Share,
+                    label = "Share"
+                )
+                FormaExpressiveButton(
+                    onClick = {},
+                    icon = Icons.Outlined.Edit,
+                    label = "Edit"
+                )
+            }
         }
     }
 }
@@ -154,19 +160,21 @@ private fun ButtonsSection() {
 private fun FilterChipsSection() {
     var selected by remember { mutableStateOf("All") }
     FormaExpressiveGroup {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            listOf("All", "Favorites", "Recent").forEach { label ->
-                FormaFilterChip(
-                    label = label,
-                    selected = selected == label,
-                    onClick = { selected = it },
-                    isAllFilter = label == "All"
-                )
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                listOf("All", "Favorites", "Recent").forEach { label ->
+                    FormaFilterChip(
+                        label = label,
+                        selected = selected == label,
+                        onClick = { selected = it },
+                        isAllFilter = label == "All"
+                    )
+                }
             }
         }
     }
@@ -177,24 +185,26 @@ private fun ToggleButtonsSection() {
     var starred by remember { mutableStateOf(false) }
     var liked by remember { mutableStateOf(true) }
     FormaExpressiveGroup {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            FormaToggleButton(
-                checked = starred,
-                onCheckedChange = { starred = it },
-                label = "Star",
-                icon = Icons.Outlined.Star
-            )
-            FormaToggleButton(
-                checked = liked,
-                onCheckedChange = { liked = it },
-                label = "Favorite",
-                icon = Icons.Outlined.Favorite
-            )
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FormaToggleButton(
+                    checked = starred,
+                    onCheckedChange = { starred = it },
+                    label = "Star",
+                    icon = Icons.Outlined.Star
+                )
+                FormaToggleButton(
+                    checked = liked,
+                    onCheckedChange = { liked = it },
+                    label = "Favorite",
+                    icon = Icons.Outlined.Favorite
+                )
+            }
         }
     }
 }
@@ -206,34 +216,42 @@ private fun ListItemsSection() {
     val ringtoneOptions = listOf("Default" to 0, "Chime" to 1, "Bell" to 2)
 
     FormaExpressiveGroup {
-        FormaListItem(
-            headline = "Alice Johnson",
-            supporting = "+1 (555) 123-4567",
-            avatarName = "Alice Johnson",
-            leadingIcon = null,
-            onClick = {}
-        )
-        FormaListItem(
-            headline = "Bob Smith",
-            supporting = "bob@example.com",
-            avatarName = "Bob Smith",
-            onClick = {}
-        )
-        FormaSwitchListItem(
-            headline = "Notifications",
-            supporting = "Enable push notifications",
-            leadingIcon = Icons.Outlined.Notifications,
-            checked = notificationsOn,
-            onCheckedChange = { notificationsOn = it }
-        )
-        FormaSelectListItem(
-            headline = "Ringtone",
-            supporting = ringtoneOptions.first { it.second == selectedRingtone }.first,
-            leadingIcon = Icons.Outlined.Notifications,
-            options = ringtoneOptions,
-            selectedValue = selectedRingtone,
-            onValueChange = { selectedRingtone = it }
-        )
+        item {
+            FormaListItem(
+                headline = "Alice Johnson",
+                supporting = "+1 (555) 123-4567",
+                avatarName = "Alice Johnson",
+                leadingIcon = null,
+                onClick = {}
+            )
+        }
+        item {
+            FormaListItem(
+                headline = "Bob Smith",
+                supporting = "bob@example.com",
+                avatarName = "Bob Smith",
+                onClick = {}
+            )
+        }
+        item {
+            FormaSwitchListItem(
+                headline = "Notifications",
+                supporting = "Enable push notifications",
+                leadingIcon = Icons.Outlined.Notifications,
+                checked = notificationsOn,
+                onCheckedChange = { notificationsOn = it }
+            )
+        }
+        item {
+            FormaSelectListItem(
+                headline = "Ringtone",
+                supporting = ringtoneOptions.first { it.second == selectedRingtone }.first,
+                leadingIcon = Icons.Outlined.Notifications,
+                options = ringtoneOptions,
+                selectedValue = selectedRingtone,
+                onValueChange = { selectedRingtone = it }
+            )
+        }
     }
 }
 
@@ -241,14 +259,16 @@ private fun ListItemsSection() {
 private fun AvatarsSection() {
     val names = listOf("Alice", "Bob", "Charlie", "Diana", "Eve")
     FormaExpressiveGroup {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            names.forEach { name ->
-                FormaAvatar(name = name)
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                names.forEach { name ->
+                    FormaAvatar(name = name)
+                }
             }
         }
     }
@@ -288,20 +308,22 @@ private fun DialogsSection() {
     var showSelection by remember { mutableStateOf(false) }
 
     FormaExpressiveGroup {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            TextButton(onClick = { showDialog = true }) {
-                Text("Info Dialog")
-            }
-            TextButton(onClick = { showConfirmation = true }) {
-                Text("Confirm")
-            }
-            TextButton(onClick = { showSelection = true }) {
-                Text("Selection")
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                TextButton(onClick = { showDialog = true }) {
+                    Text("Info Dialog")
+                }
+                TextButton(onClick = { showConfirmation = true }) {
+                    Text("Confirm")
+                }
+                TextButton(onClick = { showSelection = true }) {
+                    Text("Selection")
+                }
             }
         }
     }
@@ -349,12 +371,14 @@ private fun DialogsSection() {
 private fun SliderSection() {
     var sliderValue by remember { mutableFloatStateOf(0.5f) }
     FormaExpressiveGroup {
-        FormaSliderListItem(
-            headline = "Volume",
-            value = sliderValue,
-            onValueChange = { sliderValue = it },
-            leadingIcon = Icons.Outlined.Notifications,
-            valueLabel = "${(sliderValue * 100).toInt()}%"
-        )
+        item {
+            FormaSliderListItem(
+                headline = "Volume",
+                value = sliderValue,
+                onValueChange = { sliderValue = it },
+                leadingIcon = Icons.Outlined.Notifications,
+                valueLabel = "${(sliderValue * 100).toInt()}%"
+            )
+        }
     }
 }

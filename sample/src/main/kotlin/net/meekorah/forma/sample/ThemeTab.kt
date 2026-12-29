@@ -102,14 +102,16 @@ private fun PresetPicker(
     val options = presetEntries.mapIndexed { index, entry -> entry.key to index }
 
     FormaExpressiveGroup {
-        FormaSegmentedOptionRow(
-            options = options,
-            selectedValue = currentIndex,
-            onValueChange = { index ->
-                onEvent(ThemeEvent.SelectPreset(presetEntries[index].key))
-            },
-            modifier = Modifier.padding(16.dp)
-        )
+        item {
+            FormaSegmentedOptionRow(
+                options = options,
+                selectedValue = currentIndex,
+                onValueChange = { index ->
+                    onEvent(ThemeEvent.SelectPreset(presetEntries[index].key))
+                },
+                modifier = Modifier.padding(16.dp)
+            )
+        }
     }
 }
 
@@ -121,41 +123,63 @@ private fun ColorControls(
     var showPaletteDialog by remember { mutableStateOf(false) }
 
     FormaExpressiveGroup {
-        // Palette style
-        FormaListItem(
-            headline = "Palette Style",
-            supporting = state.paletteStyle.name,
-            leadingIcon = Icons.Outlined.Palette,
-            onClick = { showPaletteDialog = true }
-        )
+        item {
+            // Palette style
+        }
+        item {
+            FormaListItem(
+                headline = "Palette Style",
+                supporting = state.paletteStyle.name,
+                leadingIcon = Icons.Outlined.Palette,
+                onClick = { showPaletteDialog = true }
+            )
+        }
+        item {
 
-        // Color mode
+        }
+        item {
+            // Color mode
+        }
         val colorModeOptions = FormaColorMode.entries.mapIndexed { index, mode -> mode.name to index }
-        FormaSegmentedOptionRow(
-            options = colorModeOptions,
-            selectedValue = state.colorMode.ordinal,
-            onValueChange = { index ->
-                onEvent(ThemeEvent.SetColorMode(FormaColorMode.entries[index]))
-            },
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-        )
+        item {
+            FormaSegmentedOptionRow(
+                options = colorModeOptions,
+                selectedValue = state.colorMode.ordinal,
+                onValueChange = { index ->
+                    onEvent(ThemeEvent.SetColorMode(FormaColorMode.entries[index]))
+                },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+        }
+        item {
 
-        // Dynamic color toggle
-        FormaSwitchListItem(
-            headline = "Dynamic Color",
-            supporting = "Use wallpaper-based colors",
-            checked = state.useDynamicColor,
-            onCheckedChange = { onEvent(ThemeEvent.SetDynamicColor(it)) }
-        )
+        }
+        item {
+            // Dynamic color toggle
+        }
+        item {
+            FormaSwitchListItem(
+                headline = "Dynamic Color",
+                supporting = "Use wallpaper-based colors",
+                checked = state.useDynamicColor,
+                onCheckedChange = { onEvent(ThemeEvent.SetDynamicColor(it)) }
+            )
+        }
+        item {
 
-        // AMOLED mode
-        FormaSwitchListItem(
-            headline = "AMOLED Mode",
-            supporting = "Pure black background in dark theme",
-            leadingIcon = Icons.Outlined.DarkMode,
-            checked = state.amoledMode,
-            onCheckedChange = { onEvent(ThemeEvent.SetAmoledMode(it)) }
-        )
+        }
+        item {
+            // AMOLED mode
+        }
+        item {
+            FormaSwitchListItem(
+                headline = "AMOLED Mode",
+                supporting = "Pure black background in dark theme",
+                leadingIcon = Icons.Outlined.DarkMode,
+                checked = state.amoledMode,
+                onCheckedChange = { onEvent(ThemeEvent.SetAmoledMode(it)) }
+            )
+        }
     }
 
     if (showPaletteDialog) {
@@ -178,52 +202,80 @@ private fun LayoutControls(
     onEvent: (ThemeEvent) -> Unit
 ) {
     FormaExpressiveGroup {
-        // Density
+        item {
+            // Density
+        }
         val densityOptions = FormaDensity.entries.mapIndexed { index, d -> d.name to index }
-        FormaSectionHeader(title = "Density", icon = Icons.Outlined.Straighten)
-        FormaSegmentedOptionRow(
-            options = densityOptions,
-            selectedValue = state.density.ordinal,
-            onValueChange = { index ->
-                onEvent(ThemeEvent.SetDensity(FormaDensity.entries[index]))
-            },
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-        )
+        item {
+            FormaSectionHeader(title = "Density", icon = Icons.Outlined.Straighten)
+        }
+        item {
+            FormaSegmentedOptionRow(
+                options = densityOptions,
+                selectedValue = state.density.ordinal,
+                onValueChange = { index ->
+                    onEvent(ThemeEvent.SetDensity(FormaDensity.entries[index]))
+                },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+        }
+        item {
 
-        // Frame style
+        }
+        item {
+            // Frame style
+        }
         val frameOptions = FormaFrameStyle.entries.mapIndexed { index, f -> f.name to index }
-        FormaSectionHeader(title = "Frame Style")
-        FormaSegmentedOptionRow(
-            options = frameOptions,
-            selectedValue = state.groupFrameStyle.ordinal,
-            onValueChange = { index ->
-                onEvent(ThemeEvent.SetFrameStyle(FormaFrameStyle.entries[index]))
-            },
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-        )
+        item {
+            FormaSectionHeader(title = "Frame Style")
+        }
+        item {
+            FormaSegmentedOptionRow(
+                options = frameOptions,
+                selectedValue = state.groupFrameStyle.ordinal,
+                onValueChange = { index ->
+                    onEvent(ThemeEvent.SetFrameStyle(FormaFrameStyle.entries[index]))
+                },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+        }
+        item {
 
-        // Elevation
+        }
+        item {
+            // Elevation
+        }
         val elevationOptions = FormaElevationStyle.entries.mapIndexed { index, e -> e.name to index }
-        FormaSectionHeader(title = "Elevation")
-        FormaSegmentedOptionRow(
-            options = elevationOptions,
-            selectedValue = state.elevationStyle.ordinal,
-            onValueChange = { index ->
-                onEvent(ThemeEvent.SetElevationStyle(FormaElevationStyle.entries[index]))
-            },
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-        )
+        item {
+            FormaSectionHeader(title = "Elevation")
+        }
+        item {
+            FormaSegmentedOptionRow(
+                options = elevationOptions,
+                selectedValue = state.elevationStyle.ordinal,
+                onValueChange = { index ->
+                    onEvent(ThemeEvent.SetElevationStyle(FormaElevationStyle.entries[index]))
+                },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+        }
+        item {
 
-        // Card roundness
-        FormaSliderListItem(
-            headline = "Card Roundness",
-            value = state.cardRoundness.toFloat(),
-            onValueChange = { onEvent(ThemeEvent.SetCardRoundness(it.toInt())) },
-            leadingIcon = Icons.Outlined.RoundedCorner,
-            valueRange = 5f..32f,
-            steps = 26,
-            valueLabel = "${state.cardRoundness} dp"
-        )
+        }
+        item {
+            // Card roundness
+        }
+        item {
+            FormaSliderListItem(
+                headline = "Card Roundness",
+                value = state.cardRoundness.toFloat(),
+                onValueChange = { onEvent(ThemeEvent.SetCardRoundness(it.toInt())) },
+                leadingIcon = Icons.Outlined.RoundedCorner,
+                valueRange = 5f..32f,
+                steps = 26,
+                valueLabel = "${state.cardRoundness} dp"
+            )
+        }
     }
 }
 
@@ -233,19 +285,23 @@ private fun AvatarControls(
     onEvent: (ThemeEvent) -> Unit
 ) {
     FormaExpressiveGroup {
-        FormaSwitchListItem(
-            headline = "Colorful Avatars",
-            supporting = "Use palette-derived avatar backgrounds",
-            checked = state.colorfulAvatars,
-            onCheckedChange = { onEvent(ThemeEvent.SetColorfulAvatars(it)) }
-        )
-        FormaSwitchListItem(
-            headline = "Gradient Avatars",
-            supporting = "Apply gradient effect (requires colorful)",
-            checked = state.gradientAvatars,
-            onCheckedChange = { onEvent(ThemeEvent.SetGradientAvatars(it)) },
-            enabled = state.colorfulAvatars
-        )
+        item {
+            FormaSwitchListItem(
+                headline = "Colorful Avatars",
+                supporting = "Use palette-derived avatar backgrounds",
+                checked = state.colorfulAvatars,
+                onCheckedChange = { onEvent(ThemeEvent.SetColorfulAvatars(it)) }
+            )
+        }
+        item {
+            FormaSwitchListItem(
+                headline = "Gradient Avatars",
+                supporting = "Apply gradient effect (requires colorful)",
+                checked = state.gradientAvatars,
+                onCheckedChange = { onEvent(ThemeEvent.SetGradientAvatars(it)) },
+                enabled = state.colorfulAvatars
+            )
+        }
     }
 }
 
@@ -260,22 +316,26 @@ private fun JsonSection(
     var importError by remember { mutableStateOf<String?>(null) }
 
     FormaExpressiveGroup {
-        FormaListItem(
-            headline = "Export JSON",
-            supporting = "View current config as JSON",
-            leadingIcon = Icons.Outlined.Code,
-            onClick = { showExportDialog = true }
-        )
-        FormaListItem(
-            headline = "Import JSON",
-            supporting = "Load config from JSON",
-            leadingIcon = Icons.Outlined.Code,
-            onClick = {
-                importText = ""
-                importError = null
-                showImportDialog = true
-            }
-        )
+        item {
+            FormaListItem(
+                headline = "Export JSON",
+                supporting = "View current config as JSON",
+                leadingIcon = Icons.Outlined.Code,
+                onClick = { showExportDialog = true }
+            )
+        }
+        item {
+            FormaListItem(
+                headline = "Import JSON",
+                supporting = "Load config from JSON",
+                leadingIcon = Icons.Outlined.Code,
+                onClick = {
+                    importText = ""
+                    importError = null
+                    showImportDialog = true
+                }
+            )
+        }
     }
 
     if (showExportDialog) {
