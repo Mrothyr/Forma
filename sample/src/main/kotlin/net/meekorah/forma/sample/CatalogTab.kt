@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import net.meekorah.forma.component.FormaSectionHeader
+import net.meekorah.forma.FormaSpacing
 
 /** Showcase of the Forma components, grouped by purpose. */
 @Composable
@@ -78,7 +79,7 @@ private fun CatalogList(onOpenScreen: (DemoScreen) -> Unit) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = FormaSpacing.horizontalPadding()),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item { Spacer(Modifier.height(8.dp)) }

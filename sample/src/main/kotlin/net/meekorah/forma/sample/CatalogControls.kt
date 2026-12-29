@@ -53,6 +53,7 @@ import net.meekorah.forma.component.FormaToggleButton
 import net.meekorah.forma.component.FormaTonalIconButton
 import net.meekorah.forma.component.FormaTooltip
 import net.meekorah.forma.component.FormaWavySlider
+import net.meekorah.forma.FormaSpacing
 
 private const val LoadingDemoMillis = 1500L
 
@@ -62,7 +63,7 @@ internal fun GroupRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(FormaSpacing.horizontalPadding()),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         content = content
     )
@@ -172,7 +173,7 @@ internal fun OptionsSection() {
                 options = options,
                 selectedValue = segmented,
                 onValueChange = { segmented = it },
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(FormaSpacing.horizontalPadding())
             )
         }
         item {
@@ -239,7 +240,7 @@ internal fun TextFieldsSection() {
                 placeholder = stringResource(R.string.tf_placeholder),
                 supportingText = stringResource(R.string.tf_supporting),
                 leadingIcon = Icons.Outlined.Edit,
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(FormaSpacing.horizontalPadding())
             )
         }
         item {
@@ -249,7 +250,7 @@ internal fun TextFieldsSection() {
                 label = stringResource(R.string.tf_error),
                 isError = true,
                 supportingText = stringResource(R.string.tf_error_summary),
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(FormaSpacing.horizontalPadding())
             )
         }
         item {
@@ -293,7 +294,7 @@ internal fun SlidersSection() {
                 isPlaying = playing,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .padding(horizontal = FormaSpacing.horizontalPadding(), vertical = 8.dp)
             )
         }
         item {

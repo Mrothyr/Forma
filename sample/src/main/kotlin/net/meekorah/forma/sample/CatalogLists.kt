@@ -67,6 +67,7 @@ import net.meekorah.forma.component.FormaSwitchListItem
 import net.meekorah.forma.component.FormaText
 import net.meekorah.forma.component.rememberColumnDragDropState
 import net.meekorah.forma.shape.formaAvatarShape
+import net.meekorah.forma.FormaSpacing
 
 private val DemoNames = listOf("Alice Johnson", "Bob Smith", "Charlie Brown", "Diana Prince", "Eve Adams", "Frank Miller")
 private const val ShapeCookie9 = 20
@@ -161,7 +162,7 @@ internal fun AvatarsSection() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
+                    .padding(FormaSpacing.horizontalPadding()),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 DemoNames.take(4).forEach { name -> FormaAvatar(name = name, modifier = Modifier.size(AvatarSize)) }
@@ -171,7 +172,7 @@ internal fun AvatarsSection() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
+                    .padding(FormaSpacing.horizontalPadding()),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 DemoNames.take(2).forEach { name ->
@@ -259,7 +260,7 @@ internal fun SwipeSection() {
             FormaText(
                 text = stringResource(R.string.swipe_last, lastAction?.let { stringResource(it) } ?: "–"),
                 style = FormaDesign.textStyles.bodySmall,
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(FormaSpacing.horizontalPadding())
             )
         }
     }
@@ -325,7 +326,7 @@ internal fun ReorderSection() {
                 FormaText(
                     text = stringResource(R.string.reorder_hint),
                     style = FormaDesign.textStyles.bodySmall,
-                    modifier = Modifier.padding(16.dp)
+                    modifier = Modifier.padding(FormaSpacing.horizontalPadding())
                 )
                 LazyColumn(
                     state = listState,
@@ -370,7 +371,7 @@ internal fun AlphabetSection() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
+                    .padding(FormaSpacing.horizontalPadding()),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 FormaText(text = stringResource(R.string.alphabet_selected, selected?.toString() ?: "–"))
@@ -412,7 +413,7 @@ internal fun LoadingSection() {
         }
         item {
             Column(
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(FormaSpacing.horizontalPadding()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 FormaLinearProgressIndicator()

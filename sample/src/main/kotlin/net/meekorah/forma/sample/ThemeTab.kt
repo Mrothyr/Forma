@@ -52,6 +52,7 @@ import net.meekorah.forma.component.FormaSwitchListItem
 import net.meekorah.forma.component.FormaText
 import net.meekorah.forma.component.FormaTextField
 import net.meekorah.forma.toJson
+import net.meekorah.forma.FormaSpacing
 
 private const val MinCardRoundness = 5
 private const val MaxCardRoundness = 32
@@ -64,7 +65,7 @@ fun ThemeTab(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = FormaSpacing.horizontalPadding()),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item { Spacer(Modifier.height(8.dp)) }
@@ -113,7 +114,7 @@ private fun PresetPicker(
                 options = options,
                 selectedValue = currentIndex,
                 onValueChange = { index -> onEvent(ThemeEvent.SelectPreset(presetEntries[index].key)) },
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(FormaSpacing.horizontalPadding())
             )
         }
     }

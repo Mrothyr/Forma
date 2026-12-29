@@ -63,6 +63,7 @@ import net.meekorah.forma.component.rememberFormaSnackbarHostState
 import kotlinx.coroutines.launch
 import net.meekorah.forma.component.FormaTonalIconButton
 import net.meekorah.forma.component.rememberFormaSheetState
+import net.meekorah.forma.FormaSpacing
 
 private val RailHeight = 220.dp
 private const val InitialDate = "2026-12-29"
@@ -168,7 +169,7 @@ internal fun PickersSection() {
             FormaText(
                 text = stringResource(R.string.picker_result, date, time, number ?: "–"),
                 style = FormaDesign.textStyles.bodySmall,
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(FormaSpacing.horizontalPadding())
             )
         }
     }
@@ -201,7 +202,7 @@ internal fun MenusSection() {
     var expanded by remember { mutableStateOf(false) }
     FormaExpressiveGroup {
         item {
-            Box(modifier = Modifier.padding(16.dp)) {
+            Box(modifier = Modifier.padding(FormaSpacing.horizontalPadding())) {
                 FormaActionButton(
                     onClick = { expanded = true },
                     text = stringResource(R.string.menu_open),
@@ -282,7 +283,7 @@ internal fun OverlaySection() {
         Column(
             modifier = Modifier
                 .align(Alignment.Center)
-                .padding(16.dp),
+                .padding(FormaSpacing.horizontalPadding()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
