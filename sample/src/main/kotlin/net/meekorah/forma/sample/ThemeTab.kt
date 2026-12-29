@@ -129,21 +129,12 @@ private fun ColorControls(
 
     FormaExpressiveGroup {
         item {
-            // Palette style
-        }
-        item {
             FormaListItem(
                 headline = "Palette Style",
                 supporting = state.paletteStyle.name,
                 leadingIcon = Icons.Outlined.Palette,
                 onClick = { showPaletteDialog = true }
             )
-        }
-        item {
-
-        }
-        item {
-            // Color mode
         }
         val colorModeOptions = FormaColorMode.entries.mapIndexed { index, mode -> mode.name to index }
         item {
@@ -157,24 +148,12 @@ private fun ColorControls(
             )
         }
         item {
-
-        }
-        item {
-            // Dynamic color toggle
-        }
-        item {
             FormaSwitchListItem(
                 headline = "Dynamic Color",
                 supporting = "Use wallpaper-based colors",
                 checked = state.useDynamicColor,
                 onCheckedChange = { onEvent(ThemeEvent.SetDynamicColor(it)) }
             )
-        }
-        item {
-
-        }
-        item {
-            // AMOLED mode
         }
         item {
             FormaSwitchListItem(
@@ -207,9 +186,6 @@ private fun LayoutControls(
     onEvent: (ThemeEvent) -> Unit
 ) {
     FormaExpressiveGroup {
-        item {
-            // Density
-        }
         val densityOptions = FormaDensity.entries.mapIndexed { index, d -> d.name to index }
         item {
             FormaSectionHeader(title = "Density", icon = Icons.Outlined.Straighten)
@@ -223,12 +199,6 @@ private fun LayoutControls(
                 },
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
             )
-        }
-        item {
-
-        }
-        item {
-            // Frame style
         }
         val frameOptions = FormaFrameStyle.entries.mapIndexed { index, f -> f.name to index }
         item {
@@ -244,12 +214,6 @@ private fun LayoutControls(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
             )
         }
-        item {
-
-        }
-        item {
-            // Elevation
-        }
         val elevationOptions = FormaElevationStyle.entries.mapIndexed { index, e -> e.name to index }
         item {
             FormaSectionHeader(title = "Elevation")
@@ -263,12 +227,6 @@ private fun LayoutControls(
                 },
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
             )
-        }
-        item {
-
-        }
-        item {
-            // Card roundness
         }
         item {
             FormaSliderListItem(
