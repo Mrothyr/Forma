@@ -249,7 +249,7 @@ private fun ListItemsSection() {
         item {
             FormaSelectListItem(
                 headline = "Ringtone",
-                supporting = ringtoneOptions.first { it.second == selectedRingtone }.first,
+                supporting = ringtoneOptions.firstOrNull { it.second == selectedRingtone }?.first.orEmpty(),
                 leadingIcon = Icons.Outlined.Notifications,
                 options = ringtoneOptions,
                 selectedValue = selectedRingtone,

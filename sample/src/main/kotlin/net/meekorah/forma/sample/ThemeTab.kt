@@ -102,7 +102,8 @@ private fun PresetPicker(
     onEvent: (ThemeEvent) -> Unit
 ) {
     val presetEntries = FormaPresets.all.entries.toList()
-    val currentIndex = presetEntries.indexOfFirst { it.value == state }.coerceAtLeast(0)
+    // -1 when the config was tweaked and matches no preset: nothing is highlighted.
+    val currentIndex = presetEntries.indexOfFirst { it.value == state }
     val options = presetEntries.mapIndexed { index, entry -> entry.key to index }
 
     FormaExpressiveGroup {
@@ -370,7 +371,8 @@ private fun JsonSection(
                     try {
                         onEvent(ThemeEvent.ImportJson(importText))
                         showImportDialog = false
-                    } catch (e: Exception) {
+                    } catch (e: IllegalArgumentException) {
+                        // Thrown by the JSON parser (SerializationException) for invalid input.
                         importError = e.message ?: "Invalid JSON"
                     }
                 }
