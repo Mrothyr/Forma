@@ -6,6 +6,7 @@ package net.meekorah.forma.component
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -15,6 +16,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import net.meekorah.forma.FormaColorMode
 import net.meekorah.forma.FormaConfigSnapshot
 import net.meekorah.forma.FormaDensity
+import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.FormaFrameStyle
 import net.meekorah.forma.FormaTheme
 import org.junit.Rule
@@ -69,8 +71,11 @@ abstract class FormaScreenshotTestBase {
     ) {
         composeTestRule.setContent {
             FormaTheme(config = config) {
-                Box(modifier = Modifier.padding(8.dp)) {
-                    content()
+                // Theme background and content color, as a real screen would provide them.
+                Surface(color = FormaDesign.colorScheme.surface) {
+                    Box(modifier = Modifier.padding(8.dp)) {
+                        content()
+                    }
                 }
             }
         }
