@@ -318,7 +318,6 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
   dismiss behavior; no screenshot tests for call colors, `FormaSwipeToActionBox`, `FormaWavySlider` and the
   settings widgets.
 - **CI:** the screenshot comparison step runs with `continue-on-error`, regressions do not fail the build.
-- **Sample app:** all texts are hard-coded and use Material `Text`/`MaterialTheme` instead of the Forma primitives.
 - **Not verified on a device:** blur-behind restore (`FormaApplyDialogBlurBehind`), TalkBack behavior of the
   changed semantics, and the harmonized light call colors.
 - **Dependencies:** Material 3 is pinned to an alpha (`1.5.0-alpha18`).
