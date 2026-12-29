@@ -82,14 +82,14 @@ internal fun DemoScreenHost(screen: DemoScreen, onClose: () -> Unit) {
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            FormaText(text = stringResource(R.string.screen_custom_title), style = FormaDesign.typography.titleLarge)
+                            FormaText(text = stringResource(R.string.screen_custom_title), style = FormaDesign.textStyles.titleLarge)
                             FormaSurface(
-                                shape = FormaDesign.shapes.extraLarge,
-                                color = FormaDesign.colorScheme.primaryContainer
+                                shape = FormaDesign.shapeSet.extraLarge,
+                                color = FormaDesign.colors.primaryContainer
                             ) {
                                 FormaText(
                                     text = stringResource(R.string.screen_custom_count, ListItemCount),
-                                    style = FormaDesign.typography.labelSmall,
+                                    style = FormaDesign.textStyles.labelSmall,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                 )
                             }

@@ -87,8 +87,8 @@ fun ThemeTab(
         item {
             FormaText(
                 text = stringResource(R.string.forma_version, FormaVersion.NAME),
-                style = FormaDesign.typography.labelSmall,
-                color = FormaDesign.colorScheme.onSurfaceVariant,
+                style = FormaDesign.textStyles.labelSmall,
+                color = FormaDesign.colors.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 16.dp)
             )
         }
@@ -299,7 +299,7 @@ private fun JsonSection(
         ) {
             FormaText(
                 text = state.toJson(),
-                style = FormaDesign.typography.bodySmall,
+                style = FormaDesign.textStyles.bodySmall,
                 modifier = Modifier.fillMaxWidth()
             )
         }

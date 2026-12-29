@@ -229,7 +229,7 @@ internal fun CardsSection() {
 @Composable
 internal fun SwipeSection() {
     var lastAction by remember { mutableStateOf<Int?>(null) }
-    val scheme = FormaDesign.colorScheme
+    val scheme = FormaDesign.colors
     FormaExpressiveGroup {
         item {
             FormaSwipeToActionBox(
@@ -258,7 +258,7 @@ internal fun SwipeSection() {
         item {
             FormaText(
                 text = stringResource(R.string.swipe_last, lastAction?.let { stringResource(it) } ?: "–"),
-                style = FormaDesign.typography.bodySmall,
+                style = FormaDesign.textStyles.bodySmall,
                 modifier = Modifier.padding(16.dp)
             )
         }
@@ -268,7 +268,7 @@ internal fun SwipeSection() {
 @Composable
 internal fun DismissSection() {
     val names = remember { mutableStateListOf(*DemoNames.take(DismissCount).toTypedArray()) }
-    val scheme = FormaDesign.colorScheme
+    val scheme = FormaDesign.colors
     FormaExpressiveGroup {
         names.forEach { name ->
             item(key = name) {
@@ -324,7 +324,7 @@ internal fun ReorderSection() {
             Column {
                 FormaText(
                     text = stringResource(R.string.reorder_hint),
-                    style = FormaDesign.typography.bodySmall,
+                    style = FormaDesign.textStyles.bodySmall,
                     modifier = Modifier.padding(16.dp)
                 )
                 LazyColumn(

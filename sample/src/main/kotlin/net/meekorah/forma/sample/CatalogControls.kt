@@ -218,7 +218,7 @@ internal fun TogglesSection() {
                 FormaCheckbox(
                     checked = checked,
                     onCheckedChange = { checked = it },
-                    colorSet = FormaCheckboxColors(checked = FormaDesign.colorScheme.tertiary)
+                    colorSet = FormaCheckboxColors(checked = FormaDesign.colors.tertiary)
                 )
                 FormaCheckbox(checked = true, onCheckedChange = null, enabled = false)
             }

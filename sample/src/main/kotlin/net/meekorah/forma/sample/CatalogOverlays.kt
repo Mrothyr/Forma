@@ -103,7 +103,7 @@ internal fun DialogsSection() {
             icon = Icons.Outlined.Info,
             confirmAction = FormaDialogAction(label = stringResource(R.string.dialog_ok), onClick = {})
         ) {
-            FormaText(text = stringResource(R.string.dialog_info_message), style = FormaDesign.typography.bodyMedium)
+            FormaText(text = stringResource(R.string.dialog_info_message), style = FormaDesign.textStyles.bodyMedium)
         }
     }
 
@@ -138,7 +138,7 @@ internal fun DialogsSection() {
             confirmAction = FormaDialogAction(label = stringResource(R.string.dialog_ok), onClick = {}),
             dismissAction = FormaDialogAction(label = stringResource(R.string.action_cancel), onClick = {})
         ) {
-            FormaText(text = stringResource(R.string.sheet_content), style = FormaDesign.typography.bodyMedium)
+            FormaText(text = stringResource(R.string.sheet_content), style = FormaDesign.textStyles.bodyMedium)
         }
     }
 }
@@ -167,7 +167,7 @@ internal fun PickersSection() {
         item {
             FormaText(
                 text = stringResource(R.string.picker_result, date, time, number ?: "–"),
-                style = FormaDesign.typography.bodySmall,
+                style = FormaDesign.textStyles.bodySmall,
                 modifier = Modifier.padding(16.dp)
             )
         }
@@ -286,7 +286,7 @@ internal fun OverlaySection() {
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            FormaText(text = stringResource(R.string.overlay_hint), style = FormaDesign.typography.bodyMedium)
+            FormaText(text = stringResource(R.string.overlay_hint), style = FormaDesign.textStyles.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 FormaActionButton(onClick = {}, text = stringResource(R.string.btn_outlined), style = FormaActionButtonStyle.Outlined)
                 FormaTonalIconButton(
@@ -326,7 +326,7 @@ internal fun SnackbarSection() {
                                 if (ended == FormaSnackbarResult.ActionPerformed) R.string.snackbar_result_action
                                 else R.string.snackbar_result_dismissed
                             ),
-                            style = FormaDesign.typography.bodySmall,
+                            style = FormaDesign.textStyles.bodySmall,
                             modifier = Modifier.align(Alignment.CenterVertically)
                         )
                     }

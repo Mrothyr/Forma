@@ -48,7 +48,7 @@ fun SampleApp(
                     titleContent = {
                         FormaText(
                             text = stringResource(R.string.app_name),
-                            style = FormaDesign.typography.titleLarge
+                            style = FormaDesign.textStyles.titleLarge
                         )
                     },
                     behavior = scrollBehavior
