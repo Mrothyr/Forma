@@ -922,7 +922,12 @@ fun FormaSwitchListItem(
 // FormaSelectListItem
 // ---------------------------------------------------------------------------
 
-/** List item that shows a checkmark animation when [selected] is true. */
+/**
+ * List item that opens a selection for [options] and reports the chosen value via [onValueChange].
+ *
+ * The selection UI is, in order of precedence: [onShowSelection] (host shows its own UI),
+ * [selectionDialog], or a default [FormaSelectionDialog] listing [options].
+ */
 @Composable
 fun FormaSelectListItem(
     headline: String,
@@ -971,8 +976,20 @@ fun FormaSelectListItem(
         }
     )
 
-    if (showSelectionScreen && selectionDialog != null) {
-        selectionDialog { showSelectionScreen = false }
+    if (showSelectionScreen) {
+        val dismiss = { showSelectionScreen = false }
+        if (selectionDialog != null) {
+            selectionDialog(dismiss)
+        } else {
+            FormaSelectionDialog(
+                onDismissRequest = dismiss,
+                title = headline,
+                items = options,
+                itemLabel = { it.first },
+                onItemSelected = { onValueChange(it.second) },
+                isSelected = { it.second == selectedValue }
+            )
+        }
     }
 }
 
