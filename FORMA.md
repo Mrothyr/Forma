@@ -300,6 +300,7 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
 - No Material types in public signatures (own Forma types for sheet state, scroll behavior, colors, elevation).
 - `FormaConfig` becomes a plain data class; the interface and `FormaConfigSnapshot` as separate type go away.
 - `forma-core` stays an Android library (rule in `AGENTS.md`: no UI imports).
+- Parameter budget: no public composable with ~30 parameters (`FormaListItem` has 30, `FormaTextField` 19, `FormaAvatar` 18, `FormaDialog` 16); group into content, behavior and appearance (parameter objects, slots). The `@param` KDoc of the public composables is written **after** this redesign, not before.
 - Further items: one screen scaffold with an always-present top bar, one group container, one corner/elevation/color
   API, removal of dead config fields (`navBarStyle`, `iconOnlyNav`, `flipBottomNav`, `uiBlur`, …) and of the
   deprecated surface-style family, one reorder state, a real backdrop blur for the FAB (or removal of `blurEnabled`).

@@ -70,7 +70,8 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 |---|---|
 | **Befund** | `FormaListItem` hat ~30 Parameter; Leading-Inhalt kann aus `leadingContent`, `selected`-Check, `avatarName`+`photoUri`+`badge*` (jetzt umgesetzt) oder `leadingIcon` kommen, in fester Rangfolge. Trailing analog (`trailingIcon`, `trailingContent`). `FormaSelectListItem` hat drei Wege zur Auswahl-UI (`onShowSelection`, `selectionDialog`, jetzt zusätzlich Standarddialog). `FormaDialog` kennt `confirmButton`/`dismissButton` (Slots) **und** `confirmAction`/`dismissAction` (Datenobjekte). `FormaTextField` hat `leadingIcon` und `leadingContent`. |
 | **Jetzt** | Rangfolge im KDoc festhalten; Standarddialog als Fallback. |
-| **Ziel** | Slot-basierte Leading-/Trailing-API mit kleinen Hilfstypen (`FormaLeading.Avatar(...)`, `.Icon(...)`, `.Check`), nur ein Weg je Funktion. Beim Dialog entweder Slots oder `FormaDialogAction`, nicht beides. |
+| **Ziel** | Slot-basierte Leading-/Trailing-API mit kleinen Hilfstypen (`FormaLeading.Avatar(...)`, `.Icon(...)`, `.Check`), nur ein Weg je Funktion. Beim Dialog entweder Slots oder `FormaDialogAction`, nicht beides. **Parameter-Budget:** Ein Design-System, dessen Zweck Abstraktion ist, darf keine 30-Parameter-Funktionen anbieten. Gemessen (öffentliche Funktionen in den Modulen): `FormaListItem` 30, `FormaTextField` 19, `FormaAvatar` 18, `FormaDialog` 16, `FormaSelectionDialog` 14, `FormaSelectListItem` 14; 10 von 78 Funktionen haben ≥ 12 Parameter (`FormaText` mit 17 spiegelt bewusst `Text` und ist davon ausgenommen). Gruppieren nach Zuständigkeit statt flach: Inhalt (Headline, Supporting, Slots), Verhalten (Klick, Auswahl, `enabled`), Aussehen (Farben, Stile als `FormaXxxDefaults.colors()`-artige Objekte wie bei Material). Richtwert: höchstens ~8–10 Parameter je Composable, der Rest über Slots und Parameterobjekte. |
+| **`@param`-KDoc** | **Entschieden:** Die Parameterbeschreibungen der öffentlichen Composables werden erst nach dieser Neuordnung geschrieben, nicht vorher, weil sich die Signaturen ändern (Stand heute: Top-Level- und Mitglieds-KDoc ist vollständig, `@param` fehlt bei vielen Funktionen). |
 
 ## 8. Dialog-API
 
@@ -127,7 +128,8 @@ nicht gegen den Compiler oder eine laufende App bestätigt wurde.
 1. **Vorarbeit (nicht inkompatibel, jederzeit):** Bugs, tote Parameter implementieren, `strings.xml`, Datei-Splits, Lizenz-Header, Version an einer Stelle (Punkt 9).
 2. **Entscheidungen** (siehe unten) sind getroffen; Umsetzungsdetails vor Beginn festlegen.
 3. **Ein Bruch-Release:** Punkte 1–11 und 13 gemeinsam; Punkt 6 (neue Module `forma-contacts`, `forma-settings`) und Punkt 12 im selben Release.
-4. `CHANGELOG.md` mit Abschnitt „Migration“ je Punkt; `@Deprecated`-Alias nur dort, wo Umbenennung ohne Verhaltensänderung möglich ist (Styleguide §7).
+4. Nach der Signatur-Neuordnung: `@param`-KDoc für alle öffentlichen Composables ergänzen (Punkt 7).
+5. `CHANGELOG.md` mit Abschnitt „Migration“ je Punkt; `@Deprecated`-Alias nur dort, wo Umbenennung ohne Verhaltensänderung möglich ist (Styleguide §7).
 
 ## Entscheidungen (2026-12-29)
 
