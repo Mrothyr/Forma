@@ -134,6 +134,7 @@ fun FormaSelectListItem(
                 showSelectionScreen = true
             }
         },
+        onClickLabel = selectOptionDescription,
         modifier = modifier,
         enabled = enabled,
         headlineMaxLines = headlineMaxLines,
@@ -145,7 +146,7 @@ fun FormaSelectListItem(
             }
             FormaIcon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = selectOptionDescription,
+                contentDescription = null,
                 tint = FormaDesign.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(FormaListItemDefaults.TrailingIconSize)
             )

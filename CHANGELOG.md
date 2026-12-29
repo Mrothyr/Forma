@@ -22,6 +22,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `FormaSelectListItem`: Der Text „Option auswählen“ ist jetzt die Klick-Beschriftung der Zeile statt Beschreibung des Pfeil-Icons, das TalkBack bei jeder Zeile gleich vorlas.
 - `FormaSectionHeader` ist für TalkBack als Überschrift markiert, und lange Titel verdrängen `trailingContent` nicht mehr.
 - `FormaApplyDialogBlurBehind` stellt Dim-Wert, Blur-Radius und Blur-Flag des Fensters beim Schließen wieder her (relevant, wenn das Activity-Fenster als Fallback dient).
 - `FormaDatePickerDialog` zeigt ohne `initialDate` den lokalen heutigen Tag (rund um Mitternacht war es der UTC-Tag), meldet ein ungültiges `dateFormat` sofort statt erst beim Bestätigen und verschluckt nur noch Parse-Fehler von `initialDate`.
