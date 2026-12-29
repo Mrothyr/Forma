@@ -14,6 +14,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Changed
 
+- `formaCallColors` leitet die Antwort-Farben im Light-Modus wie im Dark-Modus aus Primary-Hue ab (bisher feste Grüntöne). Mit dem Standard-Hue ergibt das etwa `#066E29` (Antwort), `#9EF7A7` (Container) und `#002200` (Text auf Container).
 - `FormaDivider` zeigt ohne `visible` nur noch beim Frame-Stil `Divider` eine Linie (wie `FormaExpressiveGroup` und die Dokumentation); bei `None` entfällt sie.
 - Die Standardtexte der Komponenten („Back“, „Close“, „Confirm“, „Cancel“, „OK“, „Selected“, „Select option“, „Select number“, „Scroll to top“) stammen aus String-Ressourcen statt aus Literalen; die Parameter-Signaturen bleiben unverändert. Nicht übersetzt bleiben Einheiten (`dp`).
 - Die Forma-Version wird nur noch in `gradle.properties` (`formaVersion`) gepflegt; `FormaVersion`, die Maven-Publikationen und die Sample-App leiten sich daraus ab.

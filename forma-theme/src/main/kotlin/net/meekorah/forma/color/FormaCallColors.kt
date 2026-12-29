@@ -70,10 +70,10 @@ fun formaCallColors(colorScheme: ColorScheme, darkTheme: Boolean): FormaCallColo
         )
     } else {
         FormaCallColors(
-            answer = Color(0xFF1E8E3E),
-            onAnswer = Color(0xFFFFFFFF),
-            answerContainer = Color(0xFFCEEAD6),
-            onAnswerContainer = Color(0xFF0D652D),
+            answer = toneColor(40f, ANSWER_CHROMA, hue),
+            onAnswer = toneColor(100f, ANSWER_CHROMA, hue),
+            answerContainer = toneColor(90f, ANSWER_CHROMA, hue),
+            onAnswerContainer = toneColor(10f, ANSWER_CHROMA, hue),
             decline = Color(0xFFD93025),
             onDecline = Color(0xFFFFFFFF),
             declineContainer = Color(0xFFFAD2CF),
