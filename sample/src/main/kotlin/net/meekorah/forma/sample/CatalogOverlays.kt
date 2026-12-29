@@ -45,6 +45,7 @@ import net.meekorah.forma.component.FormaDialogAction
 import net.meekorah.forma.component.FormaDropdownMenu
 import net.meekorah.forma.component.FormaDropdownMenuItem
 import net.meekorah.forma.component.FormaExpressiveGroup
+import net.meekorah.forma.component.FormaFabElevation
 import net.meekorah.forma.component.FormaFloatingActionButton
 import net.meekorah.forma.component.FormaIcon
 import net.meekorah.forma.component.FormaImmersiveOverlay
@@ -260,7 +261,7 @@ internal fun FabsSection() {
     FormaExpressiveGroup {
         item {
             GroupRow {
-                FormaFloatingActionButton(onClick = {}) {
+                FormaFloatingActionButton(onClick = {}, fabElevation = FormaFabElevation(default = 8.dp, pressed = 12.dp)) {
                     FormaIcon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.btn_add))
                 }
                 FormaFloatingActionButton(onClick = {}, blurEnabled = true) {

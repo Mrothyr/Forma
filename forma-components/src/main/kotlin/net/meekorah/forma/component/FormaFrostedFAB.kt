@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 
 private val FabDefaultSize = 56.dp
 private const val TranslucentContainerAlpha = 0.85f
@@ -38,8 +39,11 @@ private const val TranslucentContainerAlpha = 0.85f
  *
  * With [blurEnabled] the container is drawn at 85 % opacity with a fixed shadow instead of the
  * standard Material FAB. This is **not** a backdrop blur: Compose cannot blur the content behind
- * a composable without an explicitly captured layer. [elevation] only applies when [blurEnabled]
- * is `false`.
+ * a composable without an explicitly captured layer. [elevation] and [fabElevation] only apply when
+ * [blurEnabled] is `false`.
+ *
+ * @param elevation Material elevation; prefer [fabElevation], which takes precedence.
+ * @param fabElevation Forma elevation of the standard (non-translucent) FAB.
  */
 @Composable
 fun FormaFloatingActionButton(
@@ -54,6 +58,7 @@ fun FormaFloatingActionButton(
     ),
     blurEnabled: Boolean = false,
     interactionSource: MutableInteractionSource? = null,
+    fabElevation: FormaFabElevation? = null,
     content: @Composable () -> Unit
 ) {
     if (blurEnabled) {
@@ -96,9 +101,22 @@ fun FormaFloatingActionButton(
             shape = shape,
             containerColor = containerColor,
             contentColor = contentColor,
-            elevation = elevation,
+            elevation = fabElevation?.let {
+                FloatingActionButtonDefaults.elevation(defaultElevation = it.default, pressedElevation = it.pressed)
+            } ?: elevation,
             interactionSource = interactionSource ?: remember { MutableInteractionSource() },
             content = content
         )
     }
 }
+
+/**
+ * Elevation of a [FormaFloatingActionButton].
+ *
+ * @property default Elevation at rest.
+ * @property pressed Elevation while pressed.
+ */
+data class FormaFabElevation(
+    val default: Dp = 4.dp,
+    val pressed: Dp = 6.dp
+)
