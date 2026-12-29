@@ -10,10 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 
 /** Creates and remembers a [GridDragDropState] for drag-and-drop reordering in a [LazyGridState]. */
@@ -22,16 +21,15 @@ fun rememberGridDragDropState(
     gridState: LazyGridState,
     onMove: (fromIndex: Int, toIndex: Int) -> Unit
 ): GridDragDropState {
-    val scope = rememberCoroutineScope()
+    val currentOnMove by rememberUpdatedState(onMove)
     return remember(gridState) {
-        GridDragDropState(state = gridState, scope = scope, onMove = onMove)
+        GridDragDropState(state = gridState, onMove = { from, to -> currentOnMove(from, to) })
     }
 }
 
 /** Manages drag-and-drop state (position, offset, auto-scroll) for a lazy grid. */
 class GridDragDropState internal constructor(
     private val state: LazyGridState,
-    private val scope: CoroutineScope,
     private val onMove: (Int, Int) -> Unit
 ) {
     var draggingItemIndex by mutableStateOf<Int?>(null)
@@ -52,8 +50,8 @@ class GridDragDropState internal constructor(
 
     fun onDragStart(offset: Offset) {
         state.layoutInfo.visibleItemsInfo.firstOrNull { item ->
-            offset.x.toInt() in item.offset.x..(item.offset.x + item.size.width) &&
-                offset.y.toInt() in item.offset.y..(item.offset.y + item.size.height)
+            offset.x.toInt() in item.offset.x until (item.offset.x + item.size.width) &&
+                offset.y.toInt() in item.offset.y until (item.offset.y + item.size.height)
         }?.also {
             draggingItemIndex = it.index
             draggingItemInitialOffset = it.offset.toOffset()
@@ -78,8 +76,8 @@ class GridDragDropState internal constructor(
         val middleOffset = (startOffset + endOffset) / 2f
 
         val targetItem = state.layoutInfo.visibleItemsInfo.find { item ->
-            middleOffset.x.toInt() in item.offset.x..(item.offset.x + item.size.width) &&
-                middleOffset.y.toInt() in item.offset.y..(item.offset.y + item.size.height) &&
+            middleOffset.x.toInt() in item.offset.x until (item.offset.x + item.size.width) &&
+                middleOffset.y.toInt() in item.offset.y until (item.offset.y + item.size.height) &&
                 draggingItem.index != item.index
         }
 
@@ -107,16 +105,15 @@ fun rememberRowDragDropState(
     lazyListState: androidx.compose.foundation.lazy.LazyListState,
     onMove: (fromIndex: Int, toIndex: Int) -> Unit
 ): RowDragDropState {
-    val scope = rememberCoroutineScope()
+    val currentOnMove by rememberUpdatedState(onMove)
     return remember(lazyListState) {
-        RowDragDropState(state = lazyListState, scope = scope, onMove = onMove)
+        RowDragDropState(state = lazyListState, onMove = { from, to -> currentOnMove(from, to) })
     }
 }
 
 /** Manages horizontal drag-and-drop state for a lazy row. */
 class RowDragDropState internal constructor(
     private val state: androidx.compose.foundation.lazy.LazyListState,
-    private val scope: CoroutineScope,
     private val onMove: (Int, Int) -> Unit
 ) {
     var draggingItemIndex by mutableStateOf<Int?>(null)
@@ -137,7 +134,7 @@ class RowDragDropState internal constructor(
 
     fun onDragStart(offset: Offset) {
         state.layoutInfo.visibleItemsInfo.firstOrNull { item ->
-            offset.x.toInt() in item.offset..(item.offset + item.size)
+            offset.x.toInt() in item.offset until (item.offset + item.size)
         }?.also {
             draggingItemIndex = it.index
             draggingItemInitialOffset = Offset(it.offset.toFloat(), 0f)
@@ -158,7 +155,7 @@ class RowDragDropState internal constructor(
         val middleX = startOffset.x + (draggingItem.size / 2f)
 
         val targetItem = state.layoutInfo.visibleItemsInfo.find { item ->
-            middleX.toInt() in item.offset..(item.offset + item.size) &&
+            middleX.toInt() in item.offset until (item.offset + item.size) &&
                 draggingItem.index != item.index
         }
 
@@ -175,16 +172,15 @@ fun rememberColumnDragDropState(
     lazyListState: androidx.compose.foundation.lazy.LazyListState,
     onMove: (fromIndex: Int, toIndex: Int) -> Unit
 ): ColumnDragDropState {
-    val scope = rememberCoroutineScope()
+    val currentOnMove by rememberUpdatedState(onMove)
     return remember(lazyListState) {
-        ColumnDragDropState(state = lazyListState, scope = scope, onMove = onMove)
+        ColumnDragDropState(state = lazyListState, onMove = { from, to -> currentOnMove(from, to) })
     }
 }
 
 /** Manages vertical drag-and-drop state for a lazy column with auto-scroll at edges. */
 class ColumnDragDropState internal constructor(
     private val state: androidx.compose.foundation.lazy.LazyListState,
-    private val scope: CoroutineScope,
     private val onMove: (Int, Int) -> Unit
 ) {
     var draggingItemIndex by mutableStateOf<Int?>(null)
@@ -205,7 +201,7 @@ class ColumnDragDropState internal constructor(
 
     fun onDragStart(offset: Offset) {
         state.layoutInfo.visibleItemsInfo.firstOrNull { item ->
-            offset.y.toInt() in item.offset..(item.offset + item.size)
+            offset.y.toInt() in item.offset until (item.offset + item.size)
         }?.also {
             draggingItemIndex = it.index
             draggingItemInitialOffset = Offset(0f, it.offset.toFloat())
@@ -226,7 +222,7 @@ class ColumnDragDropState internal constructor(
         val middleY = startOffset.y + (draggingItem.size / 2f)
 
         val targetItem = state.layoutInfo.visibleItemsInfo.find { item ->
-            middleY.toInt() in item.offset..(item.offset + item.size) &&
+            middleY.toInt() in item.offset until (item.offset + item.size) &&
                 draggingItem.index != item.index
         }
 

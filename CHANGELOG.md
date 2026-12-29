@@ -20,6 +20,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- Drag-and-Drop-Zustände (`rememberGridDragDropState`, `rememberRowDragDropState`, `rememberColumnDragDropState`) verwenden stets den aktuellen `onMove`; Treffertests am Elementrand sind nicht mehr doppelt belegt.
 - `FormaSwipeToActionBox` ruft stets die aktuellen `onSwipeLeft`/`onSwipeRight` auf, und ein laufendes Zurückschnappen kollidiert nicht mehr mit einer neuen Wischgeste.
 - `FormaWavySlider` animiert die Welle nur noch, solange sie sichtbar ist (kein Dauer-Redraw im Leerlauf), und ruft stets den aktuellen `onValueChange` auf.
 - `FormaAlphabetSideBar` stürzt bei leerem `alphabet` nicht mehr ab und ruft stets die aktuellen Callbacks auf.
