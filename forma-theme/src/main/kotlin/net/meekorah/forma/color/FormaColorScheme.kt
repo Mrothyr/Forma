@@ -226,7 +226,8 @@ private fun lchToLinearRgb(lightness: Float, chroma: Float, hueDegrees: Float): 
 }
 
 internal fun toneColor(lightness: Float, chroma: Float, hueDegrees: Float): Color {
-    var currentChroma = chroma.coerceAtLeast(0f)
+    // NaN would never satisfy the gamut check and never reach zero: start from 0 instead.
+    var currentChroma = if (chroma.isNaN()) 0f else chroma.coerceAtLeast(0f)
     while (true) {
         val linear = lchToLinearRgb(lightness, currentChroma, hueDegrees)
         val inGamut = linear.all { it >= -0.0015f && it <= 1.0015f }

@@ -23,6 +23,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- `toneColor` bleibt bei NaN-Chroma nicht mehr in einer Endlosschleife hängen.
 - `FormaAvatar` fällt bei einem Foto, das nicht geladen werden kann, auf Icon bzw. Initialen zurück und rechnet bei unbegrenzter Breite keine unendliche Icon-Größe mehr aus.
 - Forma Settings: Nach einer Einzeländerung wird kein Preset mehr fälschlich als aktiv markiert, ungültiges JSON beim Import wird gezielt abgefangen, und die Klingelton-Zeile stürzt bei unbekanntem Wert nicht mehr ab.
 - `FormaSelectListItem`: Der Text „Option auswählen“ ist jetzt die Klick-Beschriftung der Zeile statt Beschreibung des Pfeil-Icons, das TalkBack bei jeder Zeile gleich vorlas.
