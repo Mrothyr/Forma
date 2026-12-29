@@ -119,7 +119,7 @@ design system to app framework at this boundary.
 ## Module Structure
 
 ```
-:forma-core               Pure Kotlin — no Compose dependency
+:forma-core               UI-free (Android library) — no Compose dependency
 :forma-theme              Compose + M3 — theme, colors, shapes, typography, motion
 :forma-components         Compose + M3 + Coil — UI components
 :forma-screens            Compose + M3 — screen templates
@@ -127,7 +127,7 @@ design system to app framework at this boundary.
 
 Dependency chain:  core ← theme ← components ← screens
                               ↑
-                           provider (depends on core + theme)
+                           provider (depends on core)
 ```
 
 Apps depend on the highest module they need. Transitive `api` deps
