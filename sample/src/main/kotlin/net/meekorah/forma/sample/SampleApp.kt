@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -23,6 +21,8 @@ import kotlinx.coroutines.launch
 import net.meekorah.forma.FormaConfigSnapshot
 import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.component.FormaScaffold
+import net.meekorah.forma.component.FormaTab
+import net.meekorah.forma.component.FormaTabRow
 import net.meekorah.forma.component.FormaText
 import net.meekorah.forma.component.FormaTopAppBar
 
@@ -55,9 +55,9 @@ fun SampleApp(
                     },
                     scrollBehavior = scrollBehavior
                 )
-                PrimaryTabRow(selectedTabIndex = pagerState.currentPage) {
+                FormaTabRow(selectedTabIndex = pagerState.currentPage) {
                     tabs.forEachIndexed { index, tab ->
-                        Tab(
+                        FormaTab(
                             selected = pagerState.currentPage == index,
                             onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
                             text = { FormaText(text = stringResource(tab.titleRes)) }
