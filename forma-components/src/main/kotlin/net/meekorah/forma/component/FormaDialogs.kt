@@ -430,10 +430,7 @@ fun FormaDialog(
                             )
 
                             if (confirmAction != null || dismissAction != null) {
-                                val hasConfirm = confirmAction != null
-                                val hasDismiss = dismissAction != null
-
-                                if (hasConfirm && hasDismiss) {
+                                if (confirmAction != null && dismissAction != null) {
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -442,19 +439,19 @@ fun FormaDialog(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         FormaDialogActionButton(
-                                            action = dismissAction!!,
+                                            action = dismissAction,
                                             prominent = false,
                                             onTrigger = dismissWithAnimation,
                                             modifier = Modifier.weight(1f)
                                         )
                                         FormaDialogActionButton(
-                                            action = confirmAction!!,
+                                            action = confirmAction,
                                             prominent = true,
                                             onTrigger = dismissWithAnimation,
                                             modifier = Modifier.weight(1f)
                                         )
                                     }
-                                } else if (hasConfirm) {
+                                } else if (confirmAction != null) {
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -462,13 +459,13 @@ fun FormaDialog(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         FormaDialogActionButton(
-                                            action = confirmAction!!,
+                                            action = confirmAction,
                                             prominent = true,
                                             onTrigger = dismissWithAnimation,
                                             modifier = Modifier.widthIn(min = 180.dp, max = 260.dp)
                                         )
                                     }
-                                } else if (hasDismiss) {
+                                } else if (dismissAction != null) {
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -476,7 +473,7 @@ fun FormaDialog(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         FormaDialogActionButton(
-                                            action = dismissAction!!,
+                                            action = dismissAction,
                                             prominent = false,
                                             onTrigger = dismissWithAnimation,
                                             modifier = Modifier.widthIn(min = 180.dp, max = 260.dp)
