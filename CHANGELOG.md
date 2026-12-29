@@ -9,6 +9,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Added
 
+- `FormaCheckboxColors` und der Parameter `colorSet` an `FormaCheckbox`: Checkbox-Farben ohne Material-Typ (hat Vorrang vor `colors`, der in 2.0 entfällt).
 - `FormaScrollBehavior` mit `rememberFormaPinnedScrollBehavior()` und `rememberFormaEnterAlwaysScrollBehavior()` sowie der Parameter `behavior` an `FormaTopAppBar` und `FormaMenuTopAppBar`: Scroll-Verhalten der Top-Bar ohne Material-Typ (hat Vorrang vor `scrollBehavior`, der in 2.0 entfällt).
 - `FormaSheetState` und `rememberFormaSheetState()` sowie der Parameter `state` an `FormaBottomSheet`: Bottom-Sheet-Zustand ohne Material-Typ (hat Vorrang vor `sheetState`, der in 2.0 entfällt).
 - `FormaColors`, `FormaTextStyles` und `FormaShapeSet` sowie `FormaDesign.colors`, `.textStyles` und `.shapeSet`: Farb-, Schrift- und Formrollen des Themes als Forma-Typen ohne Material-Typen. `FormaDesign.colorScheme`/`.typography`/`.shapes` bleiben bis zur 2.0-Bereinigung.

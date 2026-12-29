@@ -343,7 +343,8 @@ fun FormaIconButton(
  * @param checked Whether the checkbox is checked.
  * @param onCheckedChange Called when the checked state changes, or `null` for read-only.
  * @param enabled Whether the checkbox is interactive.
- * @param colors Override for checkbox colors.
+ * @param colors Material checkbox colors; prefer [colorSet], which takes precedence.
+ * @param colorSet Forma checkbox colors; unspecified entries keep the theme defaults.
  */
 @Composable
 fun FormaCheckbox(
@@ -351,13 +352,34 @@ fun FormaCheckbox(
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    colors: CheckboxColors = CheckboxDefaults.colors()
+    colors: CheckboxColors = CheckboxDefaults.colors(),
+    colorSet: FormaCheckboxColors? = null
 ) {
     Checkbox(
         checked = checked,
         onCheckedChange = onCheckedChange,
         modifier = modifier,
         enabled = enabled,
-        colors = colors
+        colors = colorSet?.toMaterial() ?: colors
     )
 }
+
+/**
+ * Colors of a [FormaCheckbox]. Entries left at [Color.Unspecified] keep the theme default.
+ *
+ * @property checked Fill of the box while checked.
+ * @property unchecked Border of the box while unchecked.
+ * @property checkmark Color of the check mark.
+ */
+data class FormaCheckboxColors(
+    val checked: Color = Color.Unspecified,
+    val unchecked: Color = Color.Unspecified,
+    val checkmark: Color = Color.Unspecified
+)
+
+@Composable
+private fun FormaCheckboxColors.toMaterial(): CheckboxColors = CheckboxDefaults.colors(
+    checkedColor = checked,
+    uncheckedColor = unchecked,
+    checkmarkColor = checkmark
+)

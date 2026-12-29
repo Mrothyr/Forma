@@ -34,7 +34,9 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import net.meekorah.forma.component.FormaActionButton
 import net.meekorah.forma.component.FormaActionButtonStyle
+import net.meekorah.forma.FormaDesign
 import net.meekorah.forma.component.FormaCheckbox
+import net.meekorah.forma.component.FormaCheckboxColors
 import net.meekorah.forma.component.FormaExpressiveButton
 import net.meekorah.forma.component.FormaExpressiveGroup
 import net.meekorah.forma.component.FormaFilterChip
@@ -213,7 +215,11 @@ internal fun TogglesSection() {
             GroupRow {
                 FormaSwitch(checked = switchOn, onCheckedChange = { switchOn = it })
                 FormaSwitch(checked = true, onCheckedChange = null, enabled = false)
-                FormaCheckbox(checked = checked, onCheckedChange = { checked = it })
+                FormaCheckbox(
+                    checked = checked,
+                    onCheckedChange = { checked = it },
+                    colorSet = FormaCheckboxColors(checked = FormaDesign.colorScheme.tertiary)
+                )
                 FormaCheckbox(checked = true, onCheckedChange = null, enabled = false)
             }
         }
