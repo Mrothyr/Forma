@@ -32,6 +32,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 ### Changed
 
 - Forma Settings: Der Katalog zeigt jetzt auch `FormaScaffold` mit umschaltbarer FAB-Position (`fabPosition`) und `snackbarHost`-Slot sowie `FormaFullScreenLoadingIndicator` (zwei neue Demo-Screens); der Smoke-Test komponiert alle Demo-Screens.
+- Forma Settings: Neuer Demo-Screen „Manuelle Prüfungen“ für Punkte, die kein Test abdeckt (Samsung-Schrift, Anruf-Farben, Dialog-Weichzeichner, 48-dp-Touch-Flächen, TalkBack): echte Komponente plus erwartetes Verhalten.
 - Forma Settings: Die Dichte-Einstellung nennt, worauf sie wirkt und was die festen Material-Größen behält.
 - Die Dichte (`FormaDensity`) wirkt jetzt auf Listeneinträge (Innenabstand, Abstand zum Avatar, Mindesthöhe, Avatar-Größe), Gruppen-/Karten-Überschriften und Leerzustände sowie auf die Einstellungs-Zeilen (Option-, Slider-, Text-Zeilen). `Standard` entspricht den bisherigen Werten; `Compact` und `Comfortable` sehen anders aus.
 - Die Dichte wirkt jetzt auch auf `FormaActionButton` (Mindesthöhe und Innenabstand), `FormaExpressiveButton` (Standardgröße) und Dialoge (Innenabstände, Abstand und Höhe der Aktions-Buttons, Auswahlzeilen). Textfelder, Chips, Icon-Buttons und Navigationsleisten behalten die festen Material-Größen. `Standard` ist unverändert.
@@ -51,6 +52,7 @@ die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Fixed
 
+- Samsung-One-Schrift: Ob das Gerät die Schrift hat, wird nicht mehr per Objektvergleich mit `Typeface.DEFAULT` entschieden (unzuverlässig), sondern an der gemessenen Textbreite. Ohne Samsung-Schrift fällt die Auswahl auf Sans-Serif zurück.
 - `FormaImmersiveOverlay` setzt die Inhaltsfarbe jetzt auf Weiß: Text und Icons ohne eigene Farbe waren auf dem schwarzen Hintergrund kaum lesbar, obwohl die Doku „helle Schrift auf dunklem Grund“ zusagte.
 - Performance (Code-Review, nicht gemessen): `FormaAvatar` nutzt keine `BoxWithConstraints` mehr (kein SubcomposeLayout pro Listenzeile; Optik unverändert), `FormaWavySlider` legt den Wellenpfad nicht mehr pro Frame neu an, `FormaSelectionRow` erzeugt die Morph-Form nicht mehr bei jeder Recomposition, und die Auswahlzeilen `FormaAvatarShapeSelectorRow`/`FormaVisualOptionSelectorRow` setzen `key`s.
 - `FormaWavySlider`: Der Griff wird an beiden Enden nicht mehr zur Hälfte abgeschnitten.

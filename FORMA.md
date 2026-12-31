@@ -372,8 +372,9 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
   `formaAvatarShape(index)` creating a new polygon shape per call. The `:macrobenchmark` module (cold start, scrolling
   the 1000-entry contact list and the catalog) builds, but has not been run yet: it needs a physical device, and
   there are no baseline numbers, nor a before/after comparison of the changes above.
-- **`samsungOneFontFamily`:** the check against `Typeface.DEFAULT` compares by reference; whether it works
-  on real devices is unverified.
+- **`samsungOneFontFamily`:** now decides by measured text width against `Typeface.DEFAULT` instead of by reference
+  (try `samsung-one`, then `sec`, else sans-serif). Not yet verified on a Samsung device; the sample's „Manual checks“
+  screen shows the three fonts side by side.
 - **Accessibility:** a formal audit is still open (Phase 4). Fixed: minimum instead of fixed heights for dialog and reset buttons, TalkBack actions for swipe, slider semantics, 48 dp targets (top bar buttons, dialog close button, alphabet sidebar, expressive button tiles), per-letter buttons in the alphabet sidebar, and a debug log warning (`FormaA11y`) for icon-only controls without `contentDescription`. The alphabet sidebar rows stay 18 dp tall (the 48 dp touch area is its width).
 - **Tests:** pickers, bottom sheet and dropdown items have screenshots (the dropdown popup window cannot be captured by Robolectric, so only its items are rendered inline). Tooltip and pull-to-refresh are covered by behavior tests only (their windows or endless animations cannot be captured). The swipe-to-action drag and the reorder overscroll request are covered by `FormaGestureTest`; the real long-press drag of the reorder lists and the swipe-to-dismiss drag are not gesture-tested.
 - **Material in app code:** `scripts/check-app-material-imports.sh` (CI step) fails if an app module imports Material 3; the sample is clean. The public library API still exposes Material types until 2.0, see API-KONSISTENZ.md.
@@ -383,5 +384,6 @@ Details, rationale and migration notes per item: [API-KONSISTENZ.md](API-KONSIST
   afterwards. Screenshots can no longer be verified locally on Windows.
 - **Sample app:** the smoke test only checks that composition does not crash; layout and behavior of the catalog sections are not verified visually.
 - **Not verified on a device:** blur-behind restore (`FormaApplyDialogBlurBehind`), TalkBack behavior of the
-  changed semantics, and the harmonized light call colors.
+  changed semantics, the harmonized light call colors, the 48 dp touch targets and the Samsung font. The sample's
+  „Manual checks“ screen (Catalog → Screen templates) shows each with the real component and what to look for.
 - **Dependencies:** Material 3 is pinned to an alpha (`1.5.0-alpha18`).

@@ -45,7 +45,7 @@ import net.meekorah.forma.screen.FormaDetailScreen
 import net.meekorah.forma.screen.FormaListScreen
 
 /** Full-screen examples of the Forma screen templates, opened from the catalog. */
-internal enum class DemoScreen { List, ListCustomBar, Detail, Scaffold, Loading, Contacts }
+internal enum class DemoScreen { List, ListCustomBar, Detail, Scaffold, Loading, Contacts, Checks }
 
 private const val ListItemCount = 40
 
@@ -73,6 +73,11 @@ internal fun ScreensSection(onOpen: (DemoScreen) -> Unit) {
                 FormaActionButton(onClick = { onOpen(DemoScreen.Contacts) }, text = stringResource(R.string.screen_contacts), style = FormaActionButtonStyle.Tonal)
                 FormaActionButton(onClick = { onOpen(DemoScreen.Scaffold) }, text = stringResource(R.string.screen_scaffold), style = FormaActionButtonStyle.Tonal)
                 FormaActionButton(onClick = { onOpen(DemoScreen.Loading) }, text = stringResource(R.string.screen_loading), style = FormaActionButtonStyle.Tonal)
+            }
+        }
+        item {
+            GroupRow {
+                FormaActionButton(onClick = { onOpen(DemoScreen.Checks) }, text = stringResource(R.string.screen_checks), style = FormaActionButtonStyle.Tonal)
             }
         }
     }
@@ -145,6 +150,13 @@ internal fun DemoScreenHost(screen: DemoScreen, onClose: () -> Unit) {
                     onClick = {}
                 )
             }
+        }
+
+        DemoScreen.Checks -> FormaListScreen(
+            title = stringResource(R.string.screen_checks),
+            onNavigateBack = onClose
+        ) {
+            checksItems()
         }
 
         DemoScreen.Loading -> FormaScaffold(
