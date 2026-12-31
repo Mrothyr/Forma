@@ -4,6 +4,7 @@
  */
 package net.meekorah.forma.typography
 
+import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
@@ -17,18 +18,37 @@ import net.meekorah.forma.theme.R
 private fun systemFontFamily(name: String): FontFamily =
     FontFamily(Typeface.create(name, Typeface.NORMAL))
 
-private fun samsungOneFontFamily(): FontFamily {
-    return try {
-        val tf = Typeface.create("samsung-one", Typeface.NORMAL)
-        if (tf != Typeface.DEFAULT) {
-            FontFamily(tf)
-        } else {
-            val secTf = Typeface.create("sec", Typeface.NORMAL)
-            if (secTf != Typeface.DEFAULT) FontFamily(secTf) else FontFamily.SansSerif
-        }
-    } catch (e: Exception) {
-        FontFamily.SansSerif
-    }
+/** System font names under which Samsung devices expose their One UI font, in order of preference. */
+private val SamsungOneFontNames = listOf("samsung-one", "sec")
+
+/** Texts whose rendered width differs between virtually any two typefaces. */
+private val FontProbeTexts = listOf("Hamburgefonstiv 0123", "gjpqy WMiIl", "The quick brown fox")
+private const val FontProbeTextSize = 100f
+
+/**
+ * Whether [typeface] renders text differently from the system default font.
+ *
+ * `Typeface.create` returns the default font for an unknown family name, but not necessarily the same instance as
+ * [Typeface.DEFAULT], so comparing references is unreliable. Comparing measured text widths does not depend on that.
+ */
+private fun isDistinctFromDefault(typeface: Typeface): Boolean {
+    val reference = Paint().apply { this.typeface = Typeface.DEFAULT; textSize = FontProbeTextSize }
+    val candidate = Paint().apply { this.typeface = typeface; textSize = FontProbeTextSize }
+    return FontProbeTexts.any { candidate.measureText(it) != reference.measureText(it) }
+}
+
+/**
+ * The Samsung One UI system font, or [FontFamily.SansSerif] where the device has none. On a device whose default
+ * font already is the Samsung font, both are identical, so the fallback looks the same.
+ */
+private fun samsungOneFontFamily(): FontFamily = try {
+    SamsungOneFontNames
+        .map { Typeface.create(it, Typeface.NORMAL) }
+        .firstOrNull { isDistinctFromDefault(it) }
+        ?.let { FontFamily(it) }
+        ?: FontFamily.SansSerif
+} catch (e: Exception) {
+    FontFamily.SansSerif
 }
 
 /** Resolves a [FormaFontFamilyIds] string to a [FontFamily]. Falls back to [FontFamily.SansSerif]. */
