@@ -197,7 +197,10 @@
     <string name="check_blur_open">Dialog mit Weichzeichner öffnen</string>
     <string name="check_blur_dialog_title">Weichzeichner-Prüfung</string>
     <string name="check_blur_dialog_message">Der Inhalt hinter diesem Dialog sollte unscharf sein.</string>
-    <string name="check_blur_expect">Solange der Dialog offen ist, ist der Bildschirm dahinter unscharf (Android 12+, wenn das Gerät Fenster-Blur erlaubt). Nach dem Schließen ist er wieder scharf. Auch prüfen: Gerät mit offenem Dialog drehen und Dialog per Zurück-Geste schließen.</string>
+    <string name="check_yes">ja</string>
+    <string name="check_no">nein</string>
+    <string name="check_blur_status">Android-API %1$d · System erlaubt Fenster-Weichzeichner: %2$s</string>
+    <string name="check_blur_expect">Erlaubt das System Fenster-Weichzeichner, ist der Bildschirm hinter dem Dialog unscharf, solange er offen ist (steht dort „nein“, blockiert das System den Weichzeichner für jede App, nicht Forma). Nach dem Schließen ist er wieder scharf. Auch prüfen: Gerät mit offenem Dialog drehen und Dialog per Zurück-Geste schließen.</string>
     <string name="check_touch_title">Touch-Flächen (48 dp)</string>
     <string name="check_touch_taps">Tipper: %1$d</string>
     <string name="check_touch_expect">Jede Schaltfläche passt in ihren Rahmen. Ein Tipp irgendwo im Rahmen, auch am Rand, zählt als Tipper.</string>

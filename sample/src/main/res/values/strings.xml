@@ -197,7 +197,10 @@
     <string name="check_blur_open">Open dialog with blur</string>
     <string name="check_blur_dialog_title">Blur check</string>
     <string name="check_blur_dialog_message">The content behind this dialog should be blurred.</string>
-    <string name="check_blur_expect">While the dialog is open the screen behind it is blurred (Android 12+, if the device allows window blur). After closing it, the screen is sharp again. Also check after rotating the device with the dialog open, and after closing it with the back gesture.</string>
+    <string name="check_yes">yes</string>
+    <string name="check_no">no</string>
+    <string name="check_blur_status">Android API %1$d · system allows window blur: %2$s</string>
+    <string name="check_blur_expect">If the system allows window blur, the screen behind the dialog is blurred while it is open (if it says „no“, the system blocks blur for every app, not Forma). After closing it, the screen is sharp again. Also check after rotating the device with the dialog open, and after closing it with the back gesture.</string>
     <string name="check_touch_title">Touch targets (48 dp)</string>
     <string name="check_touch_taps">Taps: %1$d</string>
     <string name="check_touch_expect">Every button fits into its outline. Tapping anywhere inside the outline, also at its edge, counts a tap.</string>

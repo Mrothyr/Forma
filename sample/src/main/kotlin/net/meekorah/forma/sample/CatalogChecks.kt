@@ -4,6 +4,8 @@
  */
 package net.meekorah.forma.sample
 
+import android.os.Build
+import android.view.WindowManager
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -157,7 +160,22 @@ private fun CallColorsCheck() {
 @Composable
 private fun BlurCheck() {
     var show by remember { mutableStateOf(false) }
+    // The system can switch window blur off (power saving, developer option, vendor setting): then no app gets a blur.
+    val context = LocalContext.current
+    val systemAllowsBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+        context.getSystemService(WindowManager::class.java)?.isCrossWindowBlurEnabled == true
     FormaExpressiveGroup {
+        item {
+            FormaText(
+                text = stringResource(
+                    R.string.check_blur_status,
+                    Build.VERSION.SDK_INT,
+                    stringResource(if (systemAllowsBlur) R.string.check_yes else R.string.check_no)
+                ),
+                style = FormaDesign.textStyles.bodyMedium,
+                modifier = Modifier.padding(FormaSpacing.horizontalPadding())
+            )
+        }
         item {
             GroupRow {
                 FormaActionButton(
